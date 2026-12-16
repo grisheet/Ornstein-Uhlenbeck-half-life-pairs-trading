@@ -1,0 +1,157 @@
+---
+import { createHighlighter } from 'shiki'
+import { source, fileLink } from '../lib/data'
+const highlighter = await createHighlighter({
+  langs: ['python'],
+  themes: [
+    {
+      name: 'slate',
+      type: 'light',
+      colors: { 'editor.background': '#e9ecee', 'editor.foreground': '#20252a' },
+      tokenColors: [
+        { scope: ['keyword', 'storage'], settings: { foreground: '#101215', fontStyle: 'bold' } },
+        { scope: ['constant', 'string'], settings: { foreground: '#444e58' } },
+        { scope: ['comment'], settings: { foreground: '#515a61', fontStyle: 'italic' } },
+        { scope: ['entity.name.function'], settings: { foreground: '#202428', fontStyle: 'bold' } },
+      ],
+    },
+  ],
+})
+const samples = [
+  [
+    'ou.py',
+    'fit_ou_ols',
+    'The slope of the daily change against the lagged spread determines θ. Inverting the interval reverses its endpoints. A lower bound at or below zero gives an unbounded upper half-life.',
+  ],
+  [
+    'ou.py',
+    'simulate_ou_exact',
+    'The exponential decay and step variance come from the exact OU transition. Each column advances every path by one step.',
+  ],
+  [
+    'ou.py',
+    'rolling_ou',
+    'Rolling sums reproduce a direct OLS fit on each trailing window. The signal uses information available at that close.',
+  ],
+  [
+    'backtest.py',
+    'position_weight',
+    'The annual volatility target sets the starting weight. A long half-life reduces it before the gross exposure cap is applied.',
+  ],
+  [
+    'tests/test_ou.py',
+    'test_rolling_matches_direct_fit_and_has_no_lookahead',
+    'The test compares rolling results with direct fits. It then changes future prices and checks that earlier estimates remain identical.',
+  ],
+].map(([file, name, description]) => {
+  const lines = source(file).split('\n')
+  const i = lines.findIndex((s) => s.startsWith('def ' + name + '('))
+  if (i === -1) throw Error('Missing snapshot ' + name)
+  const rest = lines.slice(i + 1).findIndex((s) => /^(def |class |@)/.test(s))
+  const code = lines
+    .slice(i, rest < 0 ? undefined : i + 1 + rest)
+    .join('\n')
+    .trimEnd()
+  const link = fileLink(file) + '#L' + (i + 1) + '-L' + (i + code.split('\n').length)
+  const html = highlighter.codeToHtml(code, { lang: 'python', theme: 'slate' })
+  return { file, name, description, link, html, i }
+})
+highlighter.dispose()
+---
+
+<section id="code" class="chapter wrap">
+  <h2>
+    <span class="number">06</span>Code
+  </h2>
+  <p>
+    These excerpts come directly from the estimator, backtest and unit tests. Line numbers follow the
+    Python files.
+  </p>
+  <div class="samples">
+    {samples.map((s, i) => (
+      <details open={i === 0}>
+        <summary>
+          <code>{s.name}</code>
+        </summary>
+        <p>{s.description}</p>
+        <div class="flex">
+          <code>{s.file}</code>
+          <div class="links">
+            <button aria-live="polite">Copy</button>
+            <a href={s.link}>View on GitHub</a>
+          </div>
+        </div>
+        <div class="source" style={'counter-reset: line ' + s.i} set:html={s.html} />
+      </details>
+    ))}
+  </div>
+</section>
+<style>
+  .samples {
+    margin-top: 30px;
+  }
+  details {
+    border-block-start: 1px solid var(--border);
+  }
+  summary {
+    font-weight: 500;
+    padding: 18px 0;
+    overflow-wrap: anywhere;
+  }
+  details > .flex {
+    margin: 16px 0 8px;
+    font-size: 14px;
+  }
+  details button {
+    padding: 4px 12px;
+  }
+  .source {
+    margin-bottom: 30px;
+  }
+  .source :global(pre) {
+    padding: 18px 12px;
+    overflow: auto;
+    font-size: 13px;
+    line-height: 1.7;
+    max-height: 500px;
+  }
+  .source :global(.line:before) {
+    counter-increment: line;
+    content: counter(line);
+    display: inline-block;
+    text-align: right;
+    width: 4ch;
+    margin-right: 2em;
+    color: var(--muted);
+    user-select: none;
+  }
+  @media (max-width: 520px) {
+    .links {
+      gap: 10px;
+    }
+    .flex code {
+      font-size: 12px;
+    }
+    .flex {
+      gap: 8px;
+    }
+  }
+</style>
+<script>
+  document.querySelectorAll<HTMLButtonElement>('.samples button,.commands button').forEach((button) => {
+    button.onclick = async () => {
+      const code = button.closest('details,.commands')!.querySelector('pre code')!
+      try {
+        await navigator.clipboard.writeText(code.textContent!)
+        button.textContent = 'Copied'
+      } catch {
+        const range = document.createRange()
+        range.selectNodeContents(code)
+        window.getSelection()?.removeAllRanges()
+        window.getSelection()?.addRange(range)
+        button.textContent = 'Selected for copying'
+      }
+      setTimeout(() => (button.textContent = 'Copy'), 2200)
+    }
+  })
+</script>

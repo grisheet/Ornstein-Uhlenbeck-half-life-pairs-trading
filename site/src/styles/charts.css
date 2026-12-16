@@ -1,0 +1,130 @@
+input[type='range'] {
+  padding: 0;
+  margin: 0;
+  width: 100%;
+  height: 25px;
+  display: block;
+}
+.plot {
+  height: 300px;
+  width: 100%;
+}
+.research .plot {
+  height: 360px;
+}
+.readout {
+  display: flex;
+  gap: 6px 18px;
+  flex-wrap: wrap;
+  align-items: center;
+  min-height: 44px;
+  font: 13px/1.5 var(--mono);
+}
+.readout span:not(:first-child):before {
+  content: '';
+  display: inline-block;
+  width: 18px;
+  border-top: 2px solid var(--color);
+  margin: 0 6px 4px 0;
+}
+.readout .dash:before {
+  border-top-style: dashed !important;
+}
+.pending > * {
+  visibility: hidden;
+}
+.pending {
+  position: relative;
+  pointer-events: none;
+}
+.pending:after,
+.pending:before {
+  content: '';
+  position: absolute;
+  inset: 12% 0 20%;
+  background: #e3e6e8;
+}
+.pending:before {
+  inset: 1% 75% 92% 0;
+}
+.pending.sim:after {
+  inset: 0 0 48% 42%;
+}
+.pending.sim:before {
+  inset: 0 65% 48% 0;
+}
+.pending.sim {
+  background: var(--surface);
+}
+.sim td {
+  height: 46px;
+}
+@media (max-width: 960px) {
+  .pending.sim:after {
+    inset: 40% 0 20%;
+  }
+  .pending.sim:before {
+    inset: 0 0 66%;
+  }
+  .research .readout {
+    min-height: 70px;
+  }
+}
+@media (max-width: 600px) {
+  .readout {
+    min-height: 70px;
+  }
+  .research .readout {
+    min-height: 122px;
+  }
+  .plot,
+  .research .plot {
+    height: 246px;
+  }
+}
+
+.uplot .u-cursor-pt {
+  border-radius: 0;
+}
+input[type='range'] {
+  appearance: none;
+  cursor: pointer;
+  border: 0;
+  background: transparent;
+}
+input[type='range']::-webkit-slider-runnable-track {
+  background: #798189;
+  height: 2px;
+}
+input[type='range']::-moz-range-track {
+  background: #798189;
+  height: 2px;
+}
+input[type='range']::-webkit-slider-thumb {
+  appearance: none;
+  background: var(--body);
+  width: 13px;
+  height: 17px;
+  margin-top: -7px;
+  border-radius: 1px;
+}
+input[type='range']::-moz-range-thumb {
+  background: var(--body);
+  width: 13px;
+  height: 17px;
+  border-radius: 1px;
+}
+input.scrub::-webkit-slider-thumb {
+  height: 13px;
+  width: 8px;
+  margin-top: -5px;
+}
+input.scrub::-moz-range-thumb {
+  height: 13px;
+  width: 8px;
+}
+@media (forced-colors: active) {
+  input[type='range'] {
+    appearance: auto;
+  }
+}

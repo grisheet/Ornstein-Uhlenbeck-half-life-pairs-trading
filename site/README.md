@@ -1,0 +1,35 @@
+# OU Research
+
+The Astro site builds the study, Terms of Use and Privacy Policy as static pages. Use Node.js 24 and npm. From the repository root, run
+
+```sh
+cd site
+npm ci
+npm run dev
+```
+
+Open the local URL printed by Astro, including the project path `/Ornstein-Uhlenbeck-half-life-pairs-trading/`. For a production check, run
+
+```sh
+npm test
+npm run check
+npm run build
+npm run preview
+```
+
+## Refresh the study
+
+Run `python main.py` at the repository root with the Python dependencies installed, then rebuild the site. The build reads the committed results without contacting Yahoo Finance. Include the regenerated `csv/`, `charts/`, `REPORT.md` and matching price cache in the same revision. Restart the dev server after updating those files.
+
+- `src/lib/data.ts` reads the report, README, Python defaults and CSVs. The daily exports `equity_curves.csv` and `rolling_half_life.csv` supply the charts. `src/pages/series.json.ts` packages them for the browser.
+- `src/components/` contains the sections, KaTeX equations and Shiki excerpts. `src/pages/` defines the routes and copies the nine original PNGs. `src/styles/` contains the layout and chart styles.
+- `src/lib/model.ts` implements the daily model and rules. `src/lib/plot.ts` loads uPlot on demand. `tests/` checks the data and compares the port with Python. To regenerate the fixture, run `python site/tests/fixture.py` from the repository root. Python and the browser use different random streams, so the test supplies identical innovations.
+- `public/` holds the project mark and dependency license notices. The research repository has no declared license. [AUDIT.md](AUDIT.md) records the design and validation checks.
+
+## Publish from the main branch
+
+[GitHub Pages](https://grisheet.github.io/Ornstein-Uhlenbeck-half-life-pairs-trading/) serves the root of `main`. After a source or data change, run `npm run pages:prepare` in `site/` and commit the generated files with the changes. The command tests the data, checks types, builds and copies the static pages and assets to the repository root. The charts already live there. Keep `.nojekyll` so GitHub serves the HTML and `_astro/` assets directly.
+
+## Optional Actions deployment
+
+To switch from branch publishing to the Astro workflow, choose **Settings → Pages → Build and deployment → Source → GitHub Actions** and run **Publish research site**. In Actions mode the workflow publishes `site/dist/` on pushes to `main`, using the repository name for the base path and commit SHA for source links.

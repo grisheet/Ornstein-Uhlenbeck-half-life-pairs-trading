@@ -1,5 +1,7 @@
 # OU half-life pairs trading: replication and out-of-sample test
 
+**[Open the interactive study](https://grisheet.github.io/Ornstein-Uhlenbeck-half-life-pairs-trading/)** · [Full report](REPORT.md) · [Notebook](ou_pairs_walkthrough.ipynb)
+
 Models a pairs-trading spread as an Ornstein-Uhlenbeck process, `dX = θ(μ − X)dt + σ dW`, estimates θ with a
 plain OLS regression of the change in the spread on its lagged level (no Kalman filter), converts it to a
 half-life `ln 2 / θ`, and uses that half-life to set the holding period, the stop width and the position size.
@@ -22,6 +24,10 @@ python build_notebook.py    # rebuild and re-execute the walkthrough notebook
 `main.py` rewrites `csv/`, `charts/` and `REPORT.md` in this folder (or in `--output DIR`). The random seed is
 fixed at 42, so the same prices give the same output.
 
+## Research website
+
+See [site/README.md](site/README.md) for local setup, verification and GitHub Pages deployment. The site reads the generated tables and charts at build time.
+
 ## Where to start reading
 
 | file | what it is |
@@ -29,7 +35,7 @@ fixed at 42, so the same prices give the same output.
 | `REPORT.md` | Methodology, every results table, limitations and the conclusion |
 | `ou_pairs_walkthrough.ipynb` | Step-by-step notebook with explanations and outputs embedded |
 | `charts/` | Nine PNG charts (prices, spread with bands, OU simulation vs actual, rolling half-life, equity curves, drawdowns, half-life vs drawdown, sensitivity grid, decay vs OU prediction) |
-| `csv/` | Pair-selection table, OU parameters, trade log, performance metrics and eight supporting tables |
+| `csv/` | Pair-selection table, OU parameters, trade log, performance metrics eight supporting tables and daily paths for equity and rolling half-life |
 
 ## Project structure
 

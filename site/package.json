@@ -1,0 +1,28 @@
+{
+  "name": "ou-research",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "astro dev",
+    "build": "astro build",
+    "preview": "astro preview",
+    "check": "astro check",
+    "test": "node --test tests/*.test.mjs",
+    "pages:prepare": "npm test && npm run check && npm run build && node prepare-pages.mjs"
+  },
+  "dependencies": {
+    "@fontsource/ibm-plex-mono": "^5.3.2",
+    "@fontsource/ibm-plex-sans": "^5.3.1",
+    "astro": "^7.5.2",
+    "csv-parse": "^7.0.3",
+    "katex": "^0.19.1",
+    "shiki": "^4.6.1",
+    "uplot": "^1.6.32"
+  },
+  "devDependencies": {
+    "@astrojs/check": "^0.9.12",
+    "@types/katex": "^0.16.8",
+    "@types/node": "^26.6.12",
+    "typescript": "^5.9.3"
+  }
+}

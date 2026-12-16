@@ -1,0 +1,190 @@
+---
+import { seed, testParams, windowDays } from '../lib/data'
+const [theta, mu, sigma] = testParams
+const sliders = [
+  ['theta', 'Reversion speed θ', 0.005, 0.3, 0.001, theta],
+  ['sigma', 'Volatility σ', 0.001, 0.05, 0.001, sigma],
+  ['days', 'Sample length (days)', 50, 5000, 1, windowDays],
+] as const
+---
+
+<section id="demo" class="chapter wrap">
+  <h2>
+    <span class="number">02</span>Live demo
+  </h2>
+  <p>
+    Fit the model to a spread with known parameters. Change the sample length to see how much the
+    estimate can shift, or change the seed to draw another path.
+  </p>
+  <div class="sim pending" data-mu={mu} aria-busy="true">
+    <form id="controls" autocomplete="off">
+      {sliders.map(([id, label, min, max, step, value]) => (
+        <div>
+          <div class="flex">
+            <label for={id}>{label}</label>
+            <output for={id}>{value}</output>
+          </div>
+          <input id={id} type="range" {min} {max} {step} value={value} />
+        </div>
+      ))}
+      <div class="flex">
+        <label for="seed">Seed</label>
+        <input
+          type="number"
+          id="seed"
+          min="0"
+          max="4294967295"
+          step="1"
+          value={seed}
+          required
+          aria-describedby="seed-error"
+        />
+      </div>
+      <small id="seed-error" role="alert" hidden>
+        Enter a whole number between 0 and 4294967295. The chart keeps the last valid seed.
+      </small>
+      <div class="flex">
+        <button type="button" id="another">
+          New path
+        </button>
+        <button type="reset">Reset</button>
+      </div>
+    </form>
+    <div class="live">
+      <div class="plot"></div>
+      <div class="readout"></div>
+      <input class="scrub" type="range" aria-label="Inspect simulated day" min="0" step="1" />
+    </div>
+    <div class="scroll" tabindex="0" role="region" aria-label="Compare true and estimated parameters">
+      <table aria-live="polite" aria-label="Simulation estimates">
+        <thead>
+          <tr>
+            <th>Parameter</th>
+            <th>True</th>
+            <th>Estimate</th>
+            <th>95% CI</th>
+          </tr>
+        </thead>
+        <tbody>
+          {['Daily θ', 'Half-life (days)', 'AR(1) half-life (days)', 'Daily σ', 'Mean μ'].map(
+            (label) => (
+              <tr>
+                <th scope="row">{label}</th>
+                <td></td>
+                <td></td>
+                <td></td>
+              </tr>
+            ),
+          )}
+        </tbody>
+      </table>
+    </div>
+    <div class="rules">
+      <h3>Trading rules</h3>
+      <dl>
+        {[
+          ['Time stop', '3 × HL, rounded up'],
+          ['Stop-loss', '3 + 0.5 × min(HL / 20, 2)'],
+          ['Size multiplier', 'min(1, 20 / HL)'],
+        ].map(([name, formula]) => (
+          <div class="flex">
+            <dt>
+              {name}
+              <small>{formula}</small>
+            </dt>
+            <dd></dd>
+          </div>
+        ))}
+      </dl>
+      <p id="eligibility"></p>
+    </div>
+  </div>
+  <noscript>Enable JavaScript to simulate a spread in this browser.</noscript>
+  <p class="note">
+    The TypeScript port uses the exact daily transition, OLS and confidence intervals from{' '}
+    <code>ou.py</code> and the half-life rules from <code>backtest.py</code>. The simulation starts at μ
+    = {mu}. The browser and NumPy use different random streams.
+  </p>
+</section>
+<style>
+  .sim {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1.75fr);
+    gap: 32px 6%;
+    margin: 32px 0;
+  }
+  .sim form {
+    display: grid;
+    gap: 18px;
+    align-content: center;
+  }
+  .sim .scroll {
+    grid-column: 1/3;
+    grid-row: 2;
+    width: 53%;
+    margin: 0;
+  }
+  .rules {
+    grid-column: 1/3;
+    grid-row: 2;
+    justify-self: end;
+    width: 41%;
+  }
+  .rules h3 {
+    margin: 0 0 12px;
+  }
+  .rules .flex {
+    border-top: 1px solid var(--border);
+    padding: 8px 0;
+  }
+  output,
+  dd,
+  small,
+  #seed {
+    font: 14px var(--mono);
+  }
+  #seed {
+    width: 142px;
+    padding: 7px;
+  }
+  dd {
+    font-weight: 500;
+    font-size: 16px;
+  }
+  small:not([hidden]) {
+    display: block;
+    color: var(--muted);
+    font-size: 12px;
+  }
+  #eligibility,
+  .note {
+    font-size: 14px;
+    color: var(--muted);
+  }
+  #eligibility {
+    min-height: 48px;
+    margin-top: 8px;
+  }
+  @media (max-width: 960px) {
+    .sim {
+      display: flex;
+      flex-direction: column;
+    }
+    .sim .scroll,
+    .rules {
+      width: 100%;
+    }
+    .sim form {
+      grid-template-columns: 1fr 1fr;
+      gap: 16px 32px;
+    }
+  }
+  @media (max-width: 600px) {
+    .sim form {
+      grid-template-columns: 1fr;
+    }
+    .sim .scroll {
+      font-size: 12px;
+    }
+  }
+</style>

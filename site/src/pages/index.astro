@@ -1,0 +1,27 @@
+---
+import Results from '../components/Results.astro'
+import Code from '../components/Code.astro'
+import End from '../components/End.astro'
+import Model from '../components/Model.astro'
+import Demo from '../components/Demo.astro'
+import Pairs from '../components/Pairs.astro'
+import Charts from '../components/Charts.astro'
+import '../styles/charts.css'
+import Layout from '../components/Layout.astro'
+import Hero from '../components/Hero.astro'
+---
+
+<Layout
+  home
+  title="Ornstein-Uhlenbeck half-life pairs trading"
+  description="An out-of-sample test of half-life sizing in pairs trading. Explore a live OU model, inspect the trades and reproduce the results from Python."
+>
+  <Hero />
+  <Model />
+  <Demo />
+  <Pairs />
+  <Charts />
+  <Results />
+  <Code />
+  <End />
+</Layout>

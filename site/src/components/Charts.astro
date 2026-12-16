@@ -1,0 +1,312 @@
+---
+import { charts, base, main, headline, n, pct, rows, grid, windowDays } from '../lib/data'
+const drift = rows('rolling_half_life_stability')
+const decay = rows('decay_vs_ou_prediction').find((r) => +r.half_lives === 1)!
+const moving = grid.filter((r) => r.universe === 'selected' && +r.n_trades > 0)
+const dd = rows('half_life_vs_drawdown_test').find((r) => r.run === 'exp_fixed')!
+const notes = [
+  [
+    'Adjusted prices',
+    'Prices start at a common level. The vertical line separates the period used to choose the pairs from the period used to test them.',
+  ],
+  [
+    'Spreads and trading bands',
+    'The fixed bands show the formation fit. The rolling bands move with the spread, so a return inside them can occur even as the spread moves farther from its earlier mean.',
+  ],
+  [
+    'Simulated and observed spreads',
+    'The grey paths use the formation fit. The right panels compare the observed autocorrelation with the range produced by those simulations.',
+  ],
+  [
+    'Rolling half-life',
+    drift
+      .filter((d) => main.pairs.split(' ').includes(d.pair))
+      .map(
+        (d) =>
+          d.pair +
+          ' has a central 90% range of ' +
+          n(d.oos_hl_p05, 1) +
+          ' to ' +
+          n(d.oos_hl_p95, 1) +
+          ' days.',
+      )
+      .join(' '),
+  ],
+  [
+    'Equity curves',
+    'The half-life strategy returned ' +
+      pct(main.total_return) +
+      ' after costs. The fixed-size strategy returned ' +
+      pct(headline[1].total_return) +
+      ' over the same period.',
+  ],
+  [
+    'Drawdowns',
+    'The maximum decline from a prior peak was ' +
+      pct(main.max_drawdown) +
+      ' with half-life sizing and ' +
+      pct(headline[1].max_drawdown) +
+      ' with fixed size. The variants also use different exit rules.',
+  ],
+  [
+    'Half-life and adverse moves',
+    'At fixed size, the rank correlation between entry half-life and the largest adverse move in standard deviation units was ' +
+      n(dd.mae_sigma_spearman) +
+      ' (p = ' +
+      n(dd.mae_sigma_spearman_p) +
+      ') in the exploratory run.',
+  ],
+  [
+    'Sensitivity to entry and exit rules',
+    moving.filter((r) => +r.sharpe > 0).length +
+      ' of ' +
+      moving.length +
+      ' settings with at least one trade had a positive net Sharpe ratio for the selected pairs.',
+  ],
+  [
+    'Observed and predicted decay',
+    'After one estimated half-life, the mean remaining deviation across exploratory entries was ' +
+      n(decay.realised_mean) +
+      '. The OU prediction was ' +
+      n(decay.predicted) +
+      '.',
+  ],
+]
+---
+
+<section id="charts" class="wrap chapter">
+  <h2>
+    <span class="number">04</span>Charts
+  </h2>
+  <p>
+    Inspect the equity curves or the rolling {windowDays}-day fits. Move across the chart or use the
+    slider to read individual observations.
+  </p>
+  <div class="research pending" data-url={base + 'series.json'} aria-busy="true">
+    <label>
+      Series
+      <select aria-label="Series to inspect">
+        <option value="equity">Equity with SPY</option>
+        <option value="zoom">Equity, strategies only</option>
+        {drift.map((d) => (
+          <option value={d.pair}>Rolling half-life, {d.pair}</option>
+        ))}
+      </select>
+    </label>
+    <div class="plot"></div>
+    <div class="readout"></div>
+    <input class="scrub" type="range" aria-label="Inspect trading date" min="0" step="1" />
+    <p class="caption"></p>
+  </div>
+  <noscript>
+    <p>
+      Use the rolling half-life and equity curve figures below to inspect the study without JavaScript.
+    </p>
+  </noscript>
+  <h3>Report figures</h3>
+  <div class="gallery">
+    {charts.map((file, i) => (
+      <figure>
+        <a class="thumb" href={base + 'charts/' + file} aria-label={'Enlarge ' + notes[i][0]}>
+          <img src={base + 'charts/' + file} alt={notes[i][0]} loading="lazy" />
+        </a>
+        <figcaption>
+          <h4>
+            <span class="figNo">PNG {file.slice(0, 2)}</span>
+            {notes[i][0]}
+          </h4>
+          <p>{notes[i][1]}</p>
+        </figcaption>
+      </figure>
+    ))}
+  </div>
+  <dialog aria-labelledby="image-title">
+    <div class="flex">
+      <h3 aria-live="polite" id="image-title"></h3>
+      <form method="dialog">
+        <button autofocus>Close</button>
+      </form>
+    </div>
+    <div class="full" tabindex="0" role="region" aria-label="Full size figure">
+      <img alt="" />
+    </div>
+    <div class="flex">
+      <button id="prev">Previous</button>
+      <button id="zoom">Full size</button>
+      <a id="original">PNG</a>
+      <button id="next">Next</button>
+    </div>
+  </dialog>
+</section>
+<style>
+  .research {
+    margin: 32px 0 48px;
+  }
+  select {
+    margin-left: 10px;
+    max-width: 80%;
+  }
+  .caption {
+    font-size: 14px;
+    min-height: 48px;
+    margin-top: 8px;
+  }
+  .gallery {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 36px 5%;
+  }
+  figure {
+    border-top: 1px solid var(--border);
+    padding-top: 20px;
+  }
+  .thumb {
+    display: block;
+    cursor: zoom-in;
+    background: var(--surface);
+  }
+  .thumb img {
+    display: block;
+    object-fit: contain;
+    width: 100%;
+    height: clamp(190px, 18vw, 280px);
+    mix-blend-mode: multiply;
+  }
+  .thumb:hover {
+    outline: 1px solid var(--body);
+  }
+  img {
+    filter: saturate(0.55);
+  }
+  figure:nth-child(8) img,
+  figure:nth-child(7) img {
+    filter: grayscale(1);
+  }
+  h4 {
+    margin: 17px 0 8px;
+  }
+  figcaption p {
+    font-size: 15px;
+  }
+  dialog {
+    background: var(--bg);
+    color: var(--ink);
+    max-width: 96vw;
+    width: max-content;
+    padding: 20px;
+    border: 1px solid var(--border);
+  }
+  dialog::backdrop {
+    background: rgb(12 16 19 / 0.72);
+  }
+  dialog h3 {
+    margin: 0;
+    font-size: 20px;
+  }
+  .full {
+    max-width: 89vw;
+    max-height: 68dvh;
+    margin: 15px 0;
+    overflow: auto;
+  }
+  .full img {
+    display: block;
+    mix-blend-mode: multiply;
+    max-height: 67dvh;
+    max-width: 88vw;
+    object-fit: contain;
+  }
+  .full img.expanded {
+    max-height: none;
+    max-width: none;
+  }
+  .full img[src*='07_'],
+  .full img[src*='08_'] {
+    filter: grayscale(1);
+  }
+  :global(body:has(dialog[open])) {
+    overflow: hidden;
+  }
+  @media (max-width: 720px) {
+    .gallery {
+      grid-template-columns: 1fr;
+    }
+    .thumb img {
+      height: 215px;
+    }
+    dialog {
+      padding: 10px;
+    }
+    dialog .flex {
+      font-size: 14px;
+      gap: 5px;
+    }
+    dialog h3 {
+      font-size: 16px;
+      max-width: 68%;
+    }
+    .caption {
+      min-height: 90px;
+    }
+  }
+</style>
+<script>
+  const modal = document.querySelector('dialog')!
+  const images = [...document.querySelectorAll<HTMLAnchorElement>('.thumb')]
+  let index = 0
+  let opener: HTMLAnchorElement
+  const zoom = document.getElementById('zoom')!
+  zoom.onclick = () => {
+    const img = modal.querySelector('img')!
+    zoom.textContent = img.classList.toggle('expanded') ? 'Fit' : 'Full size'
+  }
+  function display(i: number) {
+    index = (i + images.length) % images.length
+    const link = images[index]
+    const title = link.querySelector('img')!.alt
+    const img = modal.querySelector('img')!
+    img.classList.remove('expanded')
+    zoom.textContent = 'Full size'
+    img.src = link.href
+    img.alt = title
+    modal.querySelector('h3')!.textContent = title
+    modal.querySelector('a')!.href = link.href
+    img.parentElement!.scrollTo(0, 0)
+  }
+  images.forEach(
+    (a, i) =>
+      (a.onclick = (e) => {
+        if (e.ctrlKey || e.metaKey || e.shiftKey) return
+        e.preventDefault()
+        opener = a
+        display(i)
+        modal.showModal()
+      }),
+  )
+  document.getElementById('prev')!.onclick = () => display(index - 1)
+  document.getElementById('next')!.onclick = () => display(index + 1)
+  modal.onclick = (e) => {
+    if (e.target === modal) modal.close()
+  }
+  modal.onclose = () => opener.focus()
+  const observer = new IntersectionObserver(
+    (entries) => {
+      for (const entry of entries) {
+        if (!entry.isIntersecting) continue
+        const target = entry.target as HTMLElement
+        observer.unobserve(target)
+        import('../lib/plot')
+          .then((lib) =>
+            target.classList.contains('sim') ? lib.initDemo(target) : lib.initResearch(target),
+          )
+          .catch(() => {
+            target.textContent = 'Interactive chart unavailable. See the original report figures below.'
+            target.classList.remove('pending')
+            target.setAttribute('aria-busy', 'false')
+          })
+      }
+    },
+    { rootMargin: '320px' },
+  )
+  document.querySelectorAll('.pending').forEach((el) => observer.observe(el))
+</script>

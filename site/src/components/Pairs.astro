@@ -1,0 +1,113 @@
+---
+import { pairs, n, corrected, selected, fileLink } from '../lib/data'
+const cols = ['Pair', 'Group', 'Raw p', 'BH p', 'β', 'ADF', 'ADF p', 'HL (days)', 'Status']
+const fallback = selected.some((p) => p.selected !== 'True')
+---
+
+<section id="pairs" class="wrap chapter">
+  <h2>
+    <span class="number">03</span>Pair selection
+  </h2>
+  <p>
+    <strong>
+      {corrected} of {pairs.length} pairs
+    </strong>{' '}
+    survive the Benjamini-Hochberg correction at 5%. The screen uses the first 60% of observations and
+    holds the hedge ratio β fixed during trading.
+  </p>
+  <p>
+    Selection requires an unadjusted Engle-Granger p-value below 0.05 and a half-life of 2 to 60 trading
+    days. Exploratory pairs pass only the half-life filter. The ADF test on fitted residuals can
+    overstate significance.
+  </p>
+  {fallback && (
+    <p>
+      <strong>No pair qualified.</strong> The backtest used exploratory pairs as a fallback. The selected
+      label identifies those fallback trades.
+    </p>
+  )}
+  <div class="scroll" tabindex="0" role="region" aria-label="Sortable pair selection table">
+    <table aria-label="Formation statistics for all candidate pairs" id="candidates">
+      <thead>
+        <tr>
+          {cols.map((label, i) => (
+            <th scope="col" aria-sort={i === 2 ? 'ascending' : undefined}>
+              <button>{label}</button>
+            </th>
+          ))}
+        </tr>
+      </thead>
+      <tbody>
+        {pairs.map((p) => (
+          <tr>
+            <th scope="row">{p.pair}</th>
+            <td>{p.group}</td>
+            {['eg_pvalue', 'eg_pvalue_bh', 'beta', 'adf_stat', 'adf_pvalue', 'half_life_days'].map(
+              (key, i) => (
+                <td data-value={p[key]}>{n(p[key], i === 5 ? 1 : 3)}</td>
+              ),
+            )}
+            <td>{p.set}</td>
+          </tr>
+        ))}
+      </tbody>
+    </table>
+  </div>
+  <a href={fileLink('csv/pair_selection.csv')}>View pair selection CSV</a>
+</section>
+<style>
+  thead th {
+    padding-block: 0;
+  }
+  button {
+    background: transparent;
+    border: none;
+    padding: 13px 0;
+  }
+  button:after {
+    display: inline-block;
+    content: '';
+    margin: 0 1px 2px 7px;
+    border: 4px solid transparent;
+    border-top-color: currentColor;
+    border-bottom: 0;
+    opacity: 0.6;
+  }
+  [aria-sort='ascending'] button:after {
+    border-bottom: 5px solid;
+    border-top: none;
+    opacity: 1;
+  }
+  [aria-sort='descending'] button:after {
+    opacity: 1;
+  }
+  td:nth-child(2),
+  td:last-child {
+    font-family: var(--sans);
+    text-transform: capitalize;
+  }
+  tr:has(td:last-child) th {
+    font-family: var(--mono);
+    font-size: 14px;
+  }
+</style>
+<script>
+  const table = document.querySelector<HTMLTableElement>('#candidates')!
+  const headers = [...table.tHead!.rows[0].cells]
+  for (const [i, th] of headers.entries())
+    th.querySelector('button')!.onclick = () => {
+      const asc = th.ariaSort !== 'ascending'
+      headers.forEach((h) => h.removeAttribute('aria-sort'))
+      th.ariaSort = asc ? 'ascending' : 'descending'
+      const body = table.tBodies[0]
+      const value = (row: HTMLTableRowElement) => row.cells[i].dataset.value ?? row.cells[i].textContent!
+      body.append(
+        ...[...body.rows].sort((a, b) => {
+          const x = value(a),
+            y = value(b)
+          const num = (v: string) => (v === 'inf' ? Infinity : Number(v))
+          return (asc ? 1 : -1) * (i > 1 && i < 8 ? num(x) - num(y) : x.localeCompare(y))
+        }),
+      )
+    }
+</script>

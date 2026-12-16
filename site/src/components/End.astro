@@ -1,0 +1,181 @@
+---
+import { fileLink, readme, gross, main, n, pct, rows, corrected, pairs, windowDays } from '../lib/data'
+const structure = readme
+  .split('## Project structure')[1]
+  .split('## Method')[0]
+  .split('\n')
+  .filter((l) => l.startsWith('| `'))
+  .map((l) =>
+    l
+      .split('|')
+      .slice(1, 3)
+      .map((s) => s.trim().replaceAll('`', '')),
+  )
+const commands = readme
+  .split('```bash')[1]
+  .split('```')[0]
+  .trim()
+  .split('\n')
+  .map((l) => l.split('#')[0].trim())
+const first = rows('rolling_half_life_stability')[0]
+const limits = [
+  [
+    'Small-sample bias',
+    'Short windows tend to overestimate reversion speed. For ' +
+      first.pair +
+      ', a ' +
+      windowDays +
+      '-day simulation with a true half-life of ' +
+      n(first.formation_half_life, 1) +
+      ' days gives a median estimate of ' +
+      n(first.null_hl_median, 1) +
+      ' days.',
+  ],
+  [
+    'Non-stationarity',
+    'The model assumes constant speed, mean and volatility. They vary over time, and the estimated mean becomes unstable as the regression slope approaches zero.',
+  ],
+  [
+    'Cointegration breakdown',
+    'The hedge ratio stays fixed. Relationships found during formation can break down as prices drift. After correction for multiple tests, ' +
+      corrected +
+      ' of ' +
+      pairs.length +
+      ' pairs remain significant.',
+  ],
+  [
+    'Survivorship',
+    'The hand-picked universe includes surviving large companies and familiar ETF pairs. It excludes acquired and delisted securities.',
+  ],
+  [
+    'Execution',
+    'The simulation assumes fills at the next adjusted close, flat costs and available borrow. It ignores margin calls, financing on long positions and rounding to whole shares.',
+  ],
+]
+---
+
+<section id="reproduce" class="chapter wrap">
+  <h2>
+    <span class="number">07</span>Reproduce the study
+  </h2>
+  <p>
+    From the repository root, install the dependencies and run the pipeline against the cached adjusted
+    closes. The run regenerates the figures, CSVs and report.
+  </p>
+  <div class="commands">
+    <div class="flex">
+      <span class="kicker">Python environment</span>
+      <button>Copy</button>
+    </div>
+    <pre tabindex="0"><code>{commands.filter(s=>!s.includes('--refresh')).join('\n')}</code></pre>
+  </div>
+  <p>
+    Use <code>{commands.find((s) => s.includes('--refresh'))}</code> to download new prices. A different
+    sample can change the results.
+  </p>
+  <h3>Project structure</h3>
+  <table aria-label="Python modules and tests">
+    <thead>
+      <tr>
+        <th>File</th>
+        <th>Purpose</th>
+      </tr>
+    </thead>
+    <tbody>
+      {structure.map(([f, desc]) => (
+        <tr>
+          <th scope="row">
+            <a href={fileLink(f)}>{f}</a>
+          </th>
+          <td>{desc}</td>
+        </tr>
+      ))}
+    </tbody>
+  </table>
+  <a href={fileLink('ou_pairs_walkthrough.ipynb')}>Open the walkthrough notebook</a>
+</section>
+<section class="chapter wrap" id="limitations">
+  <h2>
+    <span class="number">08</span>Limitations and conclusion
+  </h2>
+  <dl>
+    {limits.map(([name, description]) => (
+      <div>
+        <dt>{name}</dt>
+        <dd>{description}</dd>
+      </div>
+    ))}
+  </dl>
+  <h3>What the test showed</h3>
+  <p>
+    OLS recovers a known reversion speed in long simulations. On these spreads, a rolling z-score can
+    fall as the estimated mean shifts, even when the original gap stays open.
+  </p>
+  <p>
+    The half-life strategy returned {pct(main.total_return)} after costs and {pct(gross.total_return)}{' '}
+    with costs removed. With {main.n_trades} trades, the evidence is too limited to draw a general
+    conclusion about future returns.
+  </p>
+  <p>This study is educational. It does not provide financial advice or recommend any trade.</p>
+</section>
+<style>
+  .commands {
+    margin: 24px 0;
+  }
+  button {
+    font-size: 14px;
+  }
+  pre {
+    background: var(--surface);
+    padding: 20px;
+    overflow: auto;
+    font-size: 14px;
+    line-height: 1.8;
+    margin-top: 10px;
+  }
+  table {
+    white-space: normal;
+    text-align: left;
+    margin: 12px 0 24px;
+  }
+  td {
+    font: 16px/1.5 var(--sans);
+  }
+  th a {
+    font: 14px var(--mono);
+  }
+  dl > div {
+    display: grid;
+    grid-template-columns: 27% 1fr;
+    padding: 19px 0;
+    border-top: 1px solid var(--border);
+    gap: 16px;
+  }
+  dt {
+    font-size: 18px;
+    font-weight: 500;
+  }
+  dd {
+    max-width: 72ch;
+  }
+  @media (max-width: 720px) {
+    dl > div {
+      display: block;
+    }
+    dt {
+      margin-bottom: 6px;
+    }
+    td,
+    tbody th {
+      display: block;
+      padding: 12px 0;
+    }
+    tbody th {
+      border: 0;
+      padding-bottom: 0;
+    }
+    thead {
+      display: none;
+    }
+  }
+</style>

@@ -1,0 +1,42 @@
+---
+import Layout from '../components/Layout.astro'
+import { base } from '../lib/data'
+---
+
+<Layout
+  title="Terms of Use"
+  description="Terms for using the OU pairs trading study, interactive model and historical data."
+>
+  <article class="legal">
+    <div class="eyebrow">
+      <i></i>OU Research
+    </div>
+    <h1>Terms of Use</h1>
+    <p>
+      Use this research and the browser simulation for education. The results describe a historical
+      sample under the assumptions in the report.
+    </p>
+    <h2>No investment advice</h2>
+    <p>
+      Nothing on this site recommends buying or selling any security. The model does not consider your
+      financial circumstances. Historical performance and simulated paths cannot predict future returns.
+    </p>
+    <h2>No warranty</h2>
+    <p>
+      The site, code, data and results are provided as available, without a warranty of accuracy,
+      completeness, fitness for a particular purpose or continued availability. Verify any calculations
+      you rely on. You are responsible for decisions you make using this material.
+    </p>
+    <h2>Reuse and external services</h2>
+    <p>
+      The research repository does not specify a license. These terms grant no additional redistribution
+      rights. Market data, third-party software and linked websites remain subject to their respective
+      owners’ terms.
+    </p>
+    <h2>Privacy</h2>
+    <p>
+      The <a href={base + 'privacy/'}>Privacy Policy</a> explains what happens when you load a page or
+      interact with the model.
+    </p>
+  </article>
+</Layout>

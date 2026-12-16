@@ -1,0 +1,98 @@
+---
+import katex from 'katex'
+import 'katex/dist/katex.min.css'
+import { rows, n, windowDays } from '../lib/data'
+const math = (tex: string) => katex.renderToString(tex, { displayMode: true })
+const steps = [
+  [
+    'Spread dynamics',
+    String.raw`dX_t = \theta(\mu-X_t)\,dt + \sigma\,dW_t`,
+    'The spread is the difference between two log prices after adjusting for the hedge ratio and intercept. The model pulls it toward a long-run mean μ at speed θ. Volatility σ controls the random shocks.',
+  ],
+  [
+    'Daily regression',
+    String.raw`\Delta X_t = a + bX_{t-1}+\varepsilon_t`,
+    'Ordinary least squares (OLS) estimates the daily change from the previous close. A negative slope indicates a pull back toward the mean. A zero or positive slope gives no finite half-life.',
+  ],
+  [
+    'Parameter estimates',
+    String.raw`\theta = \frac{-b}{\Delta t},\quad \mu = \frac{-a}{b},\quad \sigma = \frac{\mathrm{sd}(\varepsilon)}{\sqrt{\Delta t}}`,
+    'The time step is one trading day. Rolling estimates use the latest ' +
+      windowDays +
+      ' observations, including the signal day. Orders fill at the following close.',
+  ],
+  [
+    'Half-life',
+    String.raw`\mathrm{HL} = \frac{\ln 2}{\theta}`,
+    'Half-life is the time it takes for the expected deviation to fall by half. The confidence interval assumes a stationary spread. The AR(1) cross-check uses the exact lag coefficient, φ = 1 + b, to compute −ln(2) / ln(φ).',
+  ],
+]
+const fits = rows('ou_parameters').filter((f) => f.set === 'selected')
+---
+
+<section id="model" class="chapter wrap">
+  <h2>
+    <span class="number">01</span>The model
+  </h2>
+  {steps.map(([title, tex, desc]) => (
+    <div class="step">
+      <div>
+        <h3>{title}</h3>
+        <p>{desc}</p>
+      </div>
+      <div class="equation" set:html={math(tex)} />
+    </div>
+  ))}
+  <div class="scroll" tabindex="0" role="region" aria-label="Estimates from formation data">
+    <table aria-label="Formation estimates in trading days">
+      <thead>
+        <tr>
+          <th>Formation pair</th>
+          <th>Daily θ</th>
+          <th>Half-life</th>
+          <th>95% interval</th>
+          <th>AR(1) check</th>
+        </tr>
+      </thead>
+      <tbody>
+        {fits.map((f) => (
+          <tr>
+            <th scope="row">{f.pair}</th>
+            <td>{n(f.theta_daily, 4)}</td>
+            <td>{n(f.half_life, 1)} d</td>
+            <td>
+              {n(f.half_life_ci_low, 1)} to {n(f.half_life_ci_high, 1)} d
+            </td>
+            <td>{n(f.half_life_ar1, 1)} d</td>
+          </tr>
+        ))}
+      </tbody>
+    </table>
+  </div>
+</section>
+<style>
+  .step {
+    display: grid;
+    align-items: center;
+    grid-template-columns: 1.2fr 1fr;
+    gap: 6%;
+    padding: 26px 0;
+    border-top: 1px solid var(--border);
+  }
+  .step h3 {
+    margin: 0 0 10px;
+    font-size: 20px;
+  }
+  .equation {
+    font-size: clamp(16px, 1.45vw, 20px);
+  }
+  @media (max-width: 800px) {
+    .step {
+      grid-template-columns: 100%;
+      gap: 8px;
+    }
+    .equation {
+      font-size: clamp(14px, 3.7vw, 18px);
+    }
+  }
+</style>

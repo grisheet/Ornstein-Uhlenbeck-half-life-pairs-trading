@@ -1,0 +1,5 @@
+__pycache__/
+.pytest_cache/
+site/.astro/
+site/dist/
+site/node_modules/

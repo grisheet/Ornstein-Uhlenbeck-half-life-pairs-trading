@@ -1,0 +1,145 @@
+---
+import { headline, labels, main, period, pct, n, spark, seed, testParams, windowDays } from '../lib/data'
+import { paths } from '../lib/paths'
+import Resources from './Resources.astro'
+const series = paths(seed, testParams, windowDays)
+const keys = ['sel_hl', 'sel_fixed', 'SPY']
+---
+
+<section id="overview" aria-labelledby="title" class="wrap">
+  <div class="hero">
+    <div>
+      <div class="eyebrow">
+        <i></i>Quantitative research
+      </div>
+      <h1 id="title">
+        Ornstein-Uhlenbeck
+        <br />
+        half-life pairs trading
+      </h1>
+      <p>
+        How quickly does a price spread move back toward its mean? This study uses the estimated
+        half-life of that move to set position size, stop width and holding period.
+      </p>
+      <p class="verdict">
+        {+main.total_return < 0
+          ? 'The strategy lost ' + pct(-Number(main.total_return)) + ' out of sample after costs.'
+          : 'Out-of-sample return after costs was ' + pct(main.total_return) + '.'}
+      </p>
+      <Resources />
+    </div>
+    <figure
+      class="heroFig"
+      data-seed={seed}
+      data-params={JSON.stringify(testParams)}
+      data-length={windowDays}
+    >
+      <svg
+        viewBox="0 0 560 325"
+        role="img"
+        aria-label="Simulated Ornstein-Uhlenbeck paths fluctuating around a common long-run mean"
+      >
+        <g transform="translate(36 0)">
+          {[-2, -1, 0, 1, 2].map((k) => (
+            <g transform={'translate(0 ' + (146 - k * 60.5) + ')'}>
+              <line x1="0" x2="508" class="guide" />
+              <text x="-10" y="4" text-anchor="end">
+                {(testParams[1] + k / 10).toFixed(1)}
+              </text>
+            </g>
+          ))}
+          {[0, 50, 100, 150, 200, 250].map((t) => (
+            <g transform={'translate(' + (t * 508) / windowDays + ' 0)'}>
+              <line y1="6" y2="284" class="guide" />
+              <text y="305" text-anchor="middle">
+                {t}
+              </text>
+            </g>
+          ))}
+          {series.slice(0, -1).map((p) => (
+            <polyline points={p} fill="none" stroke="#919ba2" stroke-opacity=".44" stroke-width="1" />
+          ))}
+          <line x2="508" y1="146" y2="146" stroke="#a15035" stroke-dasharray="6 5" stroke-width="1.6" />
+          <polyline
+            points={series.at(-1)}
+            fill="none"
+            stroke="#126d73"
+            stroke-width="2.3"
+            stroke-linejoin="round"
+          />
+          <text x="516" y="150" style="fill:#944729;font-size:16px">
+            μ
+          </text>
+        </g>
+      </svg>
+      <figcaption class="flex">
+        <span>
+          <span class="figNo">Fig. 01</span>Simulated OU paths{' '}
+          <span class="units"> · {windowDays} days</span>
+        </span>
+        <button id="regen" aria-label="Resimulate OU paths">
+          <svg
+            width="16"
+            height="16"
+            viewBox="0 0 20 20"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="1.6"
+            aria-hidden="true"
+          >
+            <path d="M17 8A7 7 0 1 0 16 14M17 3V8H12" />
+          </svg>
+          Resimulate
+        </button>
+        <span class="sr" aria-live="polite"></span>
+      </figcaption>
+    </figure>
+  </div>
+  <div class="summary">
+    <div class="flex">
+      <h2>Out-of-sample performance</h2>
+      <span class="dates">
+        {period[0]} <span>→</span> {period[1]}
+      </span>
+    </div>
+    <table aria-label="Out-of-sample performance after costs. Each miniature equity curve uses its own vertical scale.">
+      <thead>
+        <tr>
+          <th>Strategy</th>
+          <th>CAGR</th>
+          <th>Sharpe</th>
+          <th>Max drawdown</th>
+          <th>Equity curve</th>
+        </tr>
+      </thead>
+      <tbody>
+        {headline.map((r, i) => (
+          <tr>
+            <th scope="row">
+              <i class={'swatch s' + i}></i>
+              {labels[i]}
+            </th>
+            <td>{pct(r.cagr)}</td>
+            <td>{n(r.sharpe)}</td>
+            <td>{pct(r.max_drawdown)}</td>
+            <td>
+              <svg aria-hidden="true" viewBox="0 0 152 28">
+                <polyline class={'s' + i} fill="none" stroke-width="1.45" points={spark(keys[i])} />
+              </svg>
+            </td>
+          </tr>
+        ))}
+      </tbody>
+    </table>
+  </div>
+</section>
+<script>
+  import { paths } from '../lib/paths'
+  const figure = document.querySelector<HTMLElement>('.heroFig')!
+  let seed = Number(figure.dataset.seed)
+  document.getElementById('regen')!.onclick = () => {
+    const next = paths(++seed, JSON.parse(figure.dataset.params!), Number(figure.dataset.length))
+    figure.querySelectorAll('polyline').forEach((p, i) => p.setAttribute('points', next[i]))
+    figure.querySelector('.sr')!.textContent = 'New simulation, seed ' + seed
+  }
+</script>

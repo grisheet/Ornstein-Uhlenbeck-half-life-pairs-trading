@@ -1,0 +1,255 @@
+---
+import { performance, trades, main, gross, grid, stress, n, pct, fileLink } from '../lib/data'
+const sets = [...new Set(grid.map((r) => r.universe))]
+const zLevels = [...new Set(grid.map((r) => r.entry_z))]
+const times = [...new Set(grid.map((r) => r.time_stop_mult))]
+const gaps = trades.filter((t) => t.exit_reason === 'reverted')
+const names = (name: string) =>
+  name.replace('robustness_static_params_', 'Frozen, ').replaceAll('_', ' ')
+const baseCost = stress.find((r) => r.universe === 'selected' && +r.cost_mult === 1)!
+const heat = (value: string) => {
+  if (!value) return ''
+  const v = +value
+  return (
+    'background:rgba(' +
+    (v < 0 ? '161,72,43' : '17,106,105') +
+    ',' +
+    (0.09 + Math.min(Math.abs(v), 1) * 0.33) +
+    ')'
+  )
+}
+---
+
+<section id="results" class="chapter wrap">
+  <h2>
+    <span class="number">05</span>Results
+  </h2>
+  <p>
+    The selected pairs produced {main.n_trades} trades. The half-life strategy returned{' '}
+    <strong>{pct(main.total_return)} after costs</strong> and{' '}
+    <strong>{pct(gross.total_return)} before costs</strong>. This sample is too small to estimate
+    expected returns reliably.
+  </p>
+  <h3>Performance</h3>
+  <p>
+    The exploratory run includes every pair that passes the half-life filter. Frozen variants use the
+    original formation estimates throughout trading. The fixed-size comparison also fixes the stop at
+    3.5σ and the holding limit at 60 days.
+  </p>
+  <div class="scroll" tabindex="0" role="region" aria-label="Performance by variant">
+    <table aria-label="Out-of-sample performance by variant">
+      <thead>
+        <tr>
+          {[
+            'Universe',
+            'Variant',
+            'Total',
+            'CAGR',
+            'Volatility',
+            'Sharpe',
+            'Max drawdown',
+            'Trades',
+            'Win rate',
+          ].map((c) => (
+            <th>{c}</th>
+          ))}
+        </tr>
+      </thead>
+      <tbody>
+        {performance.map((r) => (
+          <tr>
+            <th scope="row">{r.universe}</th>
+            <td class="words">{names(r.variant)}</td>
+            <td>{pct(r.total_return)}</td>
+            <td>{pct(r.cagr)}</td>
+            <td>{pct(r.ann_vol)}</td>
+            <td>{n(r.sharpe)}</td>
+            <td>{pct(r.max_drawdown)}</td>
+            <td>{r.universe === 'benchmark' ? 'N/A' : r.n_trades}</td>
+            <td>{pct(r.win_rate, 0)}</td>
+          </tr>
+        ))}
+      </tbody>
+    </table>
+  </div>
+  <h3>Trade log</h3>
+  <p>
+    Selected pairs with half-life sizing. Returns use gross entry exposure. Gap closed measures how far
+    the spread moved back toward the mean at the signal date.
+  </p>
+  <div class="scroll" tabindex="0" role="region" aria-label="Trade log">
+    <table aria-label="Selected half-life trades">
+      <thead>
+        <tr>
+          {[
+            'Pair',
+            'Direction',
+            'Entry',
+            'Exit',
+            'Reason',
+            'Days',
+            'Entry HL',
+            'Gap closed',
+            'Net return',
+          ].map((c) => (
+            <th>{c}</th>
+          ))}
+        </tr>
+      </thead>
+      <tbody>
+        {trades.map((t) => (
+          <tr>
+            <th scope="row">{t.pair}</th>
+            <td class="words">{t.direction.split('_')[0]}</td>
+            <td>{t.entry_date}</td>
+            <td>{t.exit_date}</td>
+            <td class="words">{names(t.exit_reason)}</td>
+            <td>{t.duration_days}</td>
+            <td>{n(t.half_life_entry, 1)}</td>
+            <td>{pct(t.gap_closed_frac, 1)}</td>
+            <td>{pct(t.net_return_on_gross)}</td>
+          </tr>
+        ))}
+      </tbody>
+    </table>
+  </div>
+  {gaps.length > 0 && (
+    <p>
+      In {gaps.filter((t) => +t.gap_closed_frac < 0.5).length} of {gaps.length} exits marked as reverted,
+      the spread closed less than half the gap. A rolling mean can catch up with the spread and bring the
+      z-score back inside the exit band.
+    </p>
+  )}
+  <h3>Sensitivity to trading rules</h3>
+  <p>
+    Each cell shows the net Sharpe ratio and the trade count in parentheses. Rows vary the entry
+    threshold. Columns vary the time stop in multiples of the estimated half-life. Darker rust indicates
+    a lower Sharpe ratio. N/A means the setting generated no trades. Teal indicates a positive value.
+  </p>
+  <div class="grids">
+    {sets.map((set) => (
+      <div class="scroll" tabindex="0" role="region" aria-label={set + ' sensitivity'}>
+        <table class="heat">
+          <caption>{set} pairs</caption>
+          <thead>
+            <tr>
+              <th>Entry z</th>
+              {times.map((t) => (
+                <th>{+t}×</th>
+              ))}
+            </tr>
+          </thead>
+          <tbody>
+            {zLevels.map((z) => (
+              <tr>
+                <th scope="row">{z}</th>
+                {times.map((t) => {
+                  const cell = grid.find(
+                    (r) => r.universe === set && r.entry_z === z && r.time_stop_mult === t,
+                  )!
+                  return (
+                    <td style={heat(cell.sharpe)}>
+                      {n(cell.sharpe)}
+                      <small>({cell.n_trades})</small>
+                    </td>
+                  )
+                })}
+              </tr>
+            ))}
+          </tbody>
+        </table>
+      </div>
+    ))}
+  </div>
+  <h3>Cost stress</h3>
+  <p>
+    The base case charges {+baseCost.commission_bps_per_side} basis points per side on each leg and{' '}
+    {+baseCost.borrow_bps_per_year} basis points per year on the short leg. The stress test scales both
+    rates together.
+  </p>
+  <div class="scroll" tabindex="0" role="region" aria-label="Cost stress">
+    <table aria-label="Effect of trading costs on returns">
+      <thead>
+        <tr>
+          {[
+            'Universe',
+            'Cost',
+            'Side (bps)',
+            'Borrow (bps/yr)',
+            'Total',
+            'CAGR',
+            'Sharpe',
+            'Max drawdown',
+          ].map((c) => (
+            <th>{c}</th>
+          ))}
+        </tr>
+      </thead>
+      <tbody>
+        {stress.map((r) => (
+          <tr>
+            <th scope="row">{r.universe}</th>
+            <td>{+r.cost_mult}×</td>
+            <td>{+r.commission_bps_per_side}</td>
+            <td>{+r.borrow_bps_per_year}</td>
+            <td>{pct(r.total_return)}</td>
+            <td>{pct(r.cagr)}</td>
+            <td>{n(r.sharpe)}</td>
+            <td>{pct(r.max_drawdown)}</td>
+          </tr>
+        ))}
+      </tbody>
+    </table>
+  </div>
+  <a href={fileLink('csv/performance_metrics.csv')}>View performance CSV</a>
+</section>
+<style>
+  .grids {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 4%;
+  }
+  .words,
+  tbody th,
+  caption {
+    text-transform: capitalize;
+    text-align: left;
+    font-family: var(--sans);
+  }
+  table:has(.words) thead th:nth-child(2) {
+    text-align: left;
+  }
+  caption {
+    font-weight: 500;
+    font-size: 18px;
+    margin: 0 0 12px;
+  }
+  .heat td,
+  .heat th {
+    text-align: center;
+    padding: 10px 8px;
+    border: 2px solid var(--bg);
+    color: var(--ink);
+  }
+  .heat td {
+    font-weight: 500;
+  }
+  small {
+    display: block;
+    margin-top: 3px;
+    font-weight: 400;
+  }
+  @media (max-width: 1050px) {
+    .grids {
+      display: block;
+    }
+  }
+  @media (max-width: 560px) {
+    .heat td,
+    .heat th {
+      font-size: 11px;
+      padding: 8px 4px;
+      letter-spacing: 0;
+    }
+  }
+</style>

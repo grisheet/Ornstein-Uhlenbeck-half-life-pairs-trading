@@ -150,6 +150,13 @@ def run(output_dir: Path = HERE, refresh: bool = False, cfg: BacktestConfig = Ba
     results["sel_static_hl"] = run_backtest(prices, selected, split_date, cfg, static_signals)
     results["sel_static_fixed"] = run_backtest(prices, selected, split_date, cfg.fixed_size(), static_signals)
     spy_returns = buy_and_hold(prices[BENCHMARK], split_date)
+    # Export the same daily paths used by report.plot_equity and plot_rolling_half_life.
+    equity = pd.DataFrame({key: results[key].equity for key in MAIN_RUNS})
+    equity["SPY"] = (1.0 + spy_returns).cumprod()
+    equity.to_csv(csv_dir / "equity_curves.csv", index_label="date")
+    pd.DataFrame({p.name: signals[p.name]["half_life"] for p in exploratory}).dropna(
+        how="all").to_csv(csv_dir / "rolling_half_life.csv", index_label="date")
+
     trades = {k: add_half_reversion_times(r.trades, static_signals if "static" in k else signals)
               for k, r in results.items()}
 

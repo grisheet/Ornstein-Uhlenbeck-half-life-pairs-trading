@@ -1,0 +1,157 @@
+---
+import '../styles/base.css'
+import { base, github } from '../lib/data'
+import sans from '@fontsource/ibm-plex-sans/files/ibm-plex-sans-latin-500-normal.woff2?url'
+import normal from '@fontsource/ibm-plex-sans/files/ibm-plex-sans-latin-400-normal.woff2?url'
+interface Props {
+  title: string
+  description: string
+  home?: boolean
+}
+const { title, description, home } = Astro.props
+const sections = [
+  'Overview',
+  'Model',
+  'Live demo',
+  'Pairs',
+  'Charts',
+  'Results',
+  'Code',
+  'Reproduce',
+  'Limitations',
+]
+---
+
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{title} | OU Research</title>
+    <meta name="description" content={description} />
+    <link rel="canonical" href={new URL(Astro.url.pathname, Astro.site)} />
+    <link rel="icon" type="image/svg+xml" href={base + 'mark.svg'} />
+    {[normal, sans].map((url) => (
+      <link rel="preload" href={url} as="font" crossorigin="anonymous" type="font/woff2" />
+    ))}
+    <noscript>
+      <style is:inline>
+        body .pending, .menu, #regen, .commands button, .samples button,
+        #candidates button::after { display: none !important }
+        #candidates button { pointer-events: none }
+        @media (max-width: 960px) {
+          header .bar { height: auto; flex-wrap: wrap; padding-block: 10px; gap: 5px }
+          header nav { position: static; display: flex; order: 1; width: 100%; overflow-x: auto;
+                       padding: 0; border: 0; gap: 20px; white-space: nowrap }
+        }
+      </style>
+    </noscript>
+  </head>
+  <body>
+    <a class="skip" href="#content">
+      Skip to content
+    </a>
+    <header>
+      <div class="wrap bar">
+        <a class="brand" href={home ? '#overview' : base}>
+          <img src={base + 'mark.svg'} width="40" height="34" alt="" />
+          OU Research
+        </a>
+        <nav id="nav" aria-label="Sections">
+          {sections.map((item, i) => (
+            <a
+              class={i === 8 ? 'lastlink' : ''}
+              href={(home ? '' : base) + '#' + item.toLowerCase().replace('live ', '')}
+              aria-current={home && !i ? 'location' : undefined}
+            >
+              {item}
+            </a>
+          ))}
+        </nav>
+        <a class="github" href={github}>
+          GitHub{' '}
+          <svg
+            width="15"
+            height="15"
+            viewBox="0 0 16 16"
+            style="width:15px"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="1.5"
+            aria-hidden="true"
+          >
+            <path d="M3 13 13 3M4 3H13V12" />
+          </svg>
+        </a>
+        <button class="menu" aria-controls="nav" aria-expanded="false">
+          Menu
+        </button>
+      </div>
+    </header>
+    <main id="content">
+      <slot />
+    </main>
+    <footer>
+      <div class="wrap">
+        <div class="flex">
+          <a href={base} class="brand">
+            <img src={base + 'mark.svg'} width="34" height="29" alt="" />
+            OU Research
+          </a>
+          <div class="links">
+            <a href={base + 'terms/'}>Terms of Use</a>
+            <a href={base + 'privacy/'}>Privacy Policy</a>
+            <a href={github}>GitHub</a>
+          </div>
+        </div>
+        <div class="flex">
+          <span>
+            Data from Yahoo Finance via <a href="https://github.com/ranaroussi/yfinance">yfinance</a>.
+            For education only. Not financial advice.
+          </span>
+          <span>
+            Repository license unspecified. <a href={base + 'licenses.txt'}>Third-party licenses</a>
+          </span>
+        </div>
+      </div>
+    </footer>
+    <script>
+      const menu = document.querySelector<HTMLButtonElement>('.menu')!
+      const nav = document.querySelector('nav')!
+      function show(open: boolean) {
+        nav.classList.toggle('open', open)
+        menu.setAttribute('aria-expanded', String(open))
+        menu.textContent = open ? 'Close' : 'Menu'
+      }
+      menu.onclick = () => {
+        const opening = !nav.classList.contains('open')
+        show(opening)
+        if (opening) nav.querySelector('a')!.focus()
+      }
+      document.addEventListener('focusin', (e) => {
+        if (nav.classList.contains('open') && !(e.target as Element).closest('header')) show(false)
+      })
+      document.addEventListener('click', (e) => {
+        if (e.target !== menu) show(false)
+      })
+      document.addEventListener('keydown', (e) => {
+        if (e.key === 'Escape' && nav.classList.contains('open')) {
+          show(false)
+          menu.focus()
+        }
+      })
+      const links = [...nav.querySelectorAll('a')]
+      const targets = links.map((a) => document.getElementById(a.hash.slice(1)))
+      function current() {
+        const index = targets.findLastIndex((el) => el && el.getBoundingClientRect().top <= 125)
+        links.forEach((a, i) =>
+          i === index ? a.setAttribute('aria-current', 'location') : a.removeAttribute('aria-current'),
+        )
+      }
+      if (targets[0]) {
+        window.addEventListener('scroll', current, { passive: true })
+        current()
+      }
+    </script>
+  </body>
+</html>
