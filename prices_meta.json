@@ -1,0 +1,11 @@
+{
+  "downloaded": "2026-12-13",
+  "start": "2015-01-01",
+  "end": "latest",
+  "first_date": "2015-01-02",
+  "last_date": "2026-12-11",
+  "notes": [
+    "All tickers downloaded from yfinance without substitution."
+  ],
+  "substitutions": {}
+}

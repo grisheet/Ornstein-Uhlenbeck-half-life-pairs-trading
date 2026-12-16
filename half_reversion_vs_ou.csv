@@ -1,0 +1,10 @@
+universe,variant,pair,n_trades,pct_reached_half_in_trade,median_days_to_half_in_trade,pct_reached_half_posthoc,median_days_to_half_posthoc,median_half_life_entry,median_ou_first_passage_days,median_ratio_posthoc_to_half_life,median_ratio_posthoc_to_ou_first_passage,pct_reverted_exits_gap_half_closed
+selected,half_life_sized,all,4,0.0,,25.0,169.0,29.601493287907346,20.5,4.686589356421215,7.041666666666667,0.0
+selected,fixed_size,all,4,0.0,,25.0,169.0,29.601493287907346,20.5,4.686589356421215,7.041666666666667,0.0
+exploratory,half_life_sized,all,34,58.82352941176471,2.5,85.29411764705883,4.0,2.843782548451571,3.0,1.4750669510831755,1.5,36.84210526315789
+exploratory,fixed_size,all,27,70.37037037037037,3.0,81.48148148148148,4.5,2.880420020401319,3.0,1.5533656849985047,1.5833333333333335,26.08695652173913
+exploratory,half_life_sized,PEP/PG,3,0.0,,33.33333333333333,169.0,24.19676810214932,17.0,4.686589356421215,7.041666666666667,0.0
+exploratory,half_life_sized,KO/PG,4,25.0,9.0,75.0,76.0,15.34981888111039,11.0,2.4637940308957376,3.619047619047619,33.33333333333333
+exploratory,half_life_sized,SPY/IVV,24,75.0,2.0,100.0,3.0,2.618957139828204,3.0,1.2158370096200422,1.25,41.66666666666667
+exploratory,half_life_sized,EWA/EWC,2,50.0,27.0,50.0,27.0,11.041291095519929,9.0,2.318723082638582,3.0,100.0
+exploratory,half_life_sized,KO/PEP,1,0.0,,0.0,,35.00621847366537,24.0,,,0.0

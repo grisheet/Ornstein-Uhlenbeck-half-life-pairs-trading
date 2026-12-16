@@ -1,0 +1,14 @@
+# Minimum versions. The delivered results were produced with Python 3.14.8 and:
+# numpy 2.5.5, pandas 3.1.2, scipy 1.18.1, matplotlib 3.11.2, statsmodels 0.15.0, yfinance 1.8.0,
+# pytest 9.2.0, nbformat 5.11.1, nbconvert 7.18.0, ipykernel 7.4.0
+numpy>=2.0
+pandas>=2.2
+scipy>=1.13
+matplotlib>=3.9
+statsmodels>=0.14.2
+yfinance>=0.2.54
+pytest>=8.0
+# notebook (only needed for ou_pairs_walkthrough.ipynb / build_notebook.py)
+nbformat>=5.10
+nbconvert>=7.16
+ipykernel>=6.29
