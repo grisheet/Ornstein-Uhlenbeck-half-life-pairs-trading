@@ -1,5 +1,5 @@
 // GitHub Pages serves the root of main in branch mode. Only copy the generated
-// entry points and bundle. The chart sources already have their public paths.
+// entry points and bundle. The chart and video sources already have their public paths.
 import { copyFileSync, mkdirSync, readdirSync } from 'node:fs'
 import { dirname, join } from 'node:path'
 import { fileURLToPath } from 'node:url'

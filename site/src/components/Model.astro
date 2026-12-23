@@ -1,5 +1,6 @@
 ---
 import katex from 'katex'
+import SimulatedPaths from './SimulatedPaths.astro'
 import 'katex/dist/katex.min.css'
 import { rows, n, windowDays } from '../lib/data'
 const math = (tex: string) => katex.renderToString(tex, { displayMode: true })
@@ -34,13 +35,14 @@ const fits = rows('ou_parameters').filter((f) => f.set === 'selected')
   <h2>
     <span class="number">01</span>The model
   </h2>
-  {steps.map(([title, tex, desc]) => (
+  {steps.map(([title, tex, desc], i) => (
     <div class="step">
       <div>
         <h3>{title}</h3>
         <p>{desc}</p>
+        {i === 0 && <div class="equation" set:html={math(tex)} />}
       </div>
-      <div class="equation" set:html={math(tex)} />
+      {i === 0 ? <SimulatedPaths /> : <div class="equation" set:html={math(tex)} />}
     </div>
   ))}
   <div class="scroll" tabindex="0" role="region" aria-label="Estimates from formation data">
@@ -78,6 +80,9 @@ const fits = rows('ou_parameters').filter((f) => f.set === 'selected')
     gap: 6%;
     padding: 26px 0;
     border-top: 1px solid var(--border);
+  }
+  .step > div {
+    min-width: 0;
   }
   .step h3 {
     margin: 0 0 10px;

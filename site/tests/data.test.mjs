@@ -60,3 +60,21 @@ test('all nine report figures have a PNG source', () => {
     [1, 2, 3, 4, 5, 6, 7, 8, 9],
   )
 })
+
+test('both overview videos can start streaming before the full download', () => {
+  for (const file of ['overview.mp4', 'overview-720p.mp4']) {
+    const mp4 = readFileSync(new URL('../../media/' + file, import.meta.url))
+    assert.equal(mp4.toString('ascii', 4, 8), 'ftyp', file)
+    const metadata = mp4.indexOf('moov')
+    assert.ok(metadata > 0 && metadata < mp4.indexOf('mdat'), file + ' needs fast start')
+  }
+})
+
+test('the video captions and transcript include the closing disclaimer', () => {
+  const captions = readFileSync(new URL('../../media/overview.en.vtt', import.meta.url), 'utf8')
+  const transcript = readFileSync(new URL('../../media/transcript.txt', import.meta.url), 'utf8')
+  assert.match(captions, /^WEBVTT\s/)
+  for (const text of [captions, transcript]) {
+    assert.match(text.trim(), /Not financial advice\.$/)
+  }
+})

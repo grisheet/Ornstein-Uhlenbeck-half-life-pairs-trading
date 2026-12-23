@@ -1,0 +1,16 @@
+OU Research
+Half-life pairs trading
+
+When two stocks drift apart, how fast does the gap close? OU Research estimates how long it takes that gap to shrink by half.
+
+That's the half-life. For PepsiCo and Procter and Gamble, it was about forty-two trading days.
+
+Now watch what happens when we slow the recovery down. The half-life grows, so the model cuts the trade to sixty percent of its usual size.
+
+We tested eighteen pairs. Two passed at first. Neither held up after adjusting for multiple tests.
+
+In nearly five years, we saw just four trades. In all four, the trade ended before the gap shrank by half.
+
+After costs, the strategy lost three point eight two percent. Four trades are too few to tell if sizing helped.
+
+For educational use only. Not financial advice.

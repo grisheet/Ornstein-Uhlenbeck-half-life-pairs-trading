@@ -26,9 +26,15 @@ Run `python main.py` at the repository root with the Python dependencies install
 - `src/lib/model.ts` implements the daily model and rules. `src/lib/plot.ts` loads uPlot on demand. `tests/` checks the data and compares the port with Python. To regenerate the fixture, run `python site/tests/fixture.py` from the repository root. Python and the browser use different random streams, so the test supplies identical innovations.
 - `public/` holds the project mark and dependency license notices. The research repository has no declared license. [AUDIT.md](AUDIT.md) records the design and validation checks.
 
+## Overview video and display settings
+
+The [narrated overview](https://grisheet.github.io/Ornstein-Uhlenbeck-half-life-pairs-trading/#video) uses the MP4 files, WebP poster, English WebVTT captions and transcript in the repository's `media/` folder. The player offers 720p on screens up to 800 CSS pixels wide and 1080p elsewhere. The download link always points to the full-resolution MP4. Update the captions, transcript, poster and displayed runtime if you replace the video. The figures in the narration refer to the bundled study, so check them when you refresh the data.
+
+The header follows the device's color scheme until a visitor selects light or dark mode. The choice is saved locally under `ou-research:theme`. The study, Terms of Use and Privacy Policy share this setting.
+
 ## Publish from the main branch
 
-[GitHub Pages](https://grisheet.github.io/Ornstein-Uhlenbeck-half-life-pairs-trading/) serves the root of `main`. After a source or data change, run `npm run pages:prepare` in `site/` and commit the generated files with the changes. The command tests the data, checks types, builds and copies the static pages and assets to the repository root. The charts already live there. Keep `.nojekyll` so GitHub serves the HTML and `_astro/` assets directly.
+[GitHub Pages](https://grisheet.github.io/Ornstein-Uhlenbeck-half-life-pairs-trading/) serves the root of `main`. After a source or data change, run `npm run pages:prepare` in `site/` and commit the generated files with the changes. The command tests the data, checks types, builds and copies the static pages and assets to the repository root. The chart and video sources already live there. Keep `.nojekyll` so GitHub serves the HTML and `_astro/` assets directly.
 
 ## Optional Actions deployment
 

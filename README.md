@@ -1,6 +1,6 @@
 # OU half-life pairs trading: replication and out-of-sample test
 
-**[Open the interactive study](https://grisheet.github.io/Ornstein-Uhlenbeck-half-life-pairs-trading/)** · [Full report](REPORT.md) · [Notebook](ou_pairs_walkthrough.ipynb)
+**[Open the interactive study](https://grisheet.github.io/Ornstein-Uhlenbeck-half-life-pairs-trading/)** · [Watch the 53-second overview](https://grisheet.github.io/Ornstein-Uhlenbeck-half-life-pairs-trading/#video) · [Full report](REPORT.md) · [Notebook](ou_pairs_walkthrough.ipynb)
 
 Models a pairs-trading spread as an Ornstein-Uhlenbeck process, `dX = θ(μ − X)dt + σ dW`, estimates θ with a
 plain OLS regression of the change in the spread on its lagged level (no Kalman filter), converts it to a

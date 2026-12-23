@@ -27,6 +27,46 @@ const sections = [
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <script is:inline>
+      // Resolve the theme before first paint, even when storage is unavailable.
+      (() => {
+        const key = 'ou-research:theme'
+        const system = window.matchMedia('(prefers-color-scheme: dark)')
+        let preference
+        try {
+          preference = localStorage.getItem(key)
+        } catch {}
+        function apply() {
+          const dark = preference === 'dark' || (preference !== 'light' && system.matches)
+          document.documentElement.dataset.theme = dark ? 'dark' : 'light'
+          const button = document.getElementById('theme')
+          if (button) {
+            button.title = dark ? 'Switch to light mode' : 'Switch to dark mode'
+            button.setAttribute('aria-label', button.title)
+          }
+        }
+        apply()
+        system.addEventListener('change', apply)
+        window.addEventListener('storage', (event) => {
+          if (event.key === key || event.key === null) {
+            preference = event.newValue
+            apply()
+          }
+        })
+        document.addEventListener('DOMContentLoaded', () => {
+          const button = document.getElementById('theme')
+          apply()
+          button.hidden = false
+          button.onclick = () => {
+            preference = document.documentElement.dataset.theme === 'dark' ? 'light' : 'dark'
+            apply()
+            try {
+              localStorage.setItem(key, preference)
+            } catch {}
+          }
+        })
+      })()
+    </script>
     <title>{title} | OU Research</title>
     <meta name="description" content={description} />
     <link rel="canonical" href={new URL(Astro.url.pathname, Astro.site)} />
@@ -68,24 +108,35 @@ const sections = [
             </a>
           ))}
         </nav>
-        <a class="github" href={github}>
-          GitHub{' '}
-          <svg
-            width="15"
-            height="15"
-            viewBox="0 0 16 16"
-            style="width:15px"
-            fill="none"
-            stroke="currentColor"
-            stroke-width="1.5"
-            aria-hidden="true"
-          >
-            <path d="M3 13 13 3M4 3H13V12" />
-          </svg>
-        </a>
-        <button class="menu" aria-controls="nav" aria-expanded="false">
-          Menu
-        </button>
+        <div class="header-tools">
+          <a class="github" href={github}>
+            GitHub{' '}
+            <svg
+              width="15"
+              height="15"
+              viewBox="0 0 16 16"
+              style="width:15px"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="1.5"
+              aria-hidden="true"
+            >
+              <path d="M3 13 13 3M4 3H13V12" />
+            </svg>
+          </a>
+          <button type="button" id="theme" aria-label="Switch theme" hidden>
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path class="moon" d="M21 13.2A9 9 0 1 1 10.8 3a7.5 7.5 0 0 0 10.2 10.2Z" />
+              <g class="sun">
+                <circle cx="12" cy="12" r="4.3" />
+                <path d="M12 2v2m0 16v2M2 12h2m16 0h2M4.9 4.9l1.4 1.4m11.4 11.4 1.4 1.4M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4" />
+              </g>
+            </svg>
+          </button>
+          <button class="menu" aria-controls="nav" aria-expanded="false">
+            Menu
+          </button>
+        </div>
       </div>
     </header>
     <main id="content">

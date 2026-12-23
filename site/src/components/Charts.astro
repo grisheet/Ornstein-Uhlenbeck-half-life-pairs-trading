@@ -170,17 +170,22 @@ const notes = [
     object-fit: contain;
     width: 100%;
     height: clamp(190px, 18vw, 280px);
-    mix-blend-mode: multiply;
   }
   .thumb:hover {
     outline: 1px solid var(--body);
   }
   img {
-    filter: saturate(0.55);
+    --tone: saturate(0.55);
+    mix-blend-mode: multiply;
+    filter: var(--tone);
+  }
+  :global([data-theme='dark']) img {
+    mix-blend-mode: screen;
+    filter: var(--tone) invert(1) hue-rotate(180deg);
   }
   figure:nth-child(8) img,
   figure:nth-child(7) img {
-    filter: grayscale(1);
+    --tone: grayscale(1);
   }
   h4 {
     margin: 17px 0 8px;
@@ -211,7 +216,6 @@ const notes = [
   }
   .full img {
     display: block;
-    mix-blend-mode: multiply;
     max-height: 67dvh;
     max-width: 88vw;
     object-fit: contain;
@@ -222,7 +226,7 @@ const notes = [
   }
   .full img[src*='07_'],
   .full img[src*='08_'] {
-    filter: grayscale(1);
+    --tone: grayscale(1);
   }
   :global(body:has(dialog[open])) {
     overflow: hidden;

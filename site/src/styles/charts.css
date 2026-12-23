@@ -42,7 +42,7 @@ input[type='range'] {
   content: '';
   position: absolute;
   inset: 12% 0 20%;
-  background: #e3e6e8;
+  background: var(--placeholder);
 }
 .pending:before {
   inset: 1% 75% 92% 0;
@@ -83,6 +83,9 @@ input[type='range'] {
   }
 }
 
+.uplot .u-hz .u-cursor-x {
+  border-color: var(--muted);
+}
 .uplot .u-cursor-pt {
   border-radius: 0;
 }

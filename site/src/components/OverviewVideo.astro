@@ -1,0 +1,192 @@
+---
+import { base, source } from '../lib/data'
+const media = base + 'media/'
+const paragraphs = source('media/transcript.txt').trim().split(/\r?\n\r?\n/).slice(1)
+---
+
+<figure id="video" aria-label="Study overview video">
+  <div class="player">
+    <video
+      controls
+      playsinline
+      preload="none"
+      width="1920"
+      height="1080"
+      poster={media + 'overview.webp'}
+      aria-label="Half-life pairs trading, narrated overview"
+    >
+      <source src={media + 'overview-720p.mp4'} type="video/mp4" media="(max-width: 800px)" />
+      <source src={media + 'overview.mp4'} type="video/mp4" />
+      <track kind="captions" src={media + 'overview.en.vtt'} srclang="en" label="English" />
+      <a href={media + 'overview.mp4'}>Watch the video as an MP4</a>
+    </video>
+    <button type="button" class="play" aria-label="Play video overview" hidden>
+      <svg width="64" height="64" viewBox="0 0 64 64" aria-hidden="true">
+        <circle cx="32" cy="32" r="30" stroke-width="1.5" />
+        <path d="M26 20 44 32 26 44Z" />
+      </svg>
+    </button>
+  </div>
+  <figcaption>
+    <span class="label">Video overview <time datetime="PT52.8S">0:53</time></span>
+    <details>
+      <summary>
+        Transcript
+        <svg width="14" height="14" viewBox="0 0 16 16" aria-hidden="true">
+          <path d="m3 6 5 5 5-5" />
+        </svg>
+      </summary>
+      <div class="text">
+        {paragraphs.map((part) => <p>{part}</p>)}
+        <a href={media + 'transcript.txt'} download>Download transcript</a>
+      </div>
+    </details>
+    <a class="download" href={media + 'overview.mp4'} download="OU-Research.mp4"
+       title="Download video (MP4)" aria-label="Download video (MP4)">
+      <svg width="18" height="18" viewBox="0 0 20 20" aria-hidden="true">
+        <path d="M10 1v12m-5-5 5 5 5-5M2 13v5h16v-5" />
+      </svg>
+    </a>
+  </figcaption>
+</figure>
+<style>
+  figure {
+    width: 100%;
+    max-width: 680px;
+    margin: clamp(10px, 70px - 4vw, 38px) auto 0;
+  }
+  .player {
+    position: relative;
+    background: #090d10;
+    color-scheme: dark;
+  }
+  video {
+    display: block;
+    width: 100%;
+    height: auto;
+    aspect-ratio: 16 / 9;
+  }
+  .play {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    padding: 0 0 0 31%;
+    border: 0;
+    background: transparent;
+    color: #f3f4f5;
+  }
+  .play svg {
+    display: block;
+    margin: auto;
+    width: clamp(48px, 5vw, 66px);
+    height: auto;
+  }
+  .play circle {
+    stroke: currentColor;
+    fill: #090d10;
+  }
+  .play path {
+    fill: currentColor;
+  }
+  .play:hover circle, .play:focus-visible circle {
+    fill: currentColor;
+  }
+  .play:hover path, .play:focus-visible path {
+    fill: #090d10;
+  }
+  figcaption {
+    position: relative;
+    margin-top: 6px;
+    font-size: 14px;
+  }
+  .label, .download, summary {
+    display: flex;
+    align-items: center;
+    gap: 7px;
+    height: 36px;
+  }
+  .label, .download {
+    position: absolute;
+    top: 0;
+  }
+  .label {
+    left: 0;
+    font-weight: 500;
+  }
+  time {
+    color: var(--muted);
+    font: 13px var(--mono);
+  }
+  .download {
+    right: 0;
+    width: 36px;
+    justify-content: center;
+  }
+  .download:hover {
+    background: var(--surface);
+  }
+  summary {
+    list-style: none;
+    margin: 0 46px 0 auto;
+    width: fit-content;
+  }
+  summary::-webkit-details-marker {
+    display: none;
+  }
+  figcaption svg {
+    stroke: currentColor;
+    stroke-width: 1.5;
+    fill: none;
+  }
+  details[open] svg {
+    transform: rotate(180deg);
+  }
+  .text {
+    margin-top: 6px;
+    border-top: 1px solid var(--border);
+    padding-top: 16px;
+  }
+  .text p {
+    font-size: 16px;
+  }
+  .text a {
+    display: inline-block;
+    margin-top: 16px;
+  }
+  @media (max-width: 800px) {
+    figure {
+      margin-top: 34px;
+    }
+  }
+  @media (max-width: 440px) {
+    figcaption {
+      font-size: 13px;
+    }
+    summary {
+      margin-right: 38px;
+    }
+    summary, .label {
+      gap: 4px;
+    }
+  }
+</style>
+<script>
+  const video = document.querySelector<HTMLVideoElement>('#video video')!
+  const play = document.querySelector<HTMLButtonElement>('#video .play')!
+  function showControls() {
+    play.hidden = true
+    video.controls = true
+  }
+  // Without JavaScript the browser's own play button is always available.
+  if (!video.error && video.paused) {
+    video.controls = false
+    play.hidden = false
+  }
+  video.addEventListener('error', showControls)
+  video.addEventListener('play', showControls)
+  play.onclick = () => {
+    showControls()
+    video.focus({ preventScroll: true })
+    video.play().catch(showControls)
+  }
+</script>

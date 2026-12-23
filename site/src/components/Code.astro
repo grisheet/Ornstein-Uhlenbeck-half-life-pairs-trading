@@ -53,7 +53,18 @@ const samples = [
     .join('\n')
     .trimEnd()
   const link = fileLink(file) + '#L' + (i + 1) + '-L' + (i + code.split('\n').length)
-  const html = highlighter.codeToHtml(code, { lang: 'python', theme: 'slate' })
+  const html = highlighter.codeToHtml(code, {
+    lang: 'python',
+    theme: 'slate',
+    colorReplacements: {
+      '#e9ecee': 'var(--surface)',
+      '#20252a': 'var(--body)',
+      '#101215': 'var(--ink)',
+      '#444e58': 'var(--copy)',
+      '#515a61': 'var(--muted)',
+      '#202428': 'var(--ink)',
+    },
+  })
   return { file, name, description, link, html, i }
 })
 highlighter.dispose()

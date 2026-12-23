@@ -1,0 +1,65 @@
+WEBVTT
+
+00:00:00.470 --> 00:00:02.460
+When two stocks drift apart,
+
+00:00:02.500 --> 00:00:04.530
+how fast does the gap close?
+
+00:00:04.810 --> 00:00:06.750
+OU Research estimates
+
+00:00:06.800 --> 00:00:09.760
+how long it takes that gap
+to shrink by half.
+
+00:00:09.890 --> 00:00:11.480
+That's the half-life.
+
+00:00:11.600 --> 00:00:13.620
+For PepsiCo and Procter & Gamble,
+
+00:00:13.650 --> 00:00:16.460
+it was about 42 trading days.
+
+00:00:17.020 --> 00:00:20.420
+Now watch what happens when
+we slow the recovery down.
+
+00:00:20.820 --> 00:00:22.250 line:10%
+The half-life grows,
+
+00:00:22.280 --> 00:00:25.920 line:10%
+so the model cuts the trade
+to 60% of its usual size.
+
+00:00:26.480 --> 00:00:28.070
+We tested 18 pairs.
+
+00:00:28.140 --> 00:00:29.560
+Two passed at first.
+
+00:00:29.880 --> 00:00:33.290
+Neither held up after adjusting
+for multiple tests.
+
+00:00:33.630 --> 00:00:36.870
+In nearly five years,
+we saw just four trades.
+
+00:00:36.980 --> 00:00:40.510 line:10%
+In all four, the trade ended before
+the gap shrank by half.
+
+00:00:40.770 --> 00:00:44.280
+After costs, the strategy lost 3.82%.
+
+00:00:44.420 --> 00:00:47.950 line:10%
+Four trades are too few
+to tell if sizing helped.
+
+00:00:48.720 --> 00:00:50.520 line:60%
+For educational use only.
+
+00:00:50.580 --> 00:00:52.410 line:60%
+Not financial advice.

@@ -1,0 +1,82 @@
+---
+import { seed, testParams, windowDays } from '../lib/data'
+import { paths } from '../lib/paths'
+const series = paths(seed, testParams, windowDays)
+---
+
+<figure
+  class="paths"
+  data-seed={seed}
+  data-params={JSON.stringify(testParams)}
+  data-length={windowDays}
+>
+  <svg
+    viewBox="0 0 560 325"
+    role="img"
+    aria-label="Simulated Ornstein-Uhlenbeck paths fluctuating around a common long-run mean"
+  >
+    <g transform="translate(36 0)">
+      {[-2, -1, 0, 1, 2].map((k) => (
+        <g transform={'translate(0 ' + (146 - k * 60.5) + ')'}>
+          <line x1="0" x2="508" class="guide" />
+          <text x="-10" y="4" text-anchor="end">
+            {(testParams[1] + k / 10).toFixed(1)}
+          </text>
+        </g>
+      ))}
+      {[0, 50, 100, 150, 200, 250].map((t) => (
+        <g transform={'translate(' + (t * 508) / windowDays + ' 0)'}>
+          <line y1="6" y2="284" class="guide" />
+          <text y="305" text-anchor="middle">
+            {t}
+          </text>
+        </g>
+      ))}
+      {series.slice(0, -1).map((p) => (
+        <polyline points={p} fill="none" stroke="var(--path)" stroke-opacity=".44" stroke-width="1" />
+      ))}
+      <line x2="508" y1="146" y2="146" stroke="var(--series-2)" stroke-dasharray="6 5" stroke-width="1.6" />
+      <polyline
+        points={series.at(-1)}
+        fill="none"
+        stroke="var(--series-1)"
+        stroke-width="2.3"
+        stroke-linejoin="round"
+      />
+      <text x="516" y="150" style="fill:var(--series-2);font-size:16px">
+        μ
+      </text>
+    </g>
+  </svg>
+  <figcaption class="flex">
+    <span>
+      <span class="figNo">Fig. 01</span>Simulated OU paths{' '}
+      <span class="units"> · {windowDays} days</span>
+    </span>
+    <button id="regen" aria-label="Resimulate OU paths">
+      <svg
+        width="16"
+        height="16"
+        viewBox="0 0 20 20"
+        fill="none"
+        stroke="currentColor"
+        stroke-width="1.6"
+        aria-hidden="true"
+      >
+        <path d="M17 8A7 7 0 1 0 16 14M17 3V8H12" />
+      </svg>
+      Resimulate
+    </button>
+    <span class="sr" aria-live="polite"></span>
+  </figcaption>
+</figure>
+<script>
+  import { paths } from '../lib/paths'
+  const figure = document.querySelector<HTMLElement>('.paths')!
+  let seed = Number(figure.dataset.seed)
+  document.getElementById('regen')!.onclick = () => {
+    const next = paths(++seed, JSON.parse(figure.dataset.params!), Number(figure.dataset.length))
+    figure.querySelectorAll('polyline').forEach((p, i) => p.setAttribute('points', next[i]))
+    figure.querySelector('.sr')!.textContent = 'New simulation, seed ' + seed
+  }
+</script>

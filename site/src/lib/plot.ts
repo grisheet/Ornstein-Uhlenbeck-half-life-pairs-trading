@@ -3,15 +3,17 @@ import 'uplot/dist/uPlot.min.css'
 import { gaussian, simulate, fit, halfLife, rules } from './model'
 import type { Row } from './data'
 
-const colors = ['#166c72', '#9b4d32', '#535e68', '#596f74']
+// uPlot draws on canvas, so resolve the same CSS colors as the HTML legend on each draw.
+const style = getComputedStyle(document.documentElement)
+const color = (name: string) => style.getPropertyValue('--' + name).trim()
 const get = <T extends HTMLElement = HTMLElement>(el: ParentNode, selector: string) =>
   el.querySelector<T>(selector)!
 const input = (id: string) => get<HTMLInputElement>(document, '#' + id)
 const fmt = (v: number, d = 2) => (isFinite(v) ? v.toFixed(d).replace('-', '−') : '∞')
 const axis: uPlot.Axis = {
   font: '12px "IBM Plex Mono", monospace',
-  stroke: '#515b64',
-  grid: { stroke: '#d2d7da', width: 1 },
+  stroke: () => color('muted'),
+  grid: { stroke: () => color('grid'), width: 1 },
   ticks: { show: false },
   gap: 9,
 }
@@ -32,9 +34,9 @@ function regimeLayer(values: Line['values'], band: Regimes) {
     ctx.beginPath()
     ctx.rect(left, top, width, height)
     ctx.clip()
-    ctx.fillStyle = 'rgba(31,105,112,0.10)'
+    ctx.fillStyle = color('band')
     ctx.fillRect(left, y(band.high), width, y(band.low) - y(band.high))
-    ctx.fillStyle = 'rgba(156,78,52,0.17)'
+    ctx.fillStyle = color('flag')
     let start = -1
     for (let i = 0; i <= values.length; i++) {
       const value = values[i]
@@ -46,7 +48,7 @@ function regimeLayer(values: Line['values'], band: Regimes) {
         start = -1
       }
     }
-    ctx.strokeStyle = '#333b40'
+    ctx.strokeStyle = color('body')
     ctx.setLineDash([3, 4])
     ctx.beginPath()
     ctx.moveTo(x(band.split), top)
@@ -61,6 +63,9 @@ function graph(root: HTMLElement) {
     scrub = get<HTMLInputElement>(root, '.scrub'),
     output = get(root, '.readout')
   let chart: uPlot | undefined
+  new MutationObserver(() => chart?.redraw()).observe(document.documentElement, {
+    attributeFilter: ['data-theme'],
+  })
   new ResizeObserver(() => {
     if (chart && box.clientWidth) chart.setSize({ width: box.clientWidth, height: box.clientHeight })
   }).observe(box)
@@ -73,7 +78,7 @@ function graph(root: HTMLElement) {
     const metrics = [label(0), ...lines.map((l) => l.name)].map((text, i) => {
       const span = document.createElement('span')
       if (i) {
-        span.style.setProperty('--color', colors[i - 1])
+        span.style.setProperty('--color', `var(--series-${i})`)
         span.className = lines[i - 1].dashed ? 'dash' : 'line'
       }
       span.textContent = text
@@ -106,7 +111,7 @@ function graph(root: HTMLElement) {
         {},
         ...lines.map((l, j) => ({
           label: l.name,
-          stroke: colors[j],
+          stroke: () => color('series-' + (j + 1)),
           width: 1.6,
           dash: l.dashed ? [7, 5] : [],
           points: { show: false },
