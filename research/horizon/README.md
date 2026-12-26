@@ -65,6 +65,8 @@ We used the latest public quarterly holdings of the iShares Core S&P Small-Cap E
 
 [Training dates](reference/folds.csv) · [Quarterly sums](reference/quarters.csv) · [Calibration sums](reference/calibration_blocks.csv) · [Input fingerprints](reference/sources.json)
 
+The [paper forecast observer](MONITOR.md) can now record these comparisons alongside the 2027 scanner without changing approvals. A 252-session historical replay matched all 55 signals and outcomes from 2024. No prospective data have been collected.
+
 ## Reproduce
 
 Use Python 3.12 in the `horizon` folder. Keep sibling directories together. These commands need only the code and reference tables.

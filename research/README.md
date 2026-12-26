@@ -35,6 +35,8 @@ Read the studies in order to see how each question arose. Returns are cumulative
 
 The [2027 scanner](forward/README.md) checks all 800 stocks around rank 2,100 from supplied point-in-time data. It separates historical replays from new observations, records rejections and missing stock-loan or quote data, and tracks hypothetical outcomes. In a replay of all 252 sessions of 2024 it recovered 55 signals, including three positive forecasts. It now checks quotes at entry and exit, displayed quantities and daily borrowing evidence for a separate whole-share simulation. No forward record or broker connection exists.
 
+The [forecast observer](horizon/MONITOR.md) separately tracks price changes and four-session profit forecasts for every approved and rejected signal. A day-by-day replay matched all 55 observations from 2024.
+
 ## Check the results
 
 The public checkout contains analysis code, protocols, tests, fitted coefficients, aggregate tables and the monthly account balances used by the explorer. The reports and charts work without private inputs. See the [main comparisons](midcap/payoff/reference/summary.csv), [four-session results](midcap/payoff/reference/short_summary.csv), [sizing tests](midcap/payoff/reference/sizing.csv) and [quarterly reconciliation](midcap/payoff/audit/quarter_check.csv).

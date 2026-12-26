@@ -12,6 +12,8 @@ The journal measures forecast quality at equal dollars per leg. The hypothetical
 
 The journal now also records a **whole-share quote check** for every sized opportunity, including exclusions. This leaves the forecast, selection rule and equal-dollar series unchanged. The new check uses an isolated $100,000 account per signal to set quantities before seeing any later quote. It applies the earlier 5% gross limit per pair, 0.1% estimated daily risk budget, 1% pair imbalance limit and reserved net and beta limits. It does not combine concurrent trades. The sizing field indicates whether a lot fits. The separate approved flag indicates whether the profit forecast is positive.
 
+An optional [forecast observer](../horizon/MONITOR.md) reads the scanner journal after the close to compare the original and adjusted OU move estimates. It records all signals in its own database. The scanner and approval threshold stay unchanged.
+
 ## Try a synthetic example
 
 Use Python 3.12 and keep the sibling directories in place. Run from the `forward` folder in a fresh copy.

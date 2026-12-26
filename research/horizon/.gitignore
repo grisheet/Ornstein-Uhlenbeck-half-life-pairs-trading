@@ -2,3 +2,4 @@ inputs/
 runs/
 .venv/
 .ruff_cache/
+journal/
