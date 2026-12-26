@@ -1,6 +1,6 @@
 # OU pairs trading research
 
-[20-year comparison](https://grisheet.github.io/Ornstein-Uhlenbeck-half-life-pairs-trading/#validation) · [Interactive explorer](https://grisheet.github.io/Ornstein-Uhlenbeck-half-life-pairs-trading/validation/) · [Latest findings](execution/README.md) · [Original project](../README.md)
+[20-year comparison](https://grisheet.github.io/Ornstein-Uhlenbeck-half-life-pairs-trading/#validation) · [Interactive explorer](https://grisheet.github.io/Ornstein-Uhlenbeck-half-life-pairs-trading/validation/) · [Latest findings](horizon/README.md) · [Original project](../README.md)
 
 **No test established reliable profitability.** The five- and ten-session review model turned a simulated $10,000 into $9,788.28 from 2005 through 2024. A four-session follow-up on two additional groups ended at $10,158.70. Without 2008 its gain fell to 0.07%. When both orders took one more session and trading and borrowing costs doubled, that account ended at $9,804.94.
 
@@ -11,6 +11,8 @@ The [entry timing study](entry/README.md) found that waiting one session missed 
 The [40-year test across stock groups](transfer/README.md) found that the one-session rule lost money in both new groups in both periods. A four-session comparison earned 2.58% over 2005–2024. Removing 2008 from both training and trading changed the gain to a 1.32% loss. Excluding 2020 instead produced a 0.45% loss.
 
 The [execution study](execution/README.md) found that the best three entry dates accounted for more than the entire 2005–2024 gain. Missing those dates and recalculating subsequent positions left a 0.76% loss. At fixed trade sizes, only two of 187,460 possible three-date omissions erased the gain. All 16 uncertainty intervals included zero.
+
+The [four-session forecast study](horizon/README.md) trained the model for the actual holding period. The rank 2,100 and combined accounts gained 3.52% and 2.31% over 2005–2024, then lost 1.40% and 1.68% with delayed fills and doubled costs. The raw half-life formula predicted larger moves than occurred. Adjusting it using older data reduced error, with no clear advantage over predicting no change.
 
 ## Research archive
 
@@ -27,6 +29,7 @@ Read the studies in order to see how each question arose. Returns are cumulative
 | [7. Entry timing and exposure](entry/README.md) | Allowing for expiring positions improved exposure control. Neither timing model showed reliable profits. | [Local forecast journal](entry/JOURNAL.md) |
 | [8. Stock groups and crisis years](transfer/README.md) | Four-session gains weakened on later signals and reversed under stress. | [Year-by-year exclusions](transfer/reference/influence.csv) |
 | [9. Missed trades and execution costs](execution/README.md) | Trades involving a stock below $10 earned more than the whole account. The outcome depended on execution timing. | [Missed-entry scenarios](execution/reference/scenarios.csv) |
+| [10. Forecast horizon and recovery](horizon/README.md) | The four-session forecast had higher base gains, more exposure and losses under stress. The new IJR sample produced only two original-window trades. | [Account results](horizon/reference/accounts.csv) |
 
 ## Forward paper journal
 

@@ -1,0 +1,290 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="color-scheme" content="light dark">
+<meta name="description" content="Explore four-session pairs trades, forecast errors and trading costs across US stock groups.">
+<title>Timing the recovery · OU Research 10</title>
+<style>
+:root{--bg:#eef1f2;--surface:#fff;--ink:#122330;--muted:#506373;--rule:#dbe2e6;--blue:#1559ad;--green:#087161;--rust:#ac4325;--tint:#e9f1fc;--warn:#fff2d9;--warning:#694100;--mono:ui-monospace,'SFMono-Regular',Consolas,'Liberation Mono',monospace}
+*{box-sizing:border-box}
+html{color-scheme:light}
+html.dark{color-scheme:dark;--bg:#0c141c;--surface:#121f2a;--ink:#edf4f9;--muted:#abc0d1;--rule:#30414f;--blue:#83baff;--green:#5dd7bd;--rust:#ffa17f;--tint:#1b324b;--warn:#352b1e;--warning:#ffce7d}
+body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.5 -apple-system,BlinkMacSystemFont,'Segoe UI',Arial,sans-serif;font-variant-numeric:tabular-nums}
+header{background:#0a1928;color:#f2f6fa;border-top:4px solid #5bdac0}
+.wrap{margin:auto;width:min(1180px,92%)}
+nav,.row,.legend,.pair{display:flex;align-items:center;justify-content:space-between;gap:14px}
+nav{padding:17px 0 16px;border-bottom:1px solid #2b3e4f}
+.logo,.micro,th,label,.tag,.legend,.chartread,.badge,footer,.eyebrow{font:600 11px/1.5 var(--mono);letter-spacing:.08em;text-transform:uppercase}
+.logo{display:flex;align-items:center;gap:12px;font-size:13px;letter-spacing:.12em}
+.logo svg{width:32px}
+.eyebrow{color:#71dfca;margin-bottom:12px}
+header h1{font-size:clamp(34px,4.5vw,58px);line-height:1.05;letter-spacing:-.05em;margin:0;font-weight:600}
+h2,h3,p{margin:0}
+h2{font-size:23px;letter-spacing:-.035em;line-height:1.2}
+h3{font-size:17px;line-height:1.35;letter-spacing:-.02em}
+.headline{padding:34px 0 40px;display:grid;grid-template-columns:1.4fr 1fr;gap:5%;align-items:end}
+.headline p{color:#c8d8e5;max-width:540px;font-size:16px;line-height:1.55}
+button,select{font:inherit;cursor:pointer;color:inherit}
+#mode{background:#14293a;border:1px solid #445566;border-radius:5px;padding:6px 13px;color:#e7f1f8;font-size:13px}
+#mode:hover{background:#243d53}
+button:focus-visible,select:focus-visible,summary:focus-visible,input:focus-visible,a:focus-visible{outline:3px solid #3896fc;outline-offset:3px}
+.filters{display:grid;grid-template-columns:1.15fr 1fr 1.15fr;gap:20px;padding:20px 0 21px}
+label{display:grid;gap:6px;color:var(--muted)}
+select{appearance:auto;font:500 15px/1.35 -apple-system,BlinkMacSystemFont,'Segoe UI',Arial,sans-serif;letter-spacing:0;text-transform:none;padding:10px 9px;background:var(--surface);border-radius:5px;min-width:0;width:100%;border:1px solid var(--rule);color:var(--ink)}
+main{padding-bottom:25px}
+.panel{background:var(--surface);border-radius:10px;border:1px solid var(--rule);margin-bottom:18px}
+.pad{padding:24px 26px}
+.micro,.tag,th,.legend,.chartread,footer{color:var(--muted)}
+.micro{color:var(--blue);margin-bottom:6px}
+.badge{background:var(--tint);color:var(--blue);padding:6px 9px;border-radius:4px}
+.stats{display:grid;grid-template-columns:repeat(4,1fr);border:solid var(--rule);border-width:1px 0;margin-top:22px}
+.stats article{padding:15px 18px;border-left:1px solid var(--rule)}
+.stats article:first-child{border:0;padding-left:0}
+.big{font-size:clamp(27px,3vw,40px);line-height:1.12;font-weight:550;letter-spacing:-.045em;display:block;margin:6px 0}
+.small,.explain,summary{font-size:14px;line-height:1.55;color:var(--muted)}
+.small{font-size:13px}
+.up{color:var(--green)}.down{color:var(--rust)}.blue{color:var(--blue)}
+.grid{display:grid;grid-template-columns:1.23fr 1fr;gap:34px;margin-top:24px;align-items:start}
+.grid>*{min-width:0}
+.legend{flex-wrap:wrap;font-size:10px;gap:13px;letter-spacing:.04em}
+.legend span:before{content:"";display:inline-block;width:18px;height:3px;vertical-align:middle;margin-right:7px;background:var(--blue)}
+.legend span:last-child:before{background:none;height:0;border-top:2px dashed var(--rust)}
+#plot{width:100%;height:225px;display:block;margin-top:8px;overflow:visible}
+#plot text{font:11px var(--mono);fill:var(--muted)}
+input{width:calc(100% - 68px);accent-color:var(--blue);margin:0 14px 0 54px;height:16px;cursor:pointer}
+.chartread{display:flex;justify-content:space-between;gap:9px;letter-spacing:0;flex-wrap:wrap;font-size:12px;margin:7px 0}
+.line{border-top:1px solid var(--rule);margin-top:19px;padding-top:15px}
+table{border-collapse:collapse;width:100%;text-align:right;font:13px/1.4 var(--mono);letter-spacing:-.02em}
+th,td{padding:10px 6px;border-bottom:1px solid var(--rule)}
+th{font-size:10px;letter-spacing:.04em}
+th:first-child,td:first-child{text-align:left;padding-left:4px}
+tr:last-child td{border:0}
+tbody tr[aria-current=true]{background:var(--tint)}
+tbody tr:hover{background:var(--bg)}
+#compare button{padding:4px 2px;font:600 14px/1.35 -apple-system,BlinkMacSystemFont,'Segoe UI',Arial,sans-serif;border:0;background:none;color:var(--blue);text-align:left}
+#compare button:hover{text-decoration:underline}
+#compare td{padding-block:8px}
+#method{margin-top:14px;min-height:43px}
+details{border-top:1px solid var(--rule);margin-top:18px}
+summary{font-weight:600;cursor:pointer;padding-top:14px;color:var(--blue)}
+details p,details table{margin-top:13px}
+.scroll{overflow:auto}
+#notice,.callout{border-left:3px solid #d89d45;background:var(--warn);color:var(--warning);padding:12px 16px;margin-bottom:17px;font-size:14px}
+#notice[hidden]{display:none}
+.callout{margin:15px 0 0}
+#bars{margin:15px 0 10px}
+.bar{display:grid;grid-template-columns:98px 1fr 72px;gap:9px;align-items:center;margin:14px 0;font-size:14px}
+.bar .v{font:13px var(--mono);text-align:right}
+.track{position:relative;height:13px;background:var(--bg);border-radius:2px}
+.track i,.track b{position:absolute;display:block;top:0;bottom:0;border-radius:2px}
+.track i{width:1px;background:var(--muted);top:-3px;bottom:-3px}
+#inference p,#forecast p{margin-top:11px}
+#inference td:first-child{font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Arial,sans-serif;font-weight:500;letter-spacing:0}
+#inference table{min-width:540px}
+a{color:var(--blue)}
+footer{display:flex;justify-content:space-between;gap:16px;padding:6px 0 20px;flex-wrap:wrap;font-weight:500}
+@media(max-width:940px){.grid{grid-template-columns:1fr;gap:24px}.headline{grid-template-columns:1fr;gap:15px}.headline p{max-width:700px}.stats article{padding:13px}.pad{padding:22px}.filters{gap:12px}.tag{font-size:10px}}
+@media(max-width:670px){.filters{grid-template-columns:1fr 1fr;gap:12px}.filters label:first-child{grid-column:1/-1}select{font-size:14px;padding:9px 5px}.stats{grid-template-columns:1fr 1fr}.stats article:nth-child(odd){border-left:0;padding-left:0}.stats article:nth-child(-n+2){border-bottom:1px solid var(--rule)}.stats article{padding:12px}.row{flex-wrap:wrap;gap:10px}.pad{padding:18px 15px}.headline{padding:24px 0}.headline p{font-size:15px}.logo{font-size:11px}.badge{font-size:10px}h2{font-size:21px}.big{font-size:28px}.chartread,table{font-size:12px}#compare button{font-size:13px}.small{font-size:12px}.bar{grid-template-columns:84px 1fr 65px;font-size:13px}td,th{padding:8px 4px}.chartread{letter-spacing:-.03em;font-size:11px}#plot{height:184px}.legend{gap:10px}}
+@media(max-width:410px){.filters{grid-template-columns:1fr}.tag{font-size:9px}.logo{gap:8px}.small{font-size:12px}#compare button,table,.chartread{font-size:11px}td,th{padding:8px 2px}.legend{font-size:9px}.stats article{padding:10px 6px}#mode{padding:6px 8px}.bar{grid-template-columns:74px 1fr 56px;gap:6px}.bar .v{font-size:11px}}
+@media print{.wrap{width:100%}header,nav{background:white;color:black}#mode,input{display:none}.headline p,.eyebrow{color:#283b48}.panel{break-inside:avoid}body{background:#fff}.headline{padding:15px 0}.grid{grid-template-columns:1fr 1fr}.stats article{padding:8px}.pad{padding:14px}.logo svg{display:none}}
+</style>
+</head>
+<body>
+<header>
+<div class="wrap">
+<nav><div class="logo"><svg width="32" height="25" viewBox="0 0 32 25" aria-hidden="true"><path d="M1 3 L9 5 L14 12 L20 9 L31 13" fill="none" stroke="#67e5cf" stroke-width="2.6"/><path d="M1 22 L8 19 L14 14 L21 17 L31 13" fill="none" stroke="#fff" stroke-width="2.6"/></svg>OU RESEARCH &nbsp; / &nbsp; 10</div><button id="mode" type="button">Dark mode</button></nav>
+<div class="headline">
+<div><div class="eyebrow">Pairs trading &nbsp; / &nbsp; Forecast accuracy</div><h1>Timing the recovery</h1></div>
+<p>The four-day forecast earned 3.52% and 2.31% in the two main simulations over 20 years. A one-day delay and doubled costs erased both gains. Profitability remains unproven.</p>
+</div>
+</div>
+</header>
+<main class="wrap">
+<noscript>Enable JavaScript to explore the saved results. No internet connection is required.</noscript>
+<div class="filters">
+<label>Stock group<select id="group">
+<option value="bridge">Across size rank 2,100</option>
+<option value="combined">Combined mid-cap groups</option>
+<option value="leaders">Largest 100 stocks</option>
+<option value="small">Across size rank 2,900</option>
+<option value="fund">IJR small-cap holdings</option>
+</select></label>
+<label>Period<select id="period"><option value="2005">2005–2024</option><option value="1985">1985–2004</option><option value="2025">2025–Dec 23, 2026</option></select></label>
+<label>Signal window<select id="segment"><option value="standard">Original · 22+ days left</option><option value="late">Later · 6–21 days left</option></select></label>
+</div>
+<div id="notice" hidden></div>
+<section class="panel pad" aria-labelledby="heading">
+<div class="row"><div><div class="micro">01 &nbsp; / &nbsp; Simulated trading</div><h2 id="heading">Four-day forecast</h2></div><span class="badge" id="tag"></span></div>
+<div class="stats" id="stats" aria-live="polite"></div>
+<div class="grid">
+<div>
+<div class="row"><h3>Account balance</h3><div class="legend"><span>Base</span><span>Stress</span></div></div>
+<svg id="plot" role="img" aria-label="Year-end account balances"></svg>
+<input id="year" type="range" min="0" max="20" step="1" value="20" aria-label="Inspect year-end account balance">
+<div class="chartread" id="read" aria-live="polite"></div>
+<p class="small">Each simulation starts at $100,000. Move the slider to inspect year-end balances. <span id="partial"></span></p>
+</div>
+<div>
+<h3>Compare trading rules</h3>
+<p class="small">Select a rule to update the chart. All trades last four sessions unless a price goes missing.</p>
+<table id="compare" aria-label="Cumulative return after charges"><thead><tr><th>Rule</th><th>Trades¹</th><th>Base</th><th>Stress</th></tr></thead><tbody></tbody></table>
+<div class="explain" id="method"></div>
+<div class="small">¹ Completed trades at base costs. All returns are cumulative.</div>
+</div>
+</div>
+<p id="insight" class="line explain"></p>
+<details><summary>Trading costs, risk and annual results</summary>
+<p class="explain">Base entry is the next close. The account pays 0.10% on each dollar traded and 2% annual borrowing on the short position. Stress moves both fills one session later and doubles both rates. These are hypothetical fills. Cash earns no interest. A missing entry price cancels the pair. A missing held price triggers a 30% adverse move on that leg and closes both stocks.</p>
+<div class="scroll"><table id="risk" aria-label="Execution and costs"></table></div>
+<div class="scroll"><table id="annual" aria-label="Annual account returns"></table></div>
+</details>
+</section>
+<section class="panel pad" id="forecast">
+<div class="micro">02 &nbsp; / &nbsp; The half-life estimate</div>
+<h2>How much did the gap close?</h2>
+<p class="explain" id="definition"></p>
+<div class="grid"><div><h3>Average move after entry</h3><div id="bars"></div><p id="prefill" class="small"></p></div>
+<div><h3>Error compared with assuming no change</h3><table id="errors" aria-label="Average squared errors"></table>
+<p class="small">A negative difference means less error. These comparisons measure forecast accuracy rather than money earned.</p>
+</div></div>
+<div class="callout">The adjusted formula uses older data to shrink each forecast. It improved on the original in both main groups, but its advantage over no change or a simple historical average remained uncertain. This follow-up did not change any trades.</div>
+</section>
+<section class="panel pad" id="inference">
+<div class="micro">03 &nbsp; / &nbsp; Strength of evidence</div>
+<h2>Could the gains be chance?</h2>
+<p class="explain" id="why"></p>
+<details id="tests"><summary>See the adjusted intervals for this group</summary><div class="scroll" id="limits"></div>
+<p class="small">Positive values favor the first method. Annual net uses summed daily returns divided by 20. Comparisons match average gross exposure using hindsight. Error reductions are in squared basis points. The two columns use four- and eight-quarter blocks, each with 50,000 paired draws that retain idle quarters. Intervals adjust for 32 comparisons in the main study and 12 in the separate exploratory follow-up. Neither adjustment covers earlier strategy searches.</p></details>
+<details><summary>Stock selection and limitations</summary>
+<p class="explain">At each quarter start we ranked common stocks by the previous quarter’s market value. The rank 2,100 group pairs stocks ranked 1,701–2,100 with stocks ranked 2,101–2,500. The combined account combines two separate pools split at ranks 500 and 1,300. The smaller group crosses rank 2,900. The largest 100 have no split. All rules use the same quarterly pair list within each group. Earlier signals impose a 22-session wait before the pair can trigger again. The two windows run as separate accounts and can overlap.</p>
+<p class="explain">The Ornstein–Uhlenbeck (OU) formula estimates how quickly a gap between two prices will close. The profit forecasts use annual fits from earlier stocks ranked 501–900, with up to 15 years of data, a 22-session wait for outcomes and five sessions held back. Trading starts in 1989. The 2025 fits stay fixed in 2026. No real quotes, stock availability or orders were verified. Comparing multiple strategies on shared historical data can overstate future performance.</p>
+</details>
+<details id="disclosures"><summary>IJR holdings coverage and SEC filings</summary>
+<p class="explain" id="retention"></p><div class="scroll"><table id="coverage" aria-label="Small-cap coverage by quarter"></table></div>
+<p class="small">SEC links open the actual disclosures when online. Prices come from public Yahoo Finance daily histories. Holdings can be stale. Missing data and changes in identifiers can affect the result.</p></details>
+</section>
+<footer><span>OU research &nbsp; / &nbsp; Study 10</span><span>Simulated results · This is not financial advice.</span></footer>
+</main>
+<script id="data" type="application/json">__RESULTS__</script>
+<script>
+'use strict';
+const D=JSON.parse(document.getElementById('data').textContent);
+const $=id=>document.getElementById(id);
+const fmt=(n,d=0)=>n.toLocaleString('en-US',{minimumFractionDigits:d,maximumFractionDigits:d});
+const cash=(n,d=0)=>(n<0?'−':'')+'$'+fmt(Math.abs(n),d);
+const pct=(n,d=2,sign=true)=>(Math.abs(n)*100<0.5*10**(-d)?'':n>0&&sign?'+':n<0?'−':'')+fmt(Math.abs(n)*100,d)+'%';
+const tone=n=>n>0?'up':n<0?'down':'';
+const opt={
+ four:['Four-day forecast','Uses the full model to predict the profit after costs over the four sessions the trade is held.'],
+ one:['One-day forecast','Uses the earlier model to predict the first session’s profit. Each trade still lasts four sessions.'],
+ reduced:['Fewer inputs','Predicts four-session profit without the fitted speed, gap and deviation variables. It still starts from OU signals.'],
+ all_ou:['All OU signals','Takes every eligible OU signal that passes the account limits, with no forecast screen.'],
+ rolling:['Rolling average','Uses a 252-session rolling average and standard deviation to find signals on the same pairs. No half-life estimate or profit screen.']
+};
+const heads=(labels,rows)=>'<thead><tr>'+labels.map(v=>'<th>'+v+'</th>').join('')+'</tr></thead><tbody>'+rows.map(r=>'<tr>'+r.map(v=>'<td>'+v+'</td>').join('')+'</tr>').join('')+'</tbody>';
+let active='four', current, stress, group='bridge', period=2005, segment='standard', paths;
+const same=r=>r.start===period&&r.group===group&&r.segment===segment;
+function sync(source){
+  if(source==='period'){
+    if(+$('period').value===2025) $('group').value='fund';
+    else if($('group').value==='fund') $('group').value='bridge';
+  }
+  if(source==='group'){
+    if($('group').value==='fund') $('period').value=2025;
+    else if(+$('period').value===2025) $('period').value=2005;
+  }
+  group=$('group').value; period=+$('period').value; segment=$('segment').value;
+  render();
+}
+function metric(label,value,sub,color=''){return '<article><div class="tag">'+label+'</div><span class="big '+color+'">'+value+'</span><div class="small">'+sub+'</div></article>'}
+function balances(v){const a=[100000]; for(const r of v.years) a.push(a.at(-1)*(1+r));return a}
+function draw(){
+  const svg=$('plot'), width=svg.getBoundingClientRect().width, height=svg.getBoundingClientRect().height;
+  if(width<50)return;
+  const n=paths[0].length-1, index=+$('year').value;
+  const vals=paths.flat(), min=Math.min(...vals), max=Math.max(...vals);
+  const span=Math.max(120,max-min);
+  const unit=10**Math.floor(Math.log10(span/4));
+  const tick=unit*[1,2,2.5,5,10].find(v=>unit*v>=span/4);
+  const lo=Math.floor((min-span*.04)/tick)*tick, hi=Math.ceil((max+span*.04)/tick)*tick;
+  const x=i=>62+(width-83)*i/n, y=v=>10+(height-35)*(hi-v)/(hi-lo);
+  let html='';
+  for(let v=lo;v<=hi;v+=tick){
+    html+='<line x1="62" y1="'+y(v)+'" x2="'+(width-21)+'" y2="'+y(v)+'" stroke="var(--rule)"/><text x="55" text-anchor="end" y="'+(y(v)+4)+'">'+cash(v)+'</text>';
+  }
+  for(let i=0;i<=n;i+=n===2?1:width<450?10:5)html+='<text x="'+x(i)+'" y="'+(height-3)+'" text-anchor="middle">'+(i?period+i-1:'Start')+'</text>';
+  html+='<line x1="62" x2="'+(width-20)+'" y1="'+y(100000)+'" y2="'+y(100000)+'" stroke="var(--muted)" stroke-dasharray="2 4"/><line stroke="var(--muted)" opacity=".6" x1="'+x(index)+'" x2="'+x(index)+'" y1="10" y2="'+(height-25)+'"/>';
+  paths.forEach((a,j)=>{
+    const c=j?'var(--rust)':'var(--blue)';
+    html+='<polyline stroke="'+c+'" points="'+a.map((v,i)=>x(i)+','+y(v)).join(' ')+'" fill="none" stroke-width="2.5" stroke-linejoin="round" '+(j?'stroke-dasharray="6 4"':'')+'/><circle cx="'+x(index)+'" cy="'+y(a[index])+'" r="4.5" fill="'+c+'" stroke="var(--surface)" stroke-width="1.8"/>';
+  });
+  svg.innerHTML=html;
+  const label=index?period+index-1:'Start';
+  $('read').innerHTML='<span>'+label+'</span><span class="blue">Base '+cash(paths[0][index],2)+'</span><span class="down">Stress '+cash(paths[1][index],2)+'</span>';
+  $('year').setAttribute('aria-valuetext',$('read').innerText.replaceAll('\n',' '));
+}
+function portfolio(){
+  const rows=D.books.filter(same), get=(key,scenario)=>rows.find(v=>v.policy===key&&v.case===scenario);
+  current=get(active,'normal');stress=get(active,'joint');
+  const a=current,b=stress;
+  $('heading').textContent=opt[active][0];$('method').textContent=opt[active][1];
+  $('stats').innerHTML=metric('Base return',pct(a.total),cash(100000*(1+a.total),2)+' balance',tone(a.total))+metric('Stress return',pct(b.total),'Delayed · double cost',tone(b.total))+metric('Base trades',fmt(a.trades),fmt(a.active)+' days invested')+metric('Worst drawdown',pct(a.drawdown),'Base · peak to trough');
+  const tbody=$('compare').tBodies[0];
+  const back=document.activeElement?.dataset?.policy;
+  tbody.innerHTML=Object.keys(opt).map(key=>{
+    const c=get(key,'normal'),d=get(key,'joint');
+    return '<tr aria-current="'+(key===active)+'"><td><button data-policy="'+key+'" aria-pressed="'+(key===active)+'">'+opt[key][0]+'</button></td><td>'+fmt(c.trades)+'</td><td class="'+tone(c.total)+'">'+pct(c.total)+'</td><td class="'+tone(d.total)+'">'+pct(d.total)+'</td></tr>';
+  }).join('');
+  if(back)tbody.querySelector('[data-policy="'+back+'"]').focus({preventScroll:true});
+  $('insight').textContent=(a.trades===0?'No trades cleared the screen and risk limits. The account held cash. ':a.trades<30?'Fewer than 30 trades. This result is descriptive only. ':'')+'Open positions averaged '+pct(a.exposure,2,false)+' of account value across all trading days. '+(a.trades?'Leaving out the return from the strongest year ('+a.best_year+') gives '+pct(a.without_best)+'. This leaves later training and trade sizes unchanged.':'');
+  $('risk').innerHTML=heads(['Account detail','Base','Stress'],[['Signals','signals'],['Eligible','scored'],['Considered for entry','candidates'],['Declined by limits','declined'],['Canceled','canceled'],['Completed trades','trades'],['Missing held price','gaps'],['Trading costs','fees'],['Borrowing costs','borrow'],['Average gross','exposure'],['Drawdown','drawdown']].map(([name,k])=>[name,...[a,b].map(v=>['fees','borrow'].includes(k)?cash(v[k],2):['exposure','drawdown'].includes(k)?pct(v[k],2,false):fmt(v[k]))]));
+  $('annual').innerHTML=heads(['Year','Base','Stress'],a.years.map((r,i)=>[(period+i)+(period+i===2026?'*':''),pct(r,3),pct(b.years[i],3)]));
+  paths=[balances(a),balances(b)]; $('year').max=a.years.length; $('year').value=a.years.length; draw();
+}
+function forecast(){
+  const f=D.forecast.find(same);
+  $('definition').textContent='We compared all '+fmt(f.complete)+' complete price paths among '+fmt(f.scored)+' eligible OU signals, regardless of which rule traded. Figures measure the long stock’s log return minus the short stock’s over the four sessions after entry, before charges. They are separate from account returns.';
+  const items=[['Raw OU',f.raw,'var(--blue)'],['Adjusted',f.scaled,'var(--green)'],['Observed',f.observed,'var(--ink)']];
+  const vals=items.map(v=>v[1]),lo=Math.min(...vals,0),hi=Math.max(0.00001,...vals),scale=v=>100*(v-lo)/(hi-lo),origin=scale(0);
+  $('bars').innerHTML=items.map(([name,v,color])=>'<div class="bar"><span>'+name+'</span><div class="track"><b style="background:'+color+';left:'+Math.min(origin,scale(v))+'%;width:'+Math.abs(scale(v)-origin)+'%"></b><i style="left:'+origin+'%"></i></div><span class="v">'+pct(v)+'</span></div>').join('');
+  $('prefill').textContent='Before the trade opened, the formula predicted '+pct(f.pre_expected)+'. The actual move was '+pct(f.pre_observed)+'.';
+  $('errors').innerHTML=heads(['Forecast','Mean squared error¹','Difference'],[['Raw OU','raw'],['Adjusted OU','scaled'],['Past mean','prior'],['No change','zero']].map(([label,id])=>[label,fmt(1e8*f['mse_'+id],0),id==='zero'?'Baseline':pct(f['mse_'+id]/f.mse_zero-1)]))+'<tfoot><tr><td colspan="3" class="small">¹ In squared basis points, rounded.</td></tr></tfoot>';
+}
+function evidence(primary){
+  $('tests').hidden=!primary;
+  $('why').textContent=primary?'Yes. In both main groups, every adjusted trading interval included zero. The unadjusted half-life formula also had larger squared error than predicting no change. Only the original window in these two groups was used for these tests.':'This selection is a descriptive check. The two primary comparisons use the original 2005–2024 window for the rank 2,100 and combined groups. Their trading results were consistent with both losses and gains.';
+  if(!primary)return;
+  const names={net:'Four-day annual return',stress:'Four-day annual return under stress',excess_one:'Four-day vs one-day forecast',excess_reduced:'Four-day vs fewer inputs',excess_rolling:'All OU vs rolling average',error_zero:'Raw OU vs no change',error_one:'Four-day vs one-day payoff error',error_reduced:'Four-day vs fewer inputs, payoff error'};
+  const interval=(r,rate)=>[r.low,r.high].map(v=>rate?pct(v,3):fmt(v*1e8,0)).join(' to ');
+  function row(name,items,rate){return [name,...[4,8].map(block=>interval(items.find(i=>i.group===group&&i.block===block),rate))]}
+  const output=Object.keys(names).map(k=>row(names[k],D.intervals.filter(i=>i.endpoint===k),!k.startsWith('error')));
+  for(const [k,t] of [['raw','raw OU'],['zero','no change'],['prior','past mean']])output.push(row('Adjusted OU vs '+t,D.diagnostics.filter(i=>i.versus===k),false));
+  $('limits').innerHTML='<table>'+heads(['Comparison','4 quarters','8 quarters'],output)+'</table>';
+}
+function disclosures(){
+  const totals=v=>D.retention.filter(r=>r.repeated===v).reduce((a,r)=>[a[0]+r.matched,a[1]+r.screened],[0,0]);
+  const fraction=([m,n])=>pct(m/n,1,false)+' ('+fmt(m)+' of '+fmt(n)+')';
+  $('retention').textContent='The study used only filings public before the start of each quarter. Price coverage was uneven. Among holdings with verifiable identities and a subsequent report, matching succeeded for '+fraction(totals(true))+' of identifiers that reappeared and '+fraction(totals(false))+' of those absent from the next report. This check used later filings only after all trading decisions were complete.';
+  $('coverage').innerHTML=heads(['Quarter','Filed','Disclosed','Matched','Usable'],D.coverage.map(v=>[v.quarter.slice(0,4)+' Q'+(1+(+v.quarter.slice(5,7)-1)/3),'<a href="'+v.filing+'" target="_blank" rel="noreferrer">'+v.filed+'</a>',v.stocks,v.matched,v.usable]));
+}
+function render(){
+  const primary=period===2005&&['bridge','combined'].includes(group)&&segment==='standard';
+  $('tag').textContent=primary?'Primary sample':'Descriptive only';
+  $('notice').hidden=period===2005;
+  $('notice').textContent=period===2025?'Only IJR has 2025–2026 coverage. Stocks missing from later filings were harder to match. This short, incomplete sample cannot validate the strategy.':'All accounts held cash until 1989, when the training sample first reached 250 signals.';
+  $('partial').textContent=period===2025?'* The final observation is December 23, 2026.':'';
+  portfolio(); forecast(); evidence(primary);
+}
+for(const key of ['group','segment','period'])$(key).addEventListener('change',()=>sync(key));
+$('compare').addEventListener('click',e=>{const key=e.target.dataset.policy;if(opt[key]){active=key;portfolio()}});
+$('year').addEventListener('input',draw);
+function theme(dark){document.documentElement.classList.toggle('dark',dark);$('mode').textContent=dark?'Light mode':'Dark mode'}
+$('mode').onclick=()=>theme(!document.documentElement.classList.contains('dark'));
+theme(matchMedia('(prefers-color-scheme: dark)').matches);
+disclosures();render();
+new ResizeObserver(()=>draw()).observe($('plot'));
+</script>
+</body>
+</html>
