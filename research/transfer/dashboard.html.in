@@ -1,0 +1,98 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Do the gains travel? · OU research</title>
+<style>
+:root{color-scheme:light dark;--bg:#f2f5f5;--card:#fff;--fg:#152938;--tone:#496070;--rule:#d7e2e1;--profit:#006557;--loss:#a53328;--a:#0c8271;--b:#bb552b;--tint:#ecf4f3}
+@media(prefers-color-scheme:dark){:root{--bg:#0b141c;--card:#111f29;--fg:#eef5f8;--tone:#b2c3d0;--rule:#344550;--profit:#6de1b9;--loss:#ff9f97;--a:#60d8ba;--b:#ffad76;--tint:#19333b}}
+*{box-sizing:border-box}body{margin:auto;max-width:1040px;background:var(--bg);color:var(--fg);font:16px/1.55 system-ui,sans-serif;font-variant-numeric:tabular-nums;padding:36px 24px}header{border-top:3px solid var(--a);padding:16px 0}header div{font:600 12px/1.4 monospace;letter-spacing:.1em;color:var(--profit)}h1{font-size:clamp(31px,4.8vw,50px);margin:18px 0 12px;letter-spacing:-.04em;line-height:1.07}p{max-width:816px;color:var(--tone);margin:7px 0 14px}h2{font-size:20px;margin:0 0 6px;letter-spacing:-.02em}.choices,.stats,.grid{display:grid;gap:16px;margin:0 0 16px}.choices{grid-template-columns:1.1fr 1.4fr .8fr}label,summary{font-weight:600;font-size:14px}select{font:inherit;display:block;background:var(--card);color:var(--fg);appearance:auto;width:100%;padding:10px;border:1px solid var(--rule);border-radius:6px;margin-top:6px}summary,select{cursor:pointer}select:focus-visible,summary:focus-visible{outline:3px solid var(--a);outline-offset:2px}article{background:var(--card);padding:22px;border:1px solid var(--rule);border-radius:10px;margin-bottom:16px;min-width:0}.stats{grid-template-columns:repeat(4,1fr);padding-bottom:18px;border-bottom:1px solid var(--rule)}.stats div,footer,details p,.note{color:var(--tone);font-size:14px}.stats b{display:block;font-size:clamp(20px,3vw,31px);color:var(--fg);letter-spacing:-.035em}b.good{color:var(--profit)}b.bad{color:var(--loss)}.plot{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap}.key{font-size:13px;font-weight:700}.key span:first-child{color:var(--a)}.key span:last-child{color:var(--b)}svg{width:100%;display:block;fill:var(--tone);font:14px system-ui}aside{padding:12px 15px;margin:14px 0 0;background:var(--tint);border-radius:6px;font-size:15px}.grid{grid-template-columns:1fr 1fr;margin-bottom:0}td,th{padding:9px 1px;border-bottom:1px solid var(--rule);text-align:right}td:first-child,th:first-child{text-align:left}table{width:100%;border-collapse:collapse;font-size:15px}th{color:var(--tone);font-size:13px}.note{margin:10px 0 0}footer{margin-top:20px}.intro strong{color:var(--fg)}
+@media(max-width:760px){body{padding:22px 13px;font-size:15px}.grid,.choices{grid-template-columns:1fr;gap:0}.choices{gap:10px}article{padding:16px}.stats{grid-template-columns:1fr 1fr;gap:12px}table{font-size:14px}h2{font-size:18px}header{padding-bottom:5px}svg{font-size:19px}}
+@media print{article{break-inside:avoid}body{background:white;font-size:13px}select{border:0}summary{display:none}}
+</style></head>
+<body>
+<header><div>OU RESEARCH &nbsp; / &nbsp; STUDY 08 &nbsp; / &nbsp; 1985–2024</div>
+<h1>Do the gains travel?</h1>
+<p class="intro"><strong>The one-session strategy lost money in both new stock groups in both periods.</strong> A four-session comparison did better in a group of smaller stocks. Its gains were sensitive to which years trained the model and when orders filled.</p>
+</header>
+<section class="choices" aria-label="Simulation controls">
+<label>Stock group<select id="group"><option value="bridge">Across rank 2,100</option><option value="leaders">Largest 100</option><option value="small">Ranks 2,501–3,300</option><option value="combined">Original combined group</option></select></label>
+<label>Test<select id="mode"><option value="one">One session · primary rule</option><option selected value="four">Four sessions · comparison</option><option value="late">Four sessions · later signals</option></select></label>
+<label>Period<select id="start"><option value="2005">2005–2024</option><option value="1985">1985–2004</option></select></label>
+</section>
+<main aria-live="polite">
+<article><div id="stats" class="stats"></div>
+<div class="plot"><h2>Growth of $100,000</h2><div class="key"><span>━ Base case</span> &nbsp; <span>┄ Delayed, double costs</span></div></div>
+<div id="chart"></div>
+<details><summary>Year-by-year returns</summary><table><thead><tr><th>Year</th><th>Base</th><th>Stress</th><th>Base balance</th></tr></thead><tbody id="annual"></tbody></table></details>
+<aside id="signal"></aside></article>
+<div class="grid">
+<article><h2>What changes the result?</h2>
+<table><thead><tr><th>Scenario</th><th>Total return</th></tr></thead><tbody id="stress"></tbody></table>
+<p class="note" id="drop"></p></article>
+<article><h2>What the trades earned</h2>
+<table><thead><tr><th>Base case</th><th>Amount</th></tr></thead><tbody id="profit"></tbody></table><p id="cost" class="note"></p></article>
+</div>
+<article id="effects" hidden>
+<h2>How much does one year matter?</h2>
+<p>Remove one year from the training examples, skip trades from that year, or do both. Each test reruns the account with new position sizes. Years before 2005 affect only training.</p>
+<label>Year to exclude<select id="omitYear"></select></label>
+<table><thead><tr><th>Scenario</th><th>20-year return</th></tr></thead><tbody id="yearsOut"></tbody></table>
+<p class="note" id="turnover"></p>
+</article>
+<article><h2>How much evidence is there?</h2><p id="evidence"></p>
+<p id="coverage"></p><p id="risk" class="note"></p>
+<p id="explain" class="note"></p></article>
+</main>
+<details><summary>What the scenarios assume</summary>
+<p>The strategy buys the lagging stock and shorts the leading one after an unusually large gap. Both legs fill at the next close. Trades use whole shares and have a risk budget. Cash earns nothing. The base case charges 0.10% per dollar bought or sold, plus 2% annual short borrowing. Stress delays both orders one more session and doubles those charges. The higher-fee test keeps normal timing and charges 0.25% per dollar, 10% borrowing and $1 for each leg at entry and exit.</p>
+<p>Removing a day or year from returns leaves the original model and position sizes intact. Retraining excludes the specified signals from both the training and trading sets. No return is earned on excluded dates. The comparison with all signals scales its returns to the same average exposure using hindsight.</p>
+<p>Rank refers to market value at the previous quarter end. The one-session forecast was trained only on earlier mid-cap data. The four-session comparisons reuse its selections. The later signals are a separate simulation using previously excluded dates near quarter end. Stocks and market conditions overlap. Do not add these accounts together.</p>
+</details>
+<footer>Research simulation only. Costs and borrowing are assumptions. No live fills or prospective performance record. This is not financial advice.</footer>
+<script>
+const results=/*RESULTS*/;
+const el=id=>document.getElementById(id), cash=v=>v.toLocaleString('en-US',{style:'currency',currency:'USD'}), pct=v=>v!==0&&Math.abs(v)<.00005?(v<0?'−':'+')+'<0.01%':(v*100).toFixed(2)+'%', tone=v=>v<0?'bad':'good';
+const groupInfo={bridge:'Pairs cross between ranks 1,701–2,100 and 2,101–2,500.',leaders:'Both stocks come from the 100 largest companies.',small:'Pairs cross between ranks 2,501–2,900 and 2,901–3,300.',combined:'The original groups span ranks 101–900 and 901–1,700. They share one account.'};
+function line(values){let nav=[100000];for(const r of values)nav.push(nav.at(-1)*(1+r));return nav}
+const row=(a,b)=>'<tr><td>'+a+'</td><td>'+b+'</td></tr>';
+let current=[];
+for(let y=1990;y<=2024;y++)el('omitYear').add(new Option(y,y,false,y===2008));
+function influence(){
+if(!current.length)return;
+const [yr,train,trade,both,flips,lost,gained]=current.find(d=>d[0]===+el('omitYear').value);
+el('yearsOut').innerHTML=[['Exclude from training',train],['Skip trades',trade],['Exclude from both',both]].map(([k,v])=>row(k,pct(v))).join('');
+el('turnover').textContent='With '+yr+' excluded from training, '+flips+' forecasts changed their decision. The simulation dropped '+lost+' original trades and added '+gained+' others.';
+}
+el('omitYear').onchange=influence;
+function render(){
+const r=results.find(x=>x.start===+el('start').value&&x.mode===el('mode').value&&x.group===el('group').value);
+current=r.omissions;
+el('effects').hidden=!current.length;
+influence();
+const [net,beta,snet,sbeta]=r.drift;
+el('risk').textContent='Days above the 1% net exposure limit or the 2% market sensitivity limit, respectively — base case '+net+' and '+beta+', stress '+snet+' and '+sbeta+'. Prices can move between sizing and execution.';
+const x=line(r.annual),y=line(r.stress),limits=x.concat(y),max=Math.max(500,Math.ceil((Math.max(...limits)-100000)/500)*500),min=Math.min(-500,Math.floor((Math.min(...limits)-100000)/500)*500);
+el('stats').innerHTML=[['20-year return',pct(r.total),tone(r.total)],['Under stress',pct(r.joint),tone(r.joint)],['Worst drawdown',pct(r.dd),''],['Completed trades',r.trades,'']].map(([a,b,c])=>'<div>'+a+'<b class="'+c+'">'+b+'</b></div>').join('');
+const small=innerWidth<=760, width=small?570:910, tx=i=>103+(width-143)*i/20, ty=v=>20+(100000+max-v)/(max-min)*188;
+let svg='<svg viewBox="0 0 '+width+' 253" role="img" aria-label="Account balances at each year end, with exact returns in the following table">';
+for(const a of [max,0,min]){const v=100000+a;svg+='<path d="M103 '+ty(v)+'H'+(width-30)+'" stroke="var(--rule)"/><text x="0" y="'+(ty(v)+5)+'">$'+v.toLocaleString('en-US')+'</text>'}
+for(const i of [0,5,10,15,20])svg+='<text x="'+tx(i)+'" y="239" text-anchor="middle">'+(i===0?'Start':r.start+i-1)+'</text>';
+for(const [values,style,dash] of [[y,'--b','7 4'],[x,'--a','none']]){
+svg+='<polyline points="'+values.map((v,i)=>tx(i)+','+ty(v)).join(' ')+'" stroke="var('+style+')" stroke-width="3" stroke-dasharray="'+dash+'" fill="none" stroke-linejoin="round"/>';
+svg+='<circle cx="'+tx(20)+'" cy="'+ty(values[20])+'" r="4" fill="var('+style+')"/>'}
+el('chart').innerHTML=svg+'</svg>';
+el('annual').innerHTML=r.annual.map((v,i)=>'<tr><td>'+(r.start+i)+'</td><td>'+pct(v)+'</td><td>'+pct(r.stress[i])+'</td><td>'+cash(x[i+1])+'</td></tr>').join('');
+el('signal').textContent=groupInfo[r.group]+' The strategy held positions on '+r.active+' trading days and averaged '+pct(r.exposure)+' gross exposure.';
+const choices=[['Base case',r.total],['Later fills and double costs',r.joint],['Higher fees and borrowing',r.cost],['Without the best day',r.omit],['All signals at matched exposure',r.matched]];
+if(r.start===2005)choices.push(['Without 2008 returns',r.omit08],['Retrain and trade without 2008',r.refit],['Exclude 2007–2009 from both',r.purge]);
+el('stress').innerHTML=choices.map(([a,b])=>row(a,pct(b))).join('');
+el('drop').textContent='The best trading day was '+r.top+'. Removing it is a sensitivity check. Other trades stay unchanged.';
+el('profit').innerHTML=[['Before costs',r.pnl+r.fees+r.borrow],['Trading costs',-r.fees],['Stock borrowing',-r.borrow],['Net profit or loss',r.pnl],['Final balance',100000+r.pnl]].map(([a,b])=>row(a,cash(b))).join('');
+el('cost').textContent='If 20% of entry dates become unavailable at random, the middle 90% of simulated profits range from '+cash(r.lo)+' to '+cash(r.hi)+'. This keeps the original trade sizes.';
+const type=r.mode==='one'&&['leaders','small'].includes(r.group)?'The primary test did not establish a repeatable gain.':r.group==='bridge'&&r.mode==='late'?'The calendar test did not establish a repeatable gain.':'This comparison is exploratory. Its return cannot establish a reliable advantage.';
+el('evidence').textContent=type+' '+(r.trades<30?'Fewer than 30 trades met the rules. This falls below the study’s minimum.':'The same historical market conditions appear in other comparisons.');
+el('coverage').textContent='The model scored '+r.scored.toLocaleString('en-US')+' signals. '+(r.start===1985?'The account held cash until 1989 because fewer than 250 training observations were available. ':'')+(r.gaps?'A missing held price triggered an assumed 30% adverse move. ':'')+(r.flags?'At least one entry had a large price discontinuity. ':'');
+el('explain').textContent=r.mode==='late'?'Only signals with 6–21 sessions left in the quarter qualify. Earlier signals still impose a cooldown.':'This window requires at least 22 trading sessions left in the quarter. The forecast uses only information through the signal close.';
+}
+for(const id of ['start','group','mode'])el(id).onchange=render;window.onresize=render;render();
+</script></body></html>

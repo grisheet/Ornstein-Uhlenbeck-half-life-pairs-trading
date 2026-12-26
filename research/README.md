@@ -1,12 +1,14 @@
 # OU pairs trading research
 
-[20-year comparison](https://grisheet.github.io/Ornstein-Uhlenbeck-half-life-pairs-trading/#validation) · [Interactive explorer](https://grisheet.github.io/Ornstein-Uhlenbeck-half-life-pairs-trading/validation/) · [Latest findings](entry/README.md) · [Original project](../README.md)
+[20-year comparison](https://grisheet.github.io/Ornstein-Uhlenbeck-half-life-pairs-trading/#validation) · [Interactive explorer](https://grisheet.github.io/Ornstein-Uhlenbeck-half-life-pairs-trading/validation/) · [Latest findings](transfer/README.md) · [Original project](../README.md)
 
 **No test established reliable profitability.** The five- and ten-session review model turned a simulated $10,000 into $9,788.28 from 2005 through 2024. A four-session follow-up on two additional groups ended at $10,158.70. Without 2008 its gain fell to 0.07%. When both orders took one more session and trading and borrowing costs doubled, that account ended at $9,804.94.
 
 The follow-up [hedging and timing study](lab/README.md) kept the order dates fixed. The rolling hedge lost 0.96% on the original mid-cap pairs and earned 0.28% on pairs spanning two size groups. Both accounts lost money with slower fills and higher costs.
 
 The [entry timing study](entry/README.md) found that waiting one session missed much of the earlier gain. The early forecast gained 0.82% over 20 years but lost 1.14% with slower trades and higher costs. Its four-session comparison lost 0.31% when 2008 was omitted.
+
+The [40-year test across stock groups](transfer/README.md) found that the one-session rule lost money in both new groups in both periods. A four-session comparison earned 2.58% over 2005–2024. Removing 2008 from both training and trading changed the gain to a 1.32% loss. Excluding 2020 instead produced a 0.45% loss.
 
 ## Research archive
 
@@ -21,6 +23,7 @@ Read the studies in order to see how each question arose. Returns are cumulative
 | [5. Reviews and order sizes](midcap/payoff/OVERVIEW.md) | The five- and ten-session review model lost 2.12% on 157 trades. The four-session experiment gained 1.59% on 290 trades and lost 1.95% under stress. | [PDF · 6 pages](reports/Payoff-Study.pdf) |
 | [6. Hedging and timing](lab/README.md) | The timing model beat historical frequencies. Its improvement over the earlier predictor was inconclusive. | [Account results](lab/reference/accounts.csv) |
 | [7. Entry timing and exposure](entry/README.md) | Allowing for expiring positions improved exposure control. Neither timing model showed reliable profits. | [Local forecast journal](entry/JOURNAL.md) |
+| [8. Stock groups and crisis years](transfer/README.md) | Four-session gains weakened on later signals and reversed under stress. | [Year-by-year exclusions](transfer/reference/influence.csv) |
 
 ## Check the results
 
