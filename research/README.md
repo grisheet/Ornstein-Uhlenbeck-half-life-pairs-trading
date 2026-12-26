@@ -25,6 +25,10 @@ Read the studies in order to see how each question arose. Returns are cumulative
 | [7. Entry timing and exposure](entry/README.md) | Allowing for expiring positions improved exposure control. Neither timing model showed reliable profits. | [Local forecast journal](entry/JOURNAL.md) |
 | [8. Stock groups and crisis years](transfer/README.md) | Four-session gains weakened on later signals and reversed under stress. | [Year-by-year exclusions](transfer/reference/influence.csv) |
 
+## Forward paper journal
+
+The [2027 scanner](forward/README.md) checks all 800 stocks around rank 2,100 from supplied point-in-time data. It separates historical replays from new observations, records rejections and missing stock-loan or quote data, and tracks hypothetical outcomes. In a replay of all 252 sessions of 2024 it recovered 55 signals, including three positive forecasts. No forward record or broker connection exists.
+
 ## Check the results
 
 The public checkout contains analysis code, protocols, tests, fitted coefficients, aggregate tables and the monthly account balances used by the explorer. The reports and charts work without private inputs. See the [main comparisons](midcap/payoff/reference/summary.csv), [four-session results](midcap/payoff/reference/short_summary.csv), [sizing tests](midcap/payoff/reference/sizing.csv) and [quarterly reconciliation](midcap/payoff/audit/quarter_check.csv).
