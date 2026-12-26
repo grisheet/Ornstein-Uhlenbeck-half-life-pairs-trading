@@ -5,6 +5,7 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="color-scheme" content="light dark">
 <meta name="description" content="Explore four-session pairs trades, forecast errors and trading costs across US stock groups.">
+<!-- site metadata -->
 <title>Timing the recovery · OU Research 10</title>
 <style>
 :root{--bg:#eef1f2;--surface:#fff;--ink:#122330;--muted:#506373;--rule:#dbe2e6;--blue:#1559ad;--green:#087161;--rust:#ac4325;--tint:#e9f1fc;--warn:#fff2d9;--warning:#694100;--mono:ui-monospace,'SFMono-Regular',Consolas,'Liberation Mono',monospace}
@@ -15,10 +16,13 @@ body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.5 -apple-system,
 header{background:#0a1928;color:#f2f6fa;border-top:4px solid #5bdac0}
 .wrap{margin:auto;width:min(1180px,92%)}
 nav,.row,.legend,.pair{display:flex;align-items:center;justify-content:space-between;gap:14px}
-nav{padding:17px 0 16px;border-bottom:1px solid #2b3e4f}
+nav{flex-wrap:wrap;padding:17px 0 16px;border-bottom:1px solid #2b3e4f}
 .logo,.micro,th,label,.tag,.legend,.chartread,.badge,footer,.eyebrow{font:600 11px/1.5 var(--mono);letter-spacing:.08em;text-transform:uppercase}
 .logo{display:flex;align-items:center;gap:12px;font-size:13px;letter-spacing:.12em}
 .logo svg{width:32px}
+nav a{color:#c8d8e5;font-size:14px;text-decoration:none}
+nav a:hover{text-decoration:underline}
+@media(max-width:540px){nav a{width:100%}}
 .eyebrow{color:#71dfca;margin-bottom:12px}
 header h1{font-size:clamp(34px,4.5vw,58px);line-height:1.05;letter-spacing:-.05em;margin:0;font-weight:600}
 h2,h3,p{margin:0}
@@ -94,7 +98,7 @@ footer{display:flex;justify-content:space-between;gap:16px;padding:6px 0 20px;fl
 <body>
 <header>
 <div class="wrap">
-<nav><div class="logo"><svg width="32" height="25" viewBox="0 0 32 25" aria-hidden="true"><path d="M1 3 L9 5 L14 12 L20 9 L31 13" fill="none" stroke="#67e5cf" stroke-width="2.6"/><path d="M1 22 L8 19 L14 14 L21 17 L31 13" fill="none" stroke="#fff" stroke-width="2.6"/></svg>OU RESEARCH &nbsp; / &nbsp; 10</div><button id="mode" type="button">Dark mode</button></nav>
+<nav><!-- site link --><div class="logo"><svg width="32" height="25" viewBox="0 0 32 25" aria-hidden="true"><path d="M1 3 L9 5 L14 12 L20 9 L31 13" fill="none" stroke="#67e5cf" stroke-width="2.6"/><path d="M1 22 L8 19 L14 14 L21 17 L31 13" fill="none" stroke="#fff" stroke-width="2.6"/></svg>OU RESEARCH &nbsp; / &nbsp; 10</div><button id="mode" type="button">Dark mode</button></nav>
 <div class="headline">
 <div><div class="eyebrow">Pairs trading &nbsp; / &nbsp; Forecast accuracy</div><h1>Timing the recovery</h1></div>
 <p>The four-day forecast earned 3.52% and 2.31% in the two main simulations over 20 years. A one-day delay and doubled costs erased both gains. Profitability remains unproven.</p>
@@ -281,8 +285,16 @@ for(const key of ['group','segment','period'])$(key).addEventListener('change',(
 $('compare').addEventListener('click',e=>{const key=e.target.dataset.policy;if(opt[key]){active=key;portfolio()}});
 $('year').addEventListener('input',draw);
 function theme(dark){document.documentElement.classList.toggle('dark',dark);$('mode').textContent=dark?'Light mode':'Dark mode'}
-$('mode').onclick=()=>theme(!document.documentElement.classList.contains('dark'));
-theme(matchMedia('(prefers-color-scheme: dark)').matches);
+const site=!!document.querySelector('nav a');
+const preference='ou-research:theme';
+let saved=null;
+if(site){try{saved=localStorage.getItem(preference)}catch{}}
+theme(saved==='dark'||(saved!=='light'&&matchMedia('(prefers-color-scheme: dark)').matches));
+$('mode').onclick=()=>{
+  const dark=!document.documentElement.classList.contains('dark');
+  theme(dark);
+  if(site){try{localStorage.setItem(preference,dark?'dark':'light')}catch{}}
+};
 disclosures();render();
 new ResizeObserver(()=>draw()).observe($('plot'));
 </script>

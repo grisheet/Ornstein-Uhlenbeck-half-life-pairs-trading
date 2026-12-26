@@ -56,3 +56,18 @@ export const comparisons = [
   })
   return { ...test, trades, signals, lines }
 })
+
+// This is the same aggregate payload checked by the offline briefing tests.
+export const forecastResults = source('research/horizon/reference/briefing.json').trim()
+type Book = { start: number; policy: string; segment: string; group: string; case: string; trades: number; total: number; without_best: number; best_year: number }
+const books: Book[] = JSON.parse(forecastResults).books
+export const fourDay = ['bridge', 'combined'].map((id) => {
+  const rows = books.filter(b => b.group === id && b.policy === 'four' && b.start === 2005 && b.segment === 'standard')
+  const normal = rows.find(b => b.case === 'normal')
+  const stress = rows.find(b => b.case === 'joint')
+  if (rows.length !== 2 || !normal || !stress) throw new Error('Incomplete four-day forecast comparison')
+  return {
+    title: id === 'bridge' ? 'Across rank 2,100' : 'Combined groups',
+    normal, stress,
+  }
+})

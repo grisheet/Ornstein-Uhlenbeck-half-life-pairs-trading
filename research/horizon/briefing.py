@@ -55,4 +55,7 @@ if __name__ == "__main__":
     RUN.mkdir(exist_ok=True)
     path = RUN / "Horizon-Study.html"
     path.write_text(build())
+    (RUN / "briefing.json").write_text(
+        json.dumps(payload(), separators=(",", ":"), allow_nan=False) + "\n"
+    )
     print(path)

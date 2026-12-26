@@ -192,6 +192,7 @@ def test_offline_brief_uses_aggregates_only():
             "</script>"
         )[0]
     )
+    assert data == json.loads((REF / "briefing.json").read_text())
     assert len(data["books"]) == 180 and len(data["forecast"]) == 18
     assert (
         "ticker" not in report

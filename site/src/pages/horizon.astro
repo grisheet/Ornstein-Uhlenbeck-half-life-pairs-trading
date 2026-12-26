@@ -1,0 +1,12 @@
+---
+import { source, base } from '../lib/data'
+import { forecastResults } from '../lib/studies'
+
+const page = source('research/horizon/report.html.in')
+  .replace(/^<!doctype html>\s*/i, '')
+  .replace('<!-- site metadata -->', '<link rel="canonical" href="' + new URL(Astro.url.pathname, Astro.site) + '">')
+  .replace('<!-- site link -->', '<a href="' + base + '#horizon">← Back to research</a>')
+  .replace('__RESULTS__', () => forecastResults.replaceAll('<', '\\u003c'))
+---
+<!doctype html>
+<Fragment set:html={page} />

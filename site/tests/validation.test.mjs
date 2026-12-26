@@ -90,3 +90,28 @@ test('all five report links lead to a complete PDF included in the project', () 
     assert.ok(load('README.md').includes('(reports/' + name + ')'))
   }
 })
+
+test('the forecast explorer and annual curves agree with all 180 account summaries', () => {
+  const briefing = JSON.parse(load('horizon/reference/briefing.json'))
+  const summary = parse(load('horizon/reference/accounts.csv'), {columns:true})
+  const key = b => [b.group, b.start, b.segment, b.case, b.policy].join('/')
+  const indexed = new Map(summary.map(b => [key(b), b]))
+  assert.equal(indexed.size,180)
+  for(const b of briefing.books){
+    const ref = indexed.get(key(b))
+    assert.ok(ref,key(b))
+    assert.equal(b.trades, +ref.trades)
+    assert.equal(b.years.length, b.start === 2025 ? 2 : 20)
+    const total = b.years.reduce((account, year) => account * (1 + year), 1) - 1
+    assert.ok(Math.abs(b.total - total) < 1e-12)
+    assert.ok(Math.abs(b.total - Number(ref.total)) < 1e-12)
+    indexed.delete(key(b))
+  }
+  assert.equal(indexed.size,0)
+  assert.equal(briefing.intervals.length,32)
+  assert.ok(briefing.intervals.every(r => !r.passed))
+  assert.equal(briefing.intervals.filter(r => r.adverse).length,4)
+  assert.equal(briefing.forecast.filter(r => r.start < 2025).reduce((n,r)=>n+r.signals,0),8004)
+  assert.ok(briefing.coverage.every(r => r.filed < r.quarter && r.filing.startsWith('https://www.sec.gov/Archives/')))
+  assert.equal(load('horizon/report.html.in').split('__RESULTS__').length,2)
+})
