@@ -1,0 +1,15 @@
+/work/
+/inputs/
+/results/*
+!/results/parameters.json
+/scores/
+/journal/
+/.venv/
+/MANIFEST.sha256
+/.pytest_cache/
+/.ruff_cache/
+__pycache__/
+/example/
+/paired/
+/quarter/
+/outcomes.csv

@@ -1,0 +1,21 @@
+# Separate mid-cap experiment with competing outcomes
+
+This research plan follows the failed smaller-company transfer test, timing follow-up and all earlier studies. The small-company tests and their conclusions stand as recorded. The mid-cap returns, earlier forecasts and historical periods have already been seen. There is no unused future sample here. Freeze one new method before calculating its results. No tuning, further selection or deployment from this evaluation.
+
+## A directional forecast
+
+A driftless symmetric walk gives the same probability to hitting each boundary first. Test whether a model that learns them separately adds useful information. The target halves the initial gap. The stop widens it by half. Use the first close hitting either level, including the first close after the signal. A trade can still lose on an early target.
+
+Use primary OU signals for US market-cap ranks 501-900 from 1995-2024. Each January estimate three conditional distributions using the previous 15 years or all available years since 1995, with at least five full sessions after complete follow-up. Outcomes from the previous year must have finished before the fifth last session of that year. Freeze the December 2024 training cutoff for the later MDY samples and retain the 15-calendar-year lookback relative to each test year. Do not train on MDY. Use only the original 17 timing features standardized on eligible training signals, clipped at six standard deviations.
+
+Model sessions 1-5, 6-10 and 11-20 separately. Each interval starts with the unresolved pairs. The three possible results are target first, stop first or neither. Retain a resolved event even if a later quote is missing. Exclude an unresolved interval truncated by missing data. Estimate multinomial logit with two sets of slopes, neither as the reference, unpenalized intercepts and ridge penalty of 0.05 times half the squared norm of all slopes added to the average log loss. No features are selected by backtest performance. Multiply conditional probabilities by the chance of arriving at each interval to obtain cumulative target, stop and survival probabilities.
+
+## One economic rule
+
+For each time limit of 5, 10 and 20 closes estimate the net payoff per dollar of gross trade value as one quarter of the absolute initial log gap times the difference in probabilities of target first and stop first, minus 0.002 for trading and 0.01 times the limit divided by 252 for borrowing. Use the first maximum, taking a trade only when it is positive. This rough decision score assumes a flat result when neither boundary is reached, ideal boundary prices and full-period borrow. It ignores overshoots and delays. Always calculate realized profit with actual subsequent returns and the full execution simulator. No additional filter or mid-cap calendar restriction. Keep approvals unchanged when execution deteriorates.
+
+Report the 2005-2024 rank portfolio and separate MDY holdings checks for April 2020-2024 and January 2025 through December 11, 2026. Standard and delayed double-cost cases, gross, doubling costs alone and delaying both fills alone use the previous definitions. Show the prior filter as a reconciliation and take all signals with the new time limits as a control. Recalculate the exposure match within each draw. Use a separate scalar replay. Do not pool these accounts with the small-company tests.
+
+## Descriptive evidence
+
+Use complete 20-session paths for probability evaluation. Compare the average three-class sum of squared errors across 5, 10 and 20 closes with the variable-volatility Student t walk and a rolling training frequency benchmark. Include the same Gaussian walk for context. Report each outcome separately for calibration. For the main 2005-2024 ranks evaluate the two probability score improvements, positive standard and stressed annualized daily returns, and an advantage over trading every signal at matched average exposure. Use 30,000 aligned circular draws at four and eight quarters with simultaneous 95% intervals adjusted for five comparisons. Require positive adjusted lower bounds at both lengths. These retrospective checks do not correct for all historical research choices. Report failure as well as success. Do not replace any primary result, optimize or interpret historical success as real-world proof.

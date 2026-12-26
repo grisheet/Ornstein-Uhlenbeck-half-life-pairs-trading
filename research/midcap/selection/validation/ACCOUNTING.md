@@ -1,0 +1,3 @@
+# Reading the combined account
+
+Follow-up after the account and timing results. Explain the existing loss with no new trade decisions. Split gross profit by eventual exit reason and by moves through the exit signal versus moves during the subsequent wait. Attribute an unavailable held quote to the missing-price line even if an earlier order was queued. Add actual charges separately. Use the previous close's combined wealth to scale each half of the portfolio every session. The combined account rebalances at no additional charge, as in PLAN.md. Grouping by the eventual exit is only for explaining the result. It cannot be used for prediction. Also display exact equal-weight totals for the existing cases and deadline comparisons.

@@ -1,0 +1,7 @@
+fee_bp,borrow_bp,legs,n,pairs,net_contribution
+5,50,opposite directions,122,36,0.1056892088981587
+5,50,same direction,38,6,0.0488699906925245
+10,200,opposite directions,122,36,0.0791515667585513
+10,200,same direction,38,6,0.0451978408218979
+20,400,opposite directions,122,36,0.03448706600151343
+20,400,same direction,38,6,0.039002016976086205

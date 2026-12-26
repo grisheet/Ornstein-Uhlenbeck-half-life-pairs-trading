@@ -1,0 +1,14 @@
+/inputs/
+/prices/
+/model/
+/tmp/
+/constituents.csv
+/improvement/midcaps.csv
+/improvement/revised_trades.csv
+/improvement/final_daily.csv
+/improvement/*/
+/output/*/
+/output/*trades.csv
+*.log
+*.zip
+.venv/

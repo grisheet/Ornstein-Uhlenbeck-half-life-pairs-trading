@@ -9,9 +9,17 @@ The result is backtested out of sample, net of costs, against a fixed-size versi
 
 Educational research code. Nothing here is financial advice.
 
-Data: Yahoo Finance daily adjusted closes via [yfinance](https://github.com/ranaroussi/yfinance). A cached copy is in `data/` so results reproduce without a download.
+## Beyond the original four trades
+
+[Compare 20 years of results](https://grisheet.github.io/Ornstein-Uhlenbeck-half-life-pairs-trading/#validation) · [Explore costs and fills](https://grisheet.github.io/Ornstein-Uhlenbeck-half-life-pairs-trading/validation/) · [All five reports and research code](research/README.md)
+
+The latest mid-cap rule checked open trades after five and ten sessions. It lost **2.12% on 157 trades** over 2005–2024. A separate, exploratory four-session exit across two additional groups gained **1.59% on 290 trades** over the full 20 years. Removing 2008 left a gain of 0.07%. Slower fills and doubled charges produced a 1.95% loss. These simulations do not establish a reliable profit.
+
+Read the [plain-language findings](research/midcap/payoff/OVERVIEW.md), [six-page PDF](research/reports/Payoff-Study.pdf) or [paper recorder guide](research/midcap/payoff/PAPER.md). The public archive includes fitted models and summary tables. Full historical replays of the follow-up studies use separate private snapshots.
 
 ## Quick start
+
+The original replication uses Yahoo Finance daily adjusted closes via [yfinance](https://github.com/ranaroussi/yfinance). A cached copy in `data/` lets it run without a fresh download.
 
 ```bash
 pip install -r requirements.txt
@@ -35,6 +43,7 @@ See [site/README.md](site/README.md) for local setup, verification and GitHub Pa
 | `REPORT.md` | Methodology, every results table, limitations and the conclusion |
 | `ou_pairs_walkthrough.ipynb` | Step-by-step notebook with explanations and outputs embedded |
 | `charts/` | Nine PNG charts (prices, spread with bands, OU simulation vs actual, rolling half-life, equity curves, drawdowns, half-life vs drawdown, sensitivity grid, decay vs OU prediction) |
+| `research/` | [Follow-up studies](research/README.md), fitted models, public results and five reports |
 | `csv/` | Pair-selection table, OU parameters, trade log, performance metrics eight supporting tables and daily paths for equity and rolling half-life |
 
 ## Project structure

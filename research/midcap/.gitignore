@@ -1,0 +1,18 @@
+# Provider snapshots and local research runs stay private.
+/inputs/
+/cache/
+/raw/
+/model/*
+!/model/ou.py
+/output/*
+!/output/fitted_models.json
+!/output/factor_models.json
+/example/
+/journal/
+/scores/
+/quarter/
+/.venv/
+/MANIFEST.sha256
+__pycache__/
+.pytest_cache/
+.ruff_cache/

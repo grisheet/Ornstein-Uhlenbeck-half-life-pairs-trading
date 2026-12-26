@@ -1,0 +1,191 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light dark">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'">
+<!-- meta -->
+<title>Pairs research | Execution explorer</title>
+<style>
+*{box-sizing:border-box} body{margin:0;--bg:#f4f7f7;--sheet:#fff;--ink:#112127;--muted:#536972;--line:#cfdbdc;--teal:#006965;--down:#aa4026;--mist:#e0efed;--ghost:#859ba1;background:var(--bg);color:var(--ink);font:15px/1.48 system-ui,sans-serif;font-variant-numeric:tabular-nums}body.dark{--bg:#0b1216;--sheet:#121e23;--ink:#ebf1f1;--muted:#adbec3;--line:#314349;--teal:#61ddd3;--down:#ff9f83;--mist:#193536;--ghost:#77949e;color-scheme:dark}body:not(.dark){color-scheme:light}
+main{width:min(1140px,93%);margin:auto}header,.flex,.brand,.key,.lenses,.controls{display:flex;align-items:center;justify-content:space-between;gap:16px}header{height:77px;border-bottom:1px solid var(--ink)}.brand{font-size:19px;gap:12px;font-weight:700;letter-spacing:-.6px}.brand svg{width:33px}.mono,label span,th,.stat div:first-child{font:600 11px/1.6 'SFMono-Regular',Consolas,monospace;letter-spacing:.65px;text-transform:uppercase;color:var(--muted)}
+button,select,input{background:var(--sheet);font:inherit;color:var(--ink);border:1px solid var(--line);padding:9px 14px;border-radius:4px;min-width:0}button,select{cursor:pointer}button:hover,select:hover{border-color:var(--teal)}button:focus-visible,select:focus-visible,input:focus-visible{outline:2px solid var(--teal);outline-offset:3px}#theme{font-size:13px;padding:7px 13px}.title{padding:29px 0 22px}.teal{color:var(--teal)}.neg{color:var(--down)}h1,h2,p{margin:0}h1{font-size:clamp(28px,3.1vw,41px);line-height:1.25;letter-spacing:-1.4px;font-weight:650;margin:4px 0 7px}h2{font-size:18px;letter-spacing:-.35px}p{color:var(--muted)}.controls{align-items:stretch;display:grid;grid-template-columns:1.55fr 1.2fr 1.24fr;gap:18px}label span{display:block;margin-bottom:6px}select{width:100%;height:44px;padding:8px 12px;font-weight:530}
+.content{background:var(--sheet);border:1px solid var(--line);border-radius:6px;margin:22px 0;padding:24px 26px 18px}.numbers{display:grid;grid-template-columns:1.18fr 1.18fr 1fr .98fr;gap:12px;border-bottom:1px solid var(--line);padding-bottom:18px}.stat strong{display:block;font-size:clamp(27px,2.5vw,34px);font-weight:580;letter-spacing:-.8px;margin:2px 0}.stat small{color:var(--muted);font-size:13px}.chart{margin-top:21px}.key{gap:19px;color:var(--muted);font-size:13px;flex-wrap:wrap}.key span:before{content:"";display:inline-block;width:20px;margin:0 8px 3px 0;border-top:3px solid var(--teal)}.key #other:before{border-top:2px dashed var(--ghost)}.key .benchmark:before{display:none}#plot{display:block;width:100%;height:282px;margin:6px 0;cursor:crosshair;touch-action:pan-y}.lenses{margin:12px 0 3px;gap:20px}.lenses output{white-space:nowrap;font-size:14px}input[type=range]{padding:0;flex:1;min-width:75px;width:100%;accent-color:var(--teal);cursor:pointer}
+.note{border-left:3px solid var(--teal);padding:12px 16px;background:var(--mist);margin:2px 0 22px;font-size:14px}.grid{display:grid;grid-template-columns:1.32fr 1fr;gap:30px;margin:28px 0}table{border-collapse:collapse;width:100%;font-size:14px}th,td{text-align:right;padding:9px 5px;border-bottom:1px solid var(--line)}th:first-child,td:first-child{text-align:left}th{font-size:10px}td.num{font-family:ui-monospace,monospace}tr.active{background:var(--mist)}.grid h2{margin-bottom:10px}.grid p{font-size:14px;margin-bottom:13px}.grid b{color:var(--ink)}footer{border-top:1px solid var(--line);padding:20px 0 42px;color:var(--muted);font-size:12px}.buttonlink{border:0;text-decoration:underline;text-decoration-color:var(--ghost);text-underline-offset:3px;background:none;padding:1px 0;text-align:left}
+@media(max-width:760px){.grid{grid-template-columns:1fr}.controls{grid-template-columns:1fr 1fr;gap:14px 10px}.controls label:first-child{grid-column:1/-1}.numbers{grid-template-columns:1fr 1fr;gap:16px 5px}.chart .flex,.lenses{align-items:start;flex-direction:column;gap:8px}.chart .flex{gap:12px}.lenses output{white-space:normal;font-size:13px}.lenses{margin-top:12px}.content{padding:16px 12px}.key{gap:8px 14px}.title{padding-top:22px}.tag{display:none}select{font-size:14px;padding:5px 7px}.brand{font-size:17px}#plot{height:228px}.stat small{font-size:11px}.stat strong{font-size:25px}.stat div:first-child{font-size:10px;letter-spacing:.2px}.grid table{font-size:13px}main{width:92%}label span{font-size:10px}header{height:62px}}
+#practical{padding-top:22px;border-top:1px solid var(--line)}
+#practical[hidden]{display:none}#practical h2{margin:0}
+#practical select{height:36px;max-width:155px}#practical table{margin-top:9px}
+#practical .intro{margin:6px 0 11px}#practical .flex{flex-wrap:wrap;gap:8px}
+#practical th{vertical-align:bottom}#practical p:last-child{margin-bottom:0}
+@media(max-width:480px){#practical td,#practical th{padding:9px 2px}#practical table{font-size:12px}}
+@media print{#theme,input{display:none}.grid{break-inside:avoid}.content{break-inside:avoid}#plot{height:220px}}
+nav{display:flex;flex-wrap:wrap;gap:8px 22px;margin:19px 0 0;font-size:14px}
+nav a{color:var(--teal);text-underline-offset:4px}
+nav a:first-child{margin-right:auto}
+@media(max-width:450px){nav{font-size:13px;gap:10px 14px}}
+</style></head>
+<body><main>
+<header><div class="brand"><svg viewBox="0 0 39 34" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" aria-hidden="true"><path d="M2 9Q10 -5 19 9T37 9M2 16Q10 2 19 16T37 16M2 23Q10 9 19 23T37 23"/></svg>OU Research</div><div class="flex"><span class="mono tag">Historical simulation &nbsp; / &nbsp; December 2026</span><button id="theme">Dark mode</button></div></header>
+<!-- navigation -->
+<noscript><p>Enable JavaScript to compare accounts, or use the research report for the tables and charts.</p></noscript>
+<section class="title"><div class="mono teal" id="span"></div><h1>How did the strategy perform?</h1><p>Compare the effect of timing and fees on a simulated $10,000 account. Returns cover the entire period.</p></section>
+<div class="controls">
+<label><span>Portfolio</span><select id="group"></select></label>
+<label><span>Execution</span><select id="case"></select></label>
+<label><span>Comparison</span><select id="benchmark"></select></label>
+</div>
+<section class="content">
+<div class="numbers" aria-live="polite">
+<div class="stat"><div>Ending balance</div><strong id="wealth"></strong><small id="difference"></small></div>
+<div class="stat"><div>Total return</div><strong id="net"></strong><small id="relative"></small></div>
+<div class="stat"><div>Worst decline</div><strong id="dd"></strong><small>From a daily high</small></div>
+<div class="stat"><div>Standard trades</div><strong id="trades"></strong><small id="signals"></small></div>
+</div>
+<div class="chart"><div class="flex"><h2>Account value</h2><div class="key"><span id="chosen"></span><span id="other"></span></div></div>
+<svg id="plot" role="img" aria-label="Selected portfolio and comparison balances, sampled monthly"></svg>
+<div class="lenses"><output id="readout" for="month"></output><input aria-label="Inspect a month" type="range" id="month" min="0" step="1"></div></div></section>
+<div class="note" id="detail"></div>
+<section class="grid"><div><h2>Execution assumptions</h2>
+<table><thead><tr><th>Scenario</th><th>Value</th><th>Return</th></tr></thead><tbody id="scenarios"></tbody></table></div>
+<div><h2>How to read this test</h2>
+<p id="explain"></p><p id="compareNote"></p><p id="warning"></p></div></section>
+<section class="grid" id="practical" hidden>
+<div><div class="flex"><h2>Order size and fees</h2><select id="start" aria-label="Starting balance for order size comparison"></select></div>
+<table aria-live="polite"><thead><tr><th>Order type</th><th>Trades</th><th>End value</th><th>Return</th></tr></thead><tbody id="sizes"></tbody></table></div>
+<div><h2>What if shares must be whole?</h2>
+<p class="intro" id="account"></p><p id="extraCost"></p><p>Stress adds a session to both fills and doubles normal costs. The $1 charge applies only to its own row.</p>
+</div></section>
+<footer>Daily simulation with zero interest on cash. Charts show each month’s last available close. Short borrowing, market impact and actual fills may differ. Some price histories are incomplete. Historical research only. Not financial advice.</footer>
+</main>
+<script>
+'use strict';
+const data=@@DATA@@;
+const $=id=>document.getElementById(id), group=$('group'), choice=$('case'), bench=$('benchmark'), month=$('month'), plot=$('plot');
+const names={standard:'Normal costs',gross:'No charges',double:'Double costs',late:'Delayed fills',joint:'Delay + double costs',matched:'All signals, scaled',fixed:'Ten-session limit',previous:'Earlier model',review:'Review rule'};
+const detail={standard:'Orders fill at the next close. Each stock costs 0.10% to trade each way, plus 2% yearly to borrow the short position.',gross:'Same order timing with no trading charges or borrowing costs.',double:'Orders fill at the next close. Each stock costs 0.20% per side and annual borrowing costs 4%.',late:'Both orders fill one session later than usual. Standard costs apply.',joint:'Both orders fill a session later. Each stock costs 0.20% per side and annual borrowing costs 4%.'};
+const notes={standard:'Normal costs use next-close execution, a 0.10% trading charge per side and 2% annual borrowing.',joint:'Stress adds one session to both fills and doubles trading and borrowing charges.',matched:'The comparison takes every signal at normal costs, then scales returns after the fact to match average exposure. This requires hindsight.',fixed:'The ten-session comparison uses the same entry choices, target and stop at standard costs.',previous:'The earlier model chose its own entries and time limits using the chance of reaching a target before hitting a stop.',review:'The review rule uses the same entries and normal costs. It checks prices at days five and ten while keeping the target and stop.'};
+function option(el,k,label){el.add(new Option(label,k))}
+for(const [k,p] of Object.entries(data))option(group,k,p.label);
+for(const k of Object.keys(detail))option(choice,k,names[k]);
+const money=(x,dp=0)=>x.toLocaleString('en-US',{style:'currency',currency:'USD',minimumFractionDigits:dp,maximumFractionDigits:dp});
+const pct=x=>(Math.abs(x)<.000005?'0.00':((x<0?'−':'+')+Math.abs(100*x).toFixed(Math.abs(x)<.0001?3:2)))+'%';
+function signed(el,x,t){el.textContent=t;el.className=x<0?'neg':'teal'}
+let A,B,lo,hi,coords;
+function showSizes(refresh){
+ const key=group.value, x=data[key].sizing, picker=$('start');
+ $('practical').hidden=!x;
+ if(!x)return;
+ if(refresh){
+  const index=picker.selectedIndex;
+  picker.replaceChildren();
+  for(const key of Object.keys(x))option(picker,key,money(+key));
+  picker.selectedIndex=Math.max(0,index);
+ }
+ const rows=x[picker.value];
+ const target=$('sizes');target.replaceChildren();
+ for (const item of rows){
+   const tr=target.insertRow();
+   for(const label of [item.label,item.trades,money(item.ending,2)])tr.insertCell().textContent=label;
+   const c=tr.insertCell();signed(c,item.total,pct(item.total));c.classList.add('num');
+ }
+ const explanation=key==='combined'?'The two groups split the starting balance equally and then run separately. ':['upper','lower'].includes(key)?'This group starts with half the combined capital. ':'';
+ $('account').textContent=explanation+'This separate test sets order sizes at the signal close. It rounds each leg down and skips the pair if either leg is too expensive.';
+ $('extraCost').textContent='Rounding skipped '+rows[1].skipped+' of '+(rows[1].skipped+rows[1].trades)+' approved pairs. With an extra $1 per stock order, the account skipped '+rows[2].skipped+' and paid '+money(rows[2].fees)+' in extra commissions.';
+}
+$('start').onchange=()=>showSizes(false);
+function update(reset){
+ showSizes(reset);
+ const p=data[group.value], k=choice.value, old=bench.value;
+ bench.replaceChildren();
+ for(const j of ['joint','standard','matched','fixed','previous','review'])if(p.values[j]&&j!==k)option(bench,j,names[j]);
+ if(p.values[old]&&old!==k)bench.value=old;
+ const j=bench.value;
+ A=p.values[k].balances;B=p.values[j].balances;
+ const a=A.at(-1),b=B.at(-1);
+ $('span').textContent=p.span+'   /   '+(p.short?'Exploratory follow-up':'Pair review');
+ $('wealth').textContent=money(10000*a,2);
+ $('difference').textContent=money(10000*Math.abs(a-1),2)+(a>=1?' gain':' loss');
+ signed($('net'),a-1,pct(a-1));
+ $('relative').textContent=Math.abs((a-b)*100).toFixed(2)+' points '+(a>=b?'above':'below')+' comparison';
+ $('dd').textContent=pct(p.values[k].dd);
+ $('trades').textContent=p.trades.toLocaleString('en-US');
+ $('signals').textContent='Of '+p.signals.toLocaleString('en-US')+' signals';
+ $('detail').textContent=p.description;
+ $('chosen').textContent=names[k];$('other').textContent=names[j];
+ $('explain').textContent=detail[k]+' Average gross exposure under normal costs was '+(100*p.exposure).toFixed(2)+'%.';
+ $('compareNote').textContent=notes[j];
+ $('warning').textContent=p.short?'The rule holds for four sessions with no target or stop. Its timing was chosen after seeing earlier results. Higher costs and delays erased the combined gain.':'A halfway recovery, a gap widening by half or a model decision can end a trade. The maximum review period is 20 sessions. No reliable profit was established.';
+ const rows=$('scenarios');rows.replaceChildren();
+ for(const m of Object.keys(detail)){
+   const tr=rows.insertRow(), btn=document.createElement('button'), v=p.values[m].balances.at(-1);
+   if(k===m)tr.className='active';
+   btn.className='buttonlink';btn.textContent=names[m];btn.onclick=()=>{choice.value=m;update(false);choice.focus({preventScroll:true})};
+   tr.insertCell().append(btn);const z=tr.insertCell();z.className='num';z.textContent=money(10000*v,2);
+   const c=tr.insertCell();signed(c,v-1,pct(v-1));c.classList.add('num');
+ }
+ month.max=A.length-1;if(reset) month.value=month.max;
+ const min=Math.min(...A,...B),max=Math.max(...A,...B);
+ const step=[.0002,.0005,.001,.002,.005,.01,.02,.025,.05,.1,.2].find(z=>z>=(max-min)/5.2)||.25;
+ lo=step*Math.floor((min-step*.08)/step);hi=step*Math.ceil((max+step*.08)/step);
+ draw(step);
+}
+let increment;
+function draw(step){
+ increment=step;
+ const w=plot.clientWidth,h=plot.clientHeight,l=w<420?56:67,r=w-14,t=15,base=h-29;
+ const X=i=>l+(r-l)*i/(A.length-1),Y=v=>base-(base-t)*(v-lo)/(hi-lo);
+ coords={X,Y,l,r,t,base};plot.setAttribute('viewBox',[0,0,w,h].join(' '));plot.replaceChildren();
+ function el(tag,attr,text){const x=document.createElementNS('http://www.w3.org/2000/svg',tag);for(const[k,v] of Object.entries(attr))x.setAttribute(k,v);if(text!=null)x.textContent=text;plot.append(x);return x}
+ const type={'font-family':'ui-monospace, monospace','font-size':w<500?10:11,fill:'var(--muted)'};
+ for(let v=lo;v<=hi+1e-7;v+=step){el('line',{x1:l,x2:r,y1:Y(v),y2:Y(v),stroke:Math.abs(v-1)<1e-8?'var(--ghost)':'var(--line)'});el('text',{x:l-8,y:Y(v)+4,'text-anchor':'end',...type},money(10000*v))}
+ const dates=data[group.value].months;
+ const count=w<500?3:6;
+ for(let j=0;j<count;j++){
+  const m=Math.round(j*(A.length-1)/(count-1));
+  const year=dates[Math.max(m-1,0)];
+  el('text',{x:X(m),y:h-6,'text-anchor':j===0?'start':j===count-1?'end':'middle',...type},dates.length>84?year.slice(0,4):year.slice(5)+'/'+year.slice(2,4));
+ }
+ for(const [a,c,d] of [[B,'var(--ghost)','5 4'],[A,'var(--teal)','none']]){
+  el('polyline',{points:a.map((v,i)=>X(i)+','+Y(v)).join(' '),stroke:c,'stroke-linejoin':'round','stroke-width':a===A?2.35:1.8,'stroke-dasharray':d,fill:'none'});
+ }
+ el('line',{id:'cursor',y1:t,y2:base,stroke:'var(--muted)','stroke-width':.7,'stroke-dasharray':'2 3'});
+ el('circle',{id:'bPoint',r:4,fill:'var(--ghost)',stroke:'var(--sheet)'});
+ el('circle',{id:'aPoint',r:4.5,fill:'var(--teal)',stroke:'var(--sheet)'});
+ inspect();
+}
+function inspect(){
+ const i=+month.value,x=coords.X(i);
+ $('cursor').setAttribute('x1',x);$('cursor').setAttribute('x2',x);
+ for(const [id,a] of [['aPoint',A],['bPoint',B]]){$(id).setAttribute('cx',x);$(id).setAttribute('cy',coords.Y(a[i]))}
+ const label=i===0?'Start':data[group.value].months[i-1];
+ $('readout').textContent=label+'   ·   '+money(A[i]*10000,2)+' vs '+money(B[i]*10000,2);
+ month.setAttribute('aria-valuetext',$('readout').textContent);
+}
+function point(e){const x=e.clientX-plot.getBoundingClientRect().left;month.value=Math.round((x-coords.l)*(A.length-1)/(coords.r-coords.l));inspect()}
+plot.onpointermove=point;plot.onpointerdown=point;month.oninput=inspect;group.onchange=()=>{
+ update(true);
+ if (location.protocol.startsWith('http')) {
+   try {history.replaceState(null,'','#'+group.value)} catch {}
+ }
+};choice.onchange=bench.onchange=()=>update(false);
+function setTheme(d){document.body.classList.toggle('dark',d);$('theme').textContent=d?'Light mode':'Dark mode'}
+const systemTheme=matchMedia('(prefers-color-scheme: dark)');
+const themeKey='ou-research:theme';
+let preference;
+try {preference=localStorage.getItem(themeKey)} catch {}
+function applyTheme(){setTheme(preference==='dark'||(preference!=='light' && systemTheme.matches))}
+$('theme').onclick=()=>{
+ preference=document.body.classList.contains('dark')?'light':'dark';
+ applyTheme();
+ try {localStorage.setItem(themeKey,preference)} catch {}
+};
+systemTheme.addEventListener('change',applyTheme);
+window.addEventListener('storage',e=>{if(e.key===themeKey||e.key===null){preference=e.newValue;applyTheme()}});
+function loadStudy(){
+ const key=location.hash.slice(1);
+ group.value=Object.hasOwn(data,key)?key:'main';
+ update(true);
+}
+window.addEventListener('hashchange',loadStudy);
+applyTheme();loadStudy();window.addEventListener('resize',()=>draw(increment));
+</script></body></html>

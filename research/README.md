@@ -1,0 +1,49 @@
+# OU pairs trading research
+
+[20-year comparison](https://grisheet.github.io/Ornstein-Uhlenbeck-half-life-pairs-trading/#validation) · [Interactive explorer](https://grisheet.github.io/Ornstein-Uhlenbeck-half-life-pairs-trading/validation/) · [Latest findings](midcap/payoff/OVERVIEW.md) · [Original project](../README.md)
+
+**No test established reliable profitability.** The latest mid-cap model turned a simulated $10,000 into $9,788.28 from 2005 through 2024. A four-session follow-up on two additional groups ended at $10,158.70. Without 2008 its gain fell to 0.07%. When both orders took one more session and trading and borrowing costs doubled, that account ended at $9,804.94.
+
+## Research archive
+
+Read the studies in order to see how each question arose. Returns are cumulative over the dates shown. The mid-cap tests revisit the same years and share market conditions. Their trades cannot be added together as independent evidence.
+
+| Study and source | Main observation | Report |
+|---|---|---|
+| [1. Longer history](historical/README.md) | The original universe produced 56 trades over 38 years. Price gaps generally closed more slowly than the half-life predicted. | [PDF · 8 pages](reports/OU-Research-Validation.pdf) |
+| [2. Mid-cap timing](midcap/README.md) | The 2005–2024 mid-cap account lost 4.72% on 292 trades. | [PDF · 8 pages](reports/Midcap-Validation.pdf) |
+| [3. Trade selection](midcap/selection/OVERVIEW.md) | A profit filter lost 3.97% on 149 trades over those 20 years. | [PDF · 7 pages](reports/Midcap-Selection.pdf) |
+| [4. Execution risk](midcap/selection/validation/OVERVIEW.md) | Forecasting whether the target would come before the stop lost 1.90% on 294 trades. | [PDF · 7 pages](reports/Pairs-Validation.pdf) |
+| [5. Reviews and order sizes](midcap/payoff/OVERVIEW.md) | The five- and ten-session review model lost 2.12% on 157 trades. The four-session experiment gained 1.59% on 290 trades and lost 1.95% under stress. | [PDF · 6 pages](reports/Payoff-Study.pdf) |
+
+## Check the results
+
+The public checkout contains analysis code, protocols, tests, fitted coefficients, aggregate tables and the monthly account balances used by the explorer. The reports and charts work without private inputs. See the [main comparisons](midcap/payoff/reference/summary.csv), [four-session results](midcap/payoff/reference/short_summary.csv), [sizing tests](midcap/payoff/reference/sizing.csv) and [quarterly reconciliation](midcap/payoff/audit/quarter_check.csv).
+
+The website tests use Node 24. From the repository root, run the following to check the data and build the site.
+
+```sh
+cd site
+npm ci
+npm test
+npm run check
+npm run build
+```
+
+The [paper recorder](midcap/payoff/PAPER.md) uses [published coefficients](midcap/payoff/output/models.json) and supplied closing prices. It has no order interface. To build a standalone HTML explorer with Python 3.12, run these commands from the repository root.
+
+```sh
+cd research/midcap/payoff
+python -m venv .venv
+. .venv/bin/activate
+python -m pip install -r requirements.txt
+python viewer.py
+```
+
+Open `output/Pairs-Explorer.html`. In a source-only checkout this reads the [published balance snapshot](midcap/payoff/visual/balances.json). In a research environment with the detailed output files it recalculates balances from daily returns.
+
+## Data boundary
+
+The original [replication](../README.md#quick-start) still runs on the project's cached data. The additional studies used separate historical price panels, membership snapshots and audit inputs. The full research archives referenced in the study notes include private data for reproduction. Those archives, raw provider extracts, stock-level quote histories, detailed order logs and personal paper journals are outside this public checkout. The individual research folders describe the original data sources, expected input schemas and limitations. A public chart check verifies consistency with the saved tables. It cannot independently validate vendor data or the execution assumptions.
+
+These are historical simulations. No live trades were placed. This is not financial advice.

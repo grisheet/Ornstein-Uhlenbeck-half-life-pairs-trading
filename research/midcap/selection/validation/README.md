@@ -1,0 +1,67 @@
+# Mid-cap forecasts and execution risk
+
+[Read the report (PDF)](../../../reports/Pairs-Validation.pdf) · [All studies](../../../README.md) · [Interactive results](https://grisheet.github.io/Ornstein-Uhlenbeck-half-life-pairs-trading/validation/)
+
+This public directory includes the research code and summary tables. Full historical replays use separate private data snapshots. The archive instructions below apply to those copies.
+
+[Plain-language findings](OVERVIEW.md) · [Mid-cap results](reference/direct_summary.csv) · [Payoff errors](reference/payoff_bridge.csv) · [Smaller-company results](reference/combined_totals.csv) · [Primary evidence](reference/decisions.csv)
+
+**Research only, December 25, 2026.** The new mid-cap model lost 1.90% after costs from 2005 through 2024. Two new groups testing the earlier smaller-company rule lost 5.03% together. All figures are historical simulations. No strategy passed the standard for live use. The simulation runs separately from the original replication.
+
+## Repeat the calculations
+
+The Pairs-Research archive includes the frozen event data, forecasts, individual trade records, source, numerical checks and a fixed seven-page report in `output/pdf/Pairs-Validation.pdf`. The source-only project directory keeps private inputs and detailed outputs out of version control. Use the full archive for replication. From the extracted Pairs-Research folder, use Python 3.12.14 on Linux with the pinned packages.
+
+```sh
+sha256sum -c MANIFEST.sha256
+python3.12 -m venv .venv
+. .venv/bin/activate
+python -m pip install -r requirements.txt
+python reproduce.py
+```
+
+- Installation needs locally available packages or network access. The numerical run works offline. It rebuilds the two studies from supplied signals, subsequent paths, calendar decisions and earlier timing parameters. It refits the annual competing-risk models, computes payoffs and uncertainty, replays 121 account scenarios, runs 46 tests and checks 33 reference tables. These counts include overlapping dates and repeated scenarios.
+- For a shorter check of delivered results run `python reproduce.py --check`. It skips refitting and most simulation, checks the saved tables and replays both sets of balances. Both commands write inside `output/`. Keep a fresh copy if you want to retain the delivery bytes. Run the manifest check before regenerating files. Keep assertions enabled. The program limits numerical libraries to one thread and uses relative and absolute table tolerances of 1e-7 and 1e-10.
+- The fixed report and delivery log are outside the numerical run. Input hashes detect file changes. They cannot establish when a plan was written or independently verify the data. The study is retrospective. Earlier results were known. The plans are local records. Nothing in this folder places orders or schedules future runs.
+
+## Two separate decisions
+
+[PLAN.md](PLAN.md) defines the original transfer test. The calendar signal comes from the prior mid-cap profit forecast. The first approval enables only subsequent signals that quarter. It never uses that approval's outcome. The target group takes all qualifying pairs after activation with the earlier fitted 5, 10 or 20-session limits. A 40% cumulative chance of a halfway recovery sets the earliest deadline, defaulting to 20. [DIAGNOSTICS.md](DIAGNOSTICS.md), [TIMING.md](TIMING.md) and [ACCOUNTING.md](ACCOUNTING.md) record follow-ups on missing quotes, market factors, seasonality, competing barriers, deadlines and dollar attribution.
+
+[DIRECT.md](DIRECT.md) defines a separate mid-cap model after those tests. Each January fits three conditional multinomial regressions on earlier primary mid-cap signals. Only unresolved pairs enter the next interval. The three mutually exclusive outcomes are target first, stop first or still open. Training uses up to 15 years since 1995, excludes recent unmatured signals and leaves five additional sessions. The last available rank histories end in 2024. The 2025 and 2026 MDY checks use no fund outcomes in training. The score chooses the highest estimated net payoff among 5, 10 and 20 sessions and requires it to be positive. There is no quarterly activation trigger in this experiment.
+
+[SENSITIVITY.md](SENSITIVITY.md) covers individual security, date, quarter, year and trading cost checks. [PAYOFF.md](PAYOFF.md) tests an additional historical correction without changing approvals or limits. A timeout assumes a flat price change in the initial score. The ledger always uses actual subsequent returns when available. The correction uses earlier resolved outcomes and their actual costs. It slightly increased squared forecast error on the 294 mid-cap trades. The original score and its correction do not represent tradeable dollar guarantees.
+
+### Common assumptions
+
+Ranks use eligible US common shares ordered by the previous quarter-end market value. Each group selects up to 80 disjoint pairs from 252 trailing sessions. A signal moves from inside two fitted standard deviations to between two and 3.5, with a fitted half-life from two to 60 sessions. Repeat signals require at least 22 sessions of separation. The final 22 sessions are reserved for follow-up. These are approximate size groups. Neither the rank lists nor lagged fund disclosures reconstruct official index membership.
+
+Each order buys the lagging stock and shorts the leader in equal dollar amounts at the following close. Fixed adjusted units remain until liquidation. The initial gap stays fixed. Halfway recovery, a widening to 150% or the deadline triggers an exit at the following close. A missing entry is skipped. The simulation applies a 30% adverse price move to an unavailable held leg. A negative historical price denotes a midpoint. Fractional positions use up to 5% combined gross at entry, with 20 pairs and 100% gross limits when entering. Later price moves and charges can alter gross exposure. Cash earns zero. Standard trading costs are 10 basis points per stock at entry and exit plus 2% annual borrowing on the short over 252 trading days.
+
+The primary smaller-company account weights both groups equally each day without additional rebalancing charges. The all-signal control is multiplied by the ratio of mean gross exposures, recomputed inside each block draw. This is a hindsight comparison. The match does not equalize risk or exposure every day. Seasonal permutations compare per-unit returns without account resizing. All real account results include capacity and costs. Repeated market dates and the history of trying strategies limit the evidence.
+
+### Interpreting the files
+
+All CSV paths below are relative to `output/`. The `reference/` directory holds aggregate results only. Rates are decimals. An annual estimate is 252 times the average daily return. Total return compounds every session including idle days. The main uncertainty tables use 30,000 circular samples per block length, keeping dates aligned. The two lengths are four and eight quarters. The report takes the widest adjusted endpoints across both. Separate Bonferroni families cover four economic comparisons for the transfer study, six timing comparisons, five for the mid-cap study and four for the correction. No correction covers every previous experiment.
+
+| Files | How to read them |
+|---|---|
+| `direct_summary.csv`, `direct_accounts.csv`, `direct_trades.csv`, `direct_years.csv` | New model on mid-cap ranks 501–900, then MDY holdings. Each account begins with $10,000 in the trade file. The previous rule uses its own approvals and deadlines. The all-signal control uses the new deadlines. |
+| `direct_scores.csv`, `direct_folds.csv`, `direct_intervals.csv` | Forecast calibration, training windows and adjusted comparisons. Scores sum squared errors across three possible outcomes, then average across 5, 10 and 20 sessions. The same overall error appears on each horizon row. |
+| `direct_models.json`, `direct_events.csv.gz`, `direct_daily.csv.gz`, `direct_audit.csv` | Annual fits, predictions joined with outcomes for evaluation, daily accounts and scalar reconciliation. The observed labels are 0 for target, 1 for stop, 2 for neither and −1 when unresolved with a missing quote. Never feed this entire event file into a model. |
+| `direct_influence.csv`, `direct_omit_security.csv` | Identify influential names and periods. The best group has the greatest total dollar contribution on the realized positions. Each removal reruns sizing. Break-even fees are basis points at fixed 2% borrowing even for slower fills. |
+| `payoff_bridge.csv`, `payoff_scores.csv`, `payoff_history.csv`, `payoff_intervals.csv` | Add forecast, event difference, price difference and charge difference to recover dollars earned. For a missing exit, the accounting convention sets the ideal gross to zero and includes the stress in the price difference. Such positions remain in the portfolio but do not train or score the correction. |
+| `accounts.csv`, `matched.csv`, `delays.csv`, `years.csv`, `influence.csv` | Earlier calendar strategy and its controls. Prior and reference mean 1985–2004 and 2005–2024 for ranks 901–1,300. Band1 and band2 are ranks 1,701–2,100 and 2,101–2,500. Period labels denote the first year of a decade. Fund and recent refer to IJR holdings here. |
+| `combined_totals.csv`, `attribution.csv`, `combined.csv.gz`, `intervals.csv`, `decisions.csv` | Combined daily accounts, net dollar attribution for $10,000, and the primary evidence on the two new groups. The original and learned rows use identical deadlines. Each group in the separate trade files starts with its own $10,000. |
+| `standard_trades.csv`, `ledger.csv.gz`, `daily.csv.gz`, `audit.csv`, `missing.csv` | Calendar portfolios, repeated execution cases, balances and unavailable-leg checks. Direct identifiers are separate. Trade size includes both legs. The 1,471 standard calendar trades span six accounts. |
+| `cost_limits.csv`, `price_grid.csv`, `first_close.csv`, `exits.csv` | Cost ceilings, trading and borrow sensitivity, cancellation and eventual exits. Standard is next close. Entry or exit delays just that side. Late delays both by one additional session. Double doubles costs. Joint combines both changes. Cancel uses the intervening close before delayed entry. |
+| `shuffle.csv`, `season.csv`, `exposures.csv` | Descriptive timing controls and seven-factor regressions. Whole-year rotations include the observed order. Previous exposure is measured before the factor return. Newey-West errors use 63 lags. Factor dates end October 30, 2026, omitting 29 recent sessions only from regressions. |
+| `timing.csv`, `timing_intervals.csv`, `deadlines.csv`, `passage.csv.gz` | Any halfway recovery and target before stop, timing scores and fixed-entry deadline checks. These probability errors are binary. Compare methods within one outcome only. Normal2 and student2 repeat the simulations with a second seed. |
+
+## Data and limitations
+
+- The original [GitHub study](https://github.com/grisheet/Ornstein-Uhlenbeck-half-life-pairs-trading/tree/be416c16e11f60ab2f89ee6cb16947e71df4acbc) and the earlier mid-cap studies supply the signal construction and benchmark forecasts. The [historical archive](https://www.kaggle.com/datasets/meliodaz/crsp-with-mkt-ret-68-24) supplies returns and ranks through 2024. Its hash is in `inputs/history_archive.sha256.txt`. This public rehost is not independently verified against a licensed source and has no separate delisting return.
+- The [SEC](https://www.sec.gov/edgar/search/) filings cover 29 quarterly reports each for MDY and IJR. IJR rows in `inputs/ijr.csv` include document links. Require two consecutive reports and two price matches before use. IJR covered 96.4% of disclosed stock value on average for 2020–2024 and 85.7% in the recent sample. Earlier MDY work covered 96.4% and 92.0%. Price matches cannot rule out incorrect identities. The 2025–2026 sample uses [public adjusted prices](https://query1.finance.yahoo.com/v8/finance/chart/IJR) through December 11, 2026. The IJR intake found 687 usable histories among 793 names queried including the fund. Missing tickers, surviving listings, revisions and corporate actions can bias conclusions.
+- [Kenneth French’s data library](https://mba.tuck.dartmouth.edu/pages/faculty/ken.french/data_library.html) supplies daily market, size, value, profitability, investment, momentum and short-term reversal factors. Source links, cutoffs and file hashes are in `inputs/factors_sources.csv`. The regression treats the trading account as a zero-cash-yield overlay. It neither credits interest nor deducts a second risk-free rate.
+- The standalone replay starts with frozen opportunities, realized paths and earlier predictions. It rebuilds the new fit and ledgers. The upstream scripts `disclosures.py`, `prices.py`, `factors_data.py` and `prepare.py` document extraction. They require online sources, the earlier research environment, its original caches and the provider data. They are outside the offline workflow. The archive omits raw vendor responses. Keep data extracts private and observe provider terms.
+- Close-to-close returns cannot prove that both legs were available, borrow could be secured or simulated prices were achievable. Financing beyond the stated short fee, market impact, recalls, taxes and detailed execution costs remain unmeasured. A positive period alone cannot establish an investable edge.

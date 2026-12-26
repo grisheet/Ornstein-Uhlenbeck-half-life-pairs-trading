@@ -1,0 +1,13 @@
+/work/
+/inputs/
+/output/*
+!/output/models.json
+/.venv/
+__pycache__/
+.pytest_cache/
+.ruff_cache/
+/MANIFEST.sha256
+/sample*/
+/observed*/
+/journal*/
+/.venv-*/

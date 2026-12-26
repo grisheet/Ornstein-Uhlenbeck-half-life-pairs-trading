@@ -1,0 +1,30 @@
+{
+  "winner": "neutral",
+  "scores": [
+    {
+      "rule": "recent",
+      "eligible": false,
+      "score": null
+    },
+    {
+      "rule": "returns",
+      "eligible": true,
+      "score": 0.052182375804390516
+    },
+    {
+      "rule": "short",
+      "eligible": true,
+      "score": 0.038404385275122986
+    },
+    {
+      "rule": "turn",
+      "eligible": false,
+      "score": null
+    },
+    {
+      "rule": "neutral",
+      "eligible": true,
+      "score": 0.13706774371532904
+    }
+  ]
+}
