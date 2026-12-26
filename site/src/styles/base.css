@@ -173,7 +173,7 @@ header {
   white-space: nowrap;
 }
 nav {
-  gap: clamp(18px, 2.1vw, 36px);
+  gap: clamp(15px, 1.45vw, 26px);
   height: 100%;
 }
 nav a,
@@ -528,7 +528,7 @@ footer .flex + .flex {
     height: 66px;
   }
   nav {
-    gap: 17px;
+    gap: 12px;
   }
   nav a {
     font-size: 14px;
@@ -788,4 +788,24 @@ pre {
   .header-tools .github {
     display: none;
   }
+}
+
+
+.study-links a {
+  color: var(--series-1);
+  letter-spacing: .6px;
+  margin-left: 6px;
+  white-space: nowrap;
+}
+@media (min-width: 961px) and (max-width: 1210px) {
+  nav a {font-size: 14px}
+  .bar {gap: 9px}
+}
+@media (min-width: 801px) and (max-width: 960px), (max-width: 450px) {
+  .study-links {font-size: 11px;letter-spacing: .7px;gap: 9px}
+  .study-links i {width: 20px}
+}
+@media (max-width: 360px) {
+  .study-links {font-size: 10px}
+  .study-links i {display: none}
 }

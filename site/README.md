@@ -1,6 +1,6 @@
 # OU Research
 
-The Astro site builds the study, Terms of Use and Privacy Policy as static pages. Use Node.js 24 and npm. From the repository root, run
+The Astro site builds the study, interactive validation explorer, Terms of Use and Privacy Policy as static pages. Use Node.js 24 and npm. From the repository root, run
 
 ```sh
 cd site
@@ -31,6 +31,12 @@ Run `python main.py` at the repository root with the Python dependencies install
 The [narrated overview](https://grisheet.github.io/Ornstein-Uhlenbeck-half-life-pairs-trading/#video) uses the MP4 files, WebP poster, English WebVTT captions and transcript in the repository's `media/` folder. The player offers 720p on screens up to 800 CSS pixels wide and 1080p elsewhere. The download link always points to the full-resolution MP4. Update the captions, transcript, poster and displayed runtime if you replace the video. The figures in the narration refer to the bundled study, so check them when you refresh the data.
 
 The header follows the device's color scheme until a visitor selects light or dark mode. The choice is saved locally under `ou-research:theme`. The study, Terms of Use and Privacy Policy share this setting.
+
+## Follow-up research
+
+The [validation section](https://grisheet.github.io/Ornstein-Uhlenbeck-half-life-pairs-trading/#validation) compares two 2005–2024 accounts. Its monthly curves and the [explorer](https://grisheet.github.io/Ornstein-Uhlenbeck-half-life-pairs-trading/validation/) share `research/midcap/payoff/visual/balances.json`. This export contains account summaries and monthly balances. Individual quotes and journals stay private. The explorer uses the same HTML template as the offline viewer. Its URL fragment can open any portfolio, such as `validation/#combined`.
+
+The build copies only the five reports listed in `src/lib/studies.ts` from `research/reports/` into the matching path in `dist/`. The tests reconcile the public account balances with the summary tables and check the report files. Updating the original study does not regenerate the separate follow-up studies. Update the balance export, reference tables and reports together when refreshing a follow-up.
 
 ## Publish from the main branch
 

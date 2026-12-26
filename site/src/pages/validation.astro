@@ -1,0 +1,14 @@
+---
+import { source, base } from '../lib/data'
+import { templatePath, publicData, reports } from '../lib/studies'
+
+// The downloadable explorer and Pages share a single template and numerical payload.
+const template = source(templatePath + 'dashboard.html.in')
+const page = template
+  .replace(/^<!doctype html>\s*/i, '')
+  .replace('<!-- meta -->', '<link rel="canonical" href="' + new URL(Astro.url.pathname, Astro.site) + '">')
+  .replace('<!-- navigation -->', '<nav aria-label="Study links"><a href="' + base + '#validation">← Back to study</a><a href="' + base + 'research/reports/' + reports[0].file + '">Full report (PDF)</a><a href="' + base + '#reports">All reports</a></nav>')
+  .replace('@@DATA@@', () => publicData.replaceAll('<', '\\u003c'))
+---
+<!doctype html>
+<Fragment set:html={page} />

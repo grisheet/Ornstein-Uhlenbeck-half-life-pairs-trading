@@ -8,8 +8,9 @@ const keys = ['sel_hl', 'sel_fixed', 'SPY']
 <section id="overview" aria-labelledby="title" class="wrap">
   <div class="hero">
     <div>
-      <div class="eyebrow">
+      <div class="eyebrow study-links">
         <i></i>Quantitative research
+        <a href="#validation">20-year test ↓</a>
       </div>
       <h1 id="title">
         Ornstein-Uhlenbeck
@@ -22,7 +23,7 @@ const keys = ['sel_hl', 'sel_fixed', 'SPY']
       </p>
       <p class="verdict">
         {+main.total_return < 0
-          ? 'The strategy lost ' + pct(-Number(main.total_return)) + ' out of sample after costs.'
+          ? 'The original strategy lost ' + pct(-Number(main.total_return)) + ' after costs on ' + main.n_trades + ' trades.'
           : 'Out-of-sample return after costs was ' + pct(main.total_return) + '.'}
       </p>
       <Resources />
@@ -31,7 +32,7 @@ const keys = ['sel_hl', 'sel_fixed', 'SPY']
   </div>
   <div class="summary">
     <div class="flex">
-      <h2>Out-of-sample performance</h2>
+      <h2>Original out-of-sample results</h2>
       <span class="dates">
         {period[0]} <span>→</span> {period[1]}
       </span>

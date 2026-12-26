@@ -7,7 +7,7 @@ import { fileURLToPath } from 'node:url'
 const dist = fileURLToPath(new URL('./dist/', import.meta.url))
 const root = fileURLToPath(new URL('../', import.meta.url))
 const files = [
-  'index.html', 'privacy/index.html', 'terms/index.html', 'mark.svg', 'licenses.txt', 'series.json',
+  'index.html', 'validation/index.html', 'privacy/index.html', 'terms/index.html', 'mark.svg', 'licenses.txt', 'series.json',
   ...readdirSync(join(dist, '_astro')).map(file => join('_astro', file)),
 ]
 for (const file of files) {

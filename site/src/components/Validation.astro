@@ -1,0 +1,185 @@
+---
+import { base, pct, fileLink } from '../lib/data'
+import { comparisons, reports } from '../lib/studies'
+const reportUrl = base + 'research/reports/'
+const money = (value: number) => value.toLocaleString('en-US', { style: 'currency', currency: 'USD', maximumFractionDigits: 0 })
+---
+
+<section id="validation" class="wrap chapter" aria-labelledby="study-heading">
+  <div class="eyebrow"><i></i>Follow-up research <span>US stocks &nbsp;/&nbsp; 2005–2024</span></div>
+  <h2 id="study-heading">Did the strategy hold up over 20 years?</h2>
+  <p>
+    The mid-cap model lost money. A shorter trade made a small gain in a separate test,
+    but that gain disappeared when execution slowed. Neither test established a reliable profit.
+  </p>
+  <div class="switch" role="group" aria-label="Choose a validation study" hidden>
+    {comparisons.map((item, i) => (
+      <button type="button" aria-pressed={i === 0 ? 'true' : 'false'} aria-controls={'study-' + item.id}>{item.title}</button>
+    ))}
+  </div>
+  {comparisons.map((item) => (
+    <article data-study={item.id} id={'study-' + item.id} aria-labelledby={'label-' + item.id}>
+      <div class="reading">
+        <div class="kicker">{item.label} &nbsp; / &nbsp; {item.trades} trades</div>
+        <h3 id={'label-' + item.id}>{item.title}</h3>
+        <p>{item.description}</p>
+        <dl>
+          {item.lines.map(({key,end}) => (
+            <div>
+              <dt><span class={'sample ' + key}></span>{key === 'standard' ? 'Normal costs' : 'Under stress'}</dt>
+              <dd>{end > 1 ? '+' : ''}{pct(end - 1)}</dd>
+            </div>
+          ))}
+        </dl>
+        <p class="finding">{item.finding}</p>
+      </div>
+      <figure>
+        <figcaption class="flex"><strong>Value of $10,000</strong><span class="kicker">Monthly closes</span></figcaption>
+        <div class="account-chart" role="img" aria-label={item.lines.map(({key,end}) => (key === 'standard' ? 'Normal costs' : 'Stress') + ' ended at ' + money(end*10000)).join('. ')}>
+          {item.ticks.map((v, i) => (
+            <div class:list={['guide', {origin: v === 10000}]} style={'top:' + 100*i/(item.ticks.length-1) + '%'}>
+              <span>{money(v)}</span>
+            </div>
+          ))}
+          <svg viewBox="0 0 1000 300" preserveAspectRatio="none" aria-hidden="true">
+            {item.lines.map(({key,points}) => <polyline class={key} vector-effect="non-scaling-stroke" points={points} />)}
+          </svg>
+          {item.lines.map(({key,end,y}) => <span class={'end ' + key} style={'top:'+ y +'%'}>{money(end*10000)}</span>)}
+          <div class="years"><span>2005</span><span>2010</span><span>2015</span><span>2020</span><span>2024</span></div>
+        </div>
+      </figure>
+      <div class="actions">
+        <a class="primary" href={base + 'validation/#' + item.id}>Open results explorer <span aria-hidden="true">→</span></a>
+        <a href={reportUrl + reports[0].file}>Read the report <span class="format">PDF</span></a>
+      </div>
+    </article>
+  ))}
+  <p class="assumptions">
+    Returns cover the full period. Normal orders fill at the next close, with 0.10% per stock each way
+    and 2% annual borrowing on the short position. Stress adds one session to both fills and doubles both rates.
+    Idle cash earns no interest.
+  </p>
+  <details id="reports">
+    <summary>All five research reports</summary>
+    <ol>
+      {reports.map((report) => (
+        <li>
+          <div><a href={reportUrl + report.file}>{report.title}</a><span class="format">PDF · {report.pages} pages</span>
+          <p>{report.text}</p></div>
+          <a href={fileLink('research/' + report.path)} aria-label={'Methods for ' + report.title}>Methods ↗</a>
+        </li>
+      ))}
+    </ol>
+    <a href={fileLink('research/README.md')}>Browse the research code and summary tables on GitHub ↗</a>
+  </details>
+</section>
+<script>
+  const validation = document.getElementById('validation')!
+  const selector = validation.querySelector<HTMLElement>('.switch')!
+  const controls = Array.from(selector.querySelectorAll('button'))
+  const articles = Array.from(validation.querySelectorAll<HTMLElement>('[data-study]'))
+  const reports = document.querySelector<HTMLDetailsElement>('#reports')!
+  function selectStudy(i: number) {
+    controls.forEach((control, index) => control.setAttribute('aria-pressed', String(index === i)))
+    articles.forEach((result, index) => result.hidden = index !== i)
+  }
+  function followLink() {
+    const target = location.hash.slice(1)
+    const chosen = articles.findIndex((el) => el.id === target)
+    if (chosen !== -1) selectStudy(chosen)
+    if (target === 'reports') reports.open = true
+  }
+  controls.forEach((control, i) => control.onclick = () => selectStudy(i))
+  selectStudy(0)
+  selector.hidden = false
+  followLink()
+  window.addEventListener('hashchange', followLink)
+</script>
+<style>
+  .eyebrow{color:var(--series-1);flex-wrap:wrap;letter-spacing:1.1px;margin-bottom:16px}
+  .eyebrow span{color:var(--muted);margin-left:auto;letter-spacing:.55px}
+  h2{max-width:35ch;text-wrap:balance}
+  .switch{display:inline-flex;margin:30px 0 0}
+  [hidden]{display:none !important}
+  .switch button{font-size:15px;font-weight:500;padding:10px 18px;border-color:var(--rule);border-radius:0}
+  .switch button + button{margin-left:-1px}
+  .switch button[aria-pressed=true]{color:var(--bg);background:var(--primary);border-color:var(--primary)}
+  .switch button:focus-visible{z-index:1}
+  article{display:grid;grid-template-columns:minmax(300px,.78fr) 1.22fr;column-gap:6%;row-gap:24px;margin:28px 0}
+  .reading,.actions,figure{min-width:0}
+  .reading p{font-size:16px}
+  h3{font-size:28px;margin:6px 0 12px}
+  dl{display:flex;gap:clamp(24px,4.4vw,70px);margin:24px 0 12px}
+  dt{font-size:14px;color:var(--copy)}
+  dd{font:500 clamp(25px,2.2vw,33px)/1.4 var(--mono);letter-spacing:-1px;color:var(--ink)}
+  .standard{--color:var(--series-1)}
+  .joint{--color:var(--series-2)}
+  .sample{display:inline-block;width:22px;margin:0 8px 4px 0;border-top:3px solid var(--color)}
+  .sample.joint{border-top:2px dashed var(--color)}
+  .reading .finding{color:var(--ink);font-weight:500;font-size:15px}
+  figure{grid-column:2;grid-row:1/3;align-self:center}
+  figcaption{color:var(--ink);font-size:17px}
+  figcaption strong{font-weight:500}
+  .account-chart{position:relative;margin:26px 64px 37px 64px;height:clamp(220px,19vw,276px);font:12px/1.4 var(--mono);color:var(--muted)}
+  .guide{position:absolute;left:0;right:0;height:1px;background:var(--grid)}
+  .guide.origin{background:var(--rule)}
+  .guide span{position:absolute;right:calc(100% + 10px);transform:translateY(-50%)}
+  svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
+  polyline{fill:none;stroke:var(--color);stroke-width:2.1;stroke-linejoin:round;stroke-linecap:round}
+  polyline.joint{stroke-dasharray:5 5;stroke-width:1.8}
+  .end{position:absolute;left:100%;transform:translateY(-50%);padding-left:12px;color:var(--color);font-weight:500}
+  .end::before{content:'';position:absolute;top:50%;left:0;width:7px;height:7px;background:currentColor;border-radius:50%;transform:translate(-50%,-50%)}
+  .years{display:flex;justify-content:space-between;position:absolute;top:calc(100% + 12px);left:0;right:0}
+  .actions{display:flex;align-items:center;flex-wrap:wrap;gap:15px 24px;font-size:15px;font-weight:500}
+  .actions .primary{display:inline-flex;gap:12px;align-items:center;text-decoration:none}
+  .actions .primary span{font-size:20px;line-height:1}
+  .chapter .assumptions{max-width:105ch;font-size:14px;color:var(--muted)}
+  .format{margin-left:8px;font:400 12px var(--mono);color:var(--muted);white-space:nowrap;display:inline-block}
+  details{border-block:1px solid var(--border);margin-top:24px}
+  summary{padding:16px 0;font-size:17px;font-weight:500;color:var(--ink)}
+  details[open]{padding-bottom:20px}
+  ol{padding:0;margin:0 0 18px}
+  li{display:flex;gap:18px;align-items:baseline;justify-content:space-between;padding:15px 0;border-bottom:1px solid var(--border)}
+  li a{font-weight:500}
+  li p,.kicker{margin-top:4px}
+  li p,li>a,details>a{font-size:14px}
+  li>a{white-space:nowrap}
+  @media(max-width:990px){
+    article{column-gap:4%}
+    .actions{gap:14px;font-size:14px}
+    .account-chart{font-size:11px;margin-inline:55px}
+  }
+  @media(max-width:800px){
+    article{grid-template-columns:1fr;gap:26px}
+    figure{grid-area:2/1}
+    .switch{margin-top:24px}
+    dl{gap:16%;margin-top:18px}
+    .account-chart{height:210px}
+    .actions{gap:16px 22px}
+    .eyebrow{gap:9px}
+    .eyebrow span{font-size:11px}
+    .chapter .assumptions{font-size:13px}
+  }
+  @media(max-width:510px){
+    .switch{display:grid;grid-template-columns:1fr 1fr}
+    .switch button{padding:10px 4px;font-size:14px}
+    li{display:block}
+    li>a{display:inline-block;margin-top:8px}
+    .format{font-size:11px}
+    .account-chart{margin-inline:48px;font-size:10px;height:185px}
+    .guide span{right:calc(100% + 6px)}
+    .end{padding-left:7px}
+    .actions{font-size:14px}
+    .actions .primary{padding:10px 12px}
+    .kicker,.eyebrow{font-size:11px}
+    dl{gap:12%}
+    dt{font-size:13px}
+  }
+  @media(max-width:390px){
+    .eyebrow span{width:100%;margin:0}
+    .switch button{font-size:13px}
+    .actions{gap:16px}
+    .actions .primary{justify-content:space-between;width:100%}
+    .years span:nth-child(even){display:none}
+  }
+</style>

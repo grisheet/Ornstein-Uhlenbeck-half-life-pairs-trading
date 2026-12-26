@@ -8,15 +8,17 @@ import Pairs from '../components/Pairs.astro'
 import Charts from '../components/Charts.astro'
 import '../styles/charts.css'
 import Layout from '../components/Layout.astro'
+import Validation from '../components/Validation.astro'
 import Hero from '../components/Hero.astro'
 ---
 
 <Layout
   home
   title="Ornstein-Uhlenbeck half-life pairs trading"
-  description="An out-of-sample test of half-life sizing in pairs trading. Explore a live OU model, inspect the trades and reproduce the results from Python."
+  description="Test the OU pairs model, compare 20 years of mid-cap results after costs and explore the effects of slower trades and fees."
 >
   <Hero />
+  <Validation />
   <Model />
   <Demo />
   <Pairs />
