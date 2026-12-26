@@ -25,6 +25,7 @@ from scanner import (
 
 
 from core import digest
+import roundtrip
 
 
 def version():
@@ -33,6 +34,9 @@ def version():
         MODEL,
         ROOT / "scanner.py",
         ROOT / "journal.py",
+        ROOT / "roundtrip.py",
+        ROOT / "prepare.py",
+        ENTRY / "portfolio.py",
         *(ENTRY / k for k in ("early.py", "forecast.py", "settle.py")),
         ROOT.parent / "transfer/assemble.py",
         ROOT.parent / "midcap/payoff/src/formation.py",
@@ -116,7 +120,8 @@ def check_quotes(day, due, quotes):
     return result
 
 
-def append(conn, panel, quotes, mode, received):
+def append(conn, panel, quotes, mode, received, tape=None):
+    require(not quotes or tape is None, "Use either basic quotes or full tape")
     day = panel.dates[-1]
     date = str(day.date())
     quarter = str(day.to_period("Q"))
@@ -175,6 +180,20 @@ def append(conn, panel, quotes, mode, received):
         previous = str(panel.dates[-2].date())
         due = prior.get(previous, {}).get("signals", [])
         checked = check_quotes(day, due, quotes)
+        observations = roundtrip.validate(
+            day, earlier, [] if tape is None else tape, mode
+        )
+        book = {
+            (d, q["long"], q["short"]): q
+            for d, stored in prior.items()
+            for q in stored["tape"]
+        }
+        book.update({(date, q["long"], q["short"]): q for q in observations})
+        tomorrow = (
+            roundtrip.checklist(earlier + today, DATES[DATES.get_loc(day) + 1])
+            if day < DATES[-1]
+            else []
+        )
         done = {
             (v["signal"], v["rank"], v["holding"])
             for d in prior.values()
@@ -187,7 +206,14 @@ def append(conn, panel, quotes, mode, received):
                     continue
                 result = outcome(panel, e, holding)
                 if result:
-                    completed.append(dict(signal=e["signal"], rank=e["rank"], **result))
+                    completed.append(
+                        dict(
+                            signal=e["signal"],
+                            rank=e["rank"],
+                            quote_test=roundtrip.price(panel, e, holding, book),
+                            **result,
+                        )
+                    )
         record = dict(
             day=date,
             mode=mode,
@@ -203,6 +229,8 @@ def append(conn, panel, quotes, mode, received):
             missed_signals_in_quarter=len(missed),
             entry_checks_due=len(due),
             quotes=checked,
+            tape=observations,
+            next_observations=tomorrow,
             settled=completed,
         )
         conn.execute(
@@ -234,12 +262,25 @@ def summary(conn):
     observed = {
         (q["long"], q["short"], str(timestamp(q["time"]).date())) for q in quotes
     }
+    tape = [q for r in records for q in r.get("tape", [])]
+    observed.update(
+        (q["long"], q["short"], str(timestamp(q["time"]).date())) for q in tape
+    )
     due = [s for s in signals.values() if s["signal"] < records[-1]["day"]]
     missing = sum(
         (s["long"], s["short"], str(DATES[DATES.get_loc(s["signal"]) + 1].date()))
         not in observed
         for s in due
     )
+    due_keys = {
+        (s["long"], s["short"], str(DATES[DATES.get_loc(s["signal"]) + 1].date()))
+        for s in due
+    }
+    new_entries = [
+        q
+        for q in tape
+        if (q["long"], q["short"], str(timestamp(q["time"]).date())) in due_keys
+    ]
     groups = []
     for window in ["standard", "late"]:
         for approved in [True, False]:
@@ -261,6 +302,7 @@ def summary(conn):
                         holding=holding,
                         signals=len(matches),
                         settled=len(outcomes),
+                        **roundtrip.summarize(outcomes),
                         pending=len(matches) - len(outcomes),
                         canceled=sum(v["status"] == "canceled" for v in outcomes),
                         gaps=sum(v["status"] == "gap" for v in outcomes),
@@ -286,7 +328,15 @@ def summary(conn):
         signals=len(signals),
         entry_quotes_due=len(due),
         missing_quotes=missing,
-        zero_stock_loan=sum(q["available_shares"] == 0 for q in quotes),
+        zero_stock_loan=sum(q["available_shares"] == 0 for q in quotes)
+        + sum(
+            q["loan"] is not None
+            and q["loan"]["status"] != "unknown"
+            and q["loan"]["shares"] == 0
+            for q in new_entries
+        ),
+        full_entry_quotes=len(new_entries),
+        next_observations=records[-1].get("next_observations", []),
         groups=groups,
     )
 
@@ -294,7 +344,11 @@ def summary(conn):
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("snapshot", nargs="?", type=Path, help="Omit for summary")
-    parser.add_argument("--quotes", type=Path)
+    data = parser.add_mutually_exclusive_group()
+    data.add_argument("--quotes", type=Path)
+    data.add_argument(
+        "--tape", type=Path, help="Same-day bid, ask, sizes and loan observations"
+    )
     parser.add_argument("--replay", action="store_true")
     parser.add_argument("--database", type=Path)
     args = parser.parse_args()
@@ -302,7 +356,8 @@ def main():
     db = args.database or ROOT / "private" / (mode + ".sqlite")
     if args.snapshot is None:
         require(
-            db.is_file() and not args.quotes, "Provide an existing journal to summarize"
+            db.is_file() and not args.quotes and not args.tape,
+            "Provide an existing journal to summarize",
         )
         with closing(sqlite3.connect(db)) as conn:
             result = summary(conn)
@@ -310,9 +365,14 @@ def main():
     else:
         panel = Panel.read(args.snapshot)
         quotes = json.loads(args.quotes.read_text()) if args.quotes else []
+        tape = json.loads(args.tape.read_text()) if args.tape else None
+        if args.tape:
+            require(isinstance(tape, list), "Expect a list of observations")
         db.parent.mkdir(parents=True, exist_ok=True)
         with closing(sqlite3.connect(db)) as conn:
-            result = append(conn, panel, quotes, mode, pd.Timestamp.now(tz="UTC"))
+            result = append(
+                conn, panel, quotes, mode, pd.Timestamp.now(tz="UTC"), tape=tape
+            )
     print(json.dumps(result, indent=2, allow_nan=False))
 
 

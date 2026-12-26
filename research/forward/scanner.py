@@ -105,6 +105,8 @@ class Panel:
 
 
 def scan(panel):
+    from roundtrip import lot
+
     panel.validate()
     dates = panel.dates
     _, quarter = sessions(dates[-1])
@@ -149,6 +151,7 @@ def scan(panel):
                 expected=value,
                 approved=value > 0,
                 model=version,
+                **lot(feat.iloc[0]),
             )
         )
     return dict(usable=int(count), pairs=int(info["core"]), events=rows)

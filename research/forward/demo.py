@@ -50,6 +50,32 @@ def quote(p):
     )
 
 
+def observation(p, idx):
+    close = CLOCK.at[p.dates[idx], "close"]
+    a, b = p.prices[idx, [0, 400]].tolist()
+    return dict(
+        long=str(p.names[0]),
+        short=str(p.names[400]),
+        time=close.isoformat(),
+        source="synthetic",
+        long_bid=a - 0.01,
+        long_ask=a + 0.01,
+        short_bid=b - 0.01,
+        short_ask=b + 0.01,
+        long_bid_size=100,
+        long_ask_size=100,
+        short_bid_size=100,
+        short_ask_size=100,
+        loan=dict(
+            time=(close - pd.Timedelta(minutes=30)).isoformat(),
+            source="synthetic",
+            status="confirmed",
+            shares=100,
+            annual_rate=0.07,
+        ),
+    )
+
+
 if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--folder", type=Path, default=ROOT / "private/demo")
@@ -58,5 +84,9 @@ if __name__ == "__main__":
     p = sample()
     for i in range(253, len(p.dates) + 1):
         partial(p, i).save(args.folder / f"{i - 252}.npz")
+        if i > 253:
+            (args.folder / f"tape-{i - 252}.json").write_text(
+                json.dumps([observation(p, i - 1)], indent=2)
+            )
     (args.folder / "quotes.json").write_text(json.dumps([quote(p)]))
     print("Synthetic example written to", args.folder)

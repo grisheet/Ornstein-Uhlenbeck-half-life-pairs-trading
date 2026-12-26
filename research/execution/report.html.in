@@ -1,0 +1,115 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="color-scheme" content="light dark">
+<title>What if a trade falls through? · OU pairs research</title>
+<style>
+:root{--bg:#f1f4f4;--paper:white;--text:#152737;--faint:#4c6171;--rule:#d2dfdf;--accent:#006d65;--negative:#a13620;--grid:#d4e1e1;--tint:#e4f2f0}
+@media(prefers-color-scheme:dark){:root{--bg:#091218;--paper:#101d26;--text:#e9f2f7;--faint:#b3c6d2;--rule:#2c414e;--accent:#62dfc0;--negative:#ffa68a;--grid:#243742;--tint:#17332f}}
+*{box-sizing:border-box}
+body{background:var(--bg);color:var(--text);margin:auto;max-width:1090px;padding:32px;font:16px/1.52 system-ui,sans-serif;font-variant-numeric:tabular-nums}
+header{border-top:3px solid var(--accent);padding:18px 0 12px}
+small{font:600 12px/1.6 ui-monospace,monospace;letter-spacing:.1em;color:var(--accent)}
+h1{font-size:clamp(29px,4.4vw,49px);line-height:1.08;letter-spacing:-.048em;margin:18px 0 10px}
+h2{font-size:21px;line-height:1.2;letter-spacing:-.03em;margin:0 0 15px}
+p{margin:8px 0;color:var(--faint)}strong{color:var(--text)}
+header p{max-width:855px;font-size:17px}
+.filters,.blocks,.numbers{display:grid;gap:16px}
+.filters{grid-template-columns:1fr 1.3fr 1.55fr;padding:10px 0 24px}
+label{font-size:14px;display:block;color:var(--faint);font-weight:600}
+select{display:block;width:100%;min-width:0;font:600 15px/1.2 system-ui;color:var(--text);background:var(--paper);border:1px solid var(--rule);padding:11px 8px;border-radius:6px;margin-top:6px}
+section,article{min-width:0;border-radius:10px;border:1px solid var(--rule);background:var(--paper);padding:23px}
+.numbers{grid-template-columns:repeat(4,1fr);font-size:14px;color:var(--faint);padding-bottom:16px;border-bottom:1px solid var(--rule)}
+.numbers b{font-size:clamp(23px,3vw,32px);display:block;letter-spacing:-.04em;color:var(--text)}
+.positive{color:var(--accent)!important}.negative{color:var(--negative)!important}
+.blocks{grid-template-columns:1fr 1fr;margin:16px 0}
+#bars{margin:21px 0;display:grid;grid-template-columns:minmax(168px,1fr) 2fr 72px;gap:12px 16px;align-items:center;font-size:14px}
+#bars b{text-align:right}
+.track{position:relative;background:linear-gradient(to right, transparent 49.8%,var(--faint) 49.8% 50.2%,transparent 50.2%),repeating-linear-gradient(to right,var(--grid) 0 1px,transparent 1px 25%);height:23px;border-right:1px solid var(--grid)}
+.track span{position:absolute;top:5px;height:13px;border-radius:1px}
+aside{background:var(--tint);border-radius:6px;padding:15px;line-height:1.55}
+.hint,footer{font-size:14px;color:var(--faint)}
+table{border-collapse:collapse;width:100%;font-size:15px;margin:10px 0 15px}
+th,td{text-align:right;padding:9px 0;border-bottom:1px solid var(--rule)}
+th{font-size:13px;color:var(--faint)}
+tr>*:first-child{text-align:left;padding-right:8px}
+input{width:100%;accent-color:var(--accent);margin:15px 0}
+output{float:right;color:var(--text)}summary{cursor:pointer;font-weight:650;padding:9px 0}
+footer{margin:25px 0 10px;padding-top:16px;border-top:1px solid var(--rule)}
+@media(max-width:730px){body{padding:18px 12px;font-size:15px}.blocks,.filters{grid-template-columns:minmax(0,1fr);gap:12px}.numbers{grid-template-columns:1fr 1fr;gap:12px}article,section{padding:16px}header p{font-size:15px}h2{font-size:19px}#bars{grid-template-columns:1.15fr 1fr 56px;gap:10px 6px;font-size:13px}table{font-size:14px}.numbers b{font-size:23px}select{font-size:14px}}
+@media print{body{padding:0;font-size:12px}.blocks{display:block}article,section{break-inside:avoid}select{border:0}}
+</style></head>
+<body><header><small>OU RESEARCH &nbsp; / &nbsp; STUDY 09 &nbsp; / &nbsp; EXECUTION</small>
+<h1>What if a trade falls through?</h1>
+<p><strong>The best three entry dates accounted for more than the entire 2005–2024 gain.</strong> Most other combinations of three missed dates still left a profit. Explore how prices, costs and timing affected this four-session strategy.</p></header>
+<div class="filters">
+<label>Period<select id="period"><option value="2005">2005–2024</option><option value="1985">1985–2004</option></select></label>
+<label>Signal window<select id="window"><option value="standard">Original signals</option><option value="late">Near quarter end</option></select></label>
+<label>Execution<select id="case"><option value="normal">Next close · normal costs</option><option value="joint">One day later · double costs</option></select></label>
+</div>
+<main>
+<section><div id="stats" class="numbers" aria-live="polite"></div>
+<h2 style="margin-top:22px">Returns after missed entries</h2>
+<p class="hint">Each row starts with $100,000. The simulation cancels both legs and recalculates later position sizes. The center line marks zero.</p>
+<div id="bars"></div>
+<aside id="triples"></aside>
+<details><summary>Compare both calculation methods</summary>
+<p class="hint">Fixed keeps all other trades unchanged. Replay updates cash, trade sizes and eligibility as each order comes due. The best dates rank entries by all profits earned over the following holding period.</p>
+<table><thead><tr><th>Entries skipped</th><th>Fixed</th><th>Replay</th></tr></thead><tbody id="methods"></tbody></table></details></section>
+<div class="blocks">
+<article><h2>Remove any single entry date</h2>
+<label>Entry date, ranked by profit<select id="day"></select></label>
+<div id="dayResult" aria-live="polite"></div>
+<p class="hint" id="single"></p></article>
+<article><h2>Test an extra trading cost</h2>
+<label for="cents">Cents per share <output id="amount"></output></label>
+<input id="cents" type="range" min="0" max="8" step="0.1" value="1">
+<div id="cost" aria-live="polite"></div><p class="hint">Every share incurs this additional charge at entry and exit. Trade sizes stay fixed.</p></article>
+<article><h2>Where the money came from</h2><table><tbody id="pnl"></tbody></table><p id="prices"></p><p id="data" class="hint"></p></article>
+<article><h2>How certain is the gain?</h2><p id="evidence"></p><table><thead><tr><th>Block length</th><th>Low</th><th>High</th></tr></thead><tbody id="bounds"></tbody></table>
+<p class="hint">These intervals estimate annual average returns. Each uses 50,000 resamples of consecutive quarters and adjusts for 16 comparisons. The earlier search for strategies adds further uncertainty.</p>
+<p id="count" class="hint"></p></article>
+</div>
+<section><h2>What the study covers</h2><p>Each pair crosses between US stocks ranked 1,701–2,100 and 2,101–2,500 by prior quarter-end market value. A one-session forecast selects trades. This comparison holds for four sessions. The accounts share historical dates with prior studies.</p>
+<p id="assumptions"></p><p>Price cutoffs are hypothetical. The daily archive lacks bid and ask quotes, displayed size, loan approvals and borrowing terms. The September–October 2008 test skips all entries from September 19 through October 8 inclusive. It makes no assumption about which stocks were restricted.</p>
+<details><summary>Gross returns by holding session</summary><table><tbody id="sessions"></tbody></table><p class="hint">These dollar amounts reflect changes in the two holdings before transaction and borrowing charges.</p></details>
+</section></main>
+<footer>Historical simulation. No live trades or verified fills. This is not financial advice.</footer>
+<script>
+const all=/*DATA*/;
+const el=id=>document.getElementById(id),pct=(v,n=2)=>(v*100).toFixed(n)+'%',cash=x=>x.toLocaleString('en-US',{style:'currency',currency:'USD'}),num=x=>x.toLocaleString('en-US'),tone=x=>x>=0?'positive':'negative',row=(label,...a)=>'<tr><td>'+label+'</td>'+a.map(v=>'<td>'+v+'</td>').join('')+'</tr>';
+const labels={best_1:'Best date',best_3:'Best 3 dates',best_5:'Best 5 dates',short_under_5:'Short below $5',short_under_10:'Short below $10',either_under_5:'Either below $5',either_under_10:'Either below $10',window_2008:'2008 stress window'};
+let r;
+function day(){
+const v=r.omissions[+el('day').value];
+el('dayResult').innerHTML='<table>'+row('Original trades missed',v.missed)+row('Profit on those trades',cash(v.pnl))+row('Replayed return',pct(v.replayed))+row('Replayed ending value',cash(100000*(1+v.replayed)))+'</table>';
+}
+function fees(){
+const cents=+el('cents').value, drag=cents*r.shares/100;
+el('amount').textContent=cents.toFixed(1)+'¢';
+el('cost').innerHTML='<table>'+row('Extra charges',cash(drag))+row('Return after charges',pct((r.profit-drag)/100000))+row('Ending value',cash(100000+r.profit-drag))+'</table><p>'+(r.profit>0?'An extra '+r.extra_cents.toFixed(2)+'¢ per share each way would erase the profit.':'The account already lost money before extra charges.')+'</p>';
+}
+function draw(){
+r=all.find(t=>t.start===+el('period').value&&t.window===el('window').value&&t.scenario===el('case').value);
+const best=r.scenarios.find(v=>v.omission==='best_3');
+el('stats').innerHTML=[['20-year return',pct(r.total),tone(r.total)],['Without best 3 dates',pct(best.replayed),tone(best.replayed)],['Completed trades',r.trades,''],['Entry dates',r.dates,'']].map(([label,v,c])=>'<div>'+label+'<b class="'+c+'">'+v+'</b></div>').join('');
+const entries=[['No entries skipped',r.total],...r.scenarios.map(s=>[labels[s.omission],s.replayed])], limit=Math.max(...entries.map(x=>Math.abs(x[1])));
+el('bars').innerHTML=entries.map(([label,v])=>'<div>'+label+'</div><div class="track"><span style="background:var('+(v<0?'--negative':'--accent')+');left:'+(50+Math.min(0,v)*50/limit)+'%;width:'+Math.abs(v)*50/limit+'%"></span></div><b class="'+tone(v)+'">'+pct(v)+'</b>').join('');
+el('methods').innerHTML=r.scenarios.map(s=>row(labels[s.omission],pct(s.fixed),pct(s.replayed))).join('');
+el('triples').textContent='Of '+num(r.triples)+' possible sets of three missed entry dates, '+num(r.nonpositive)+' left the account at break-even or below. The median return was '+pct(r.median_fixed)+'. This holds all other trade sizes fixed. It tells us how concentrated the result was. It cannot tell us how likely a missed trade is.';
+el('day').replaceChildren(...r.omissions.map((v,i)=>new Option(v.date+'   ·   '+cash(v.pnl),i)));
+day();fees();
+const vals=r.omissions.map(t=>t.replayed);
+el('single').textContent='Across all '+r.dates+' individual dates, the replayed returns ranged from '+pct(Math.min(...vals))+' to '+pct(Math.max(...vals))+'.';
+el('pnl').innerHTML=[['Long side',r.long_pnl],['Short side',r.short_pnl],['Trading costs',-r.entry_fee-r.exit_fee],['Borrowing',-r.loan],['Net result',r.profit]].map(([a,v])=>row(a,cash(v))).join('');
+el('prices').textContent=r.under10+' of '+r.trades+' trades involved at least one stock below $10 at entry. Their combined net result was '+cash(r.under10_net)+'.';
+el('data').textContent='Trades with a missing held mark — '+r.gaps+'. Trades with a price change that differed from cumulative total returns by over 1% — '+r.basis+'.'+(r.gaps?' A missing leg incurred a 30% adverse move.':'');
+el('bounds').innerHTML=r.intervals.map(v=>row(v.width+' quarters',pct(v.low,3),pct(v.high,3))).join('');
+el('evidence').textContent='Both estimated ranges include losses. The study did not establish a reliable profit.';
+el('count').textContent=r.trades<30?'Fewer than 30 trades qualified. Treat these estimates as descriptive only.':'These historical results cannot establish prospective performance.';
+el('assumptions').textContent=(r.window==='late'?'Signals with 6–21 sessions remaining in the quarter.':'Signals with at least 22 sessions remaining in the quarter.')+' '+(r.scenario==='normal'?'Entry at the next close, charging 0.10% per traded dollar and 2% annual borrowing.':'Entry and exit delayed by one more session, charging 0.20% per traded dollar and 4% annual borrowing.')+' Idle cash earns zero.'+(r.start===1985?' The model waited until 1989 for enough training data.':'');
+el('sessions').innerHTML=[1,2,3,4].map(i=>row('Session '+i,cash(r['day'+i]))).join('');
+}
+for(const id of ['period','case','window'])el(id).onchange=draw;
+el('day').onchange=day;el('cents').oninput=fees;draw();
+</script></body></html>

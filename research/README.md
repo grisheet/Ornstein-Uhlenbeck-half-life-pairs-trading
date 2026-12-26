@@ -1,6 +1,6 @@
 # OU pairs trading research
 
-[20-year comparison](https://grisheet.github.io/Ornstein-Uhlenbeck-half-life-pairs-trading/#validation) · [Interactive explorer](https://grisheet.github.io/Ornstein-Uhlenbeck-half-life-pairs-trading/validation/) · [Latest findings](transfer/README.md) · [Original project](../README.md)
+[20-year comparison](https://grisheet.github.io/Ornstein-Uhlenbeck-half-life-pairs-trading/#validation) · [Interactive explorer](https://grisheet.github.io/Ornstein-Uhlenbeck-half-life-pairs-trading/validation/) · [Latest findings](execution/README.md) · [Original project](../README.md)
 
 **No test established reliable profitability.** The five- and ten-session review model turned a simulated $10,000 into $9,788.28 from 2005 through 2024. A four-session follow-up on two additional groups ended at $10,158.70. Without 2008 its gain fell to 0.07%. When both orders took one more session and trading and borrowing costs doubled, that account ended at $9,804.94.
 
@@ -9,6 +9,8 @@ The follow-up [hedging and timing study](lab/README.md) kept the order dates fix
 The [entry timing study](entry/README.md) found that waiting one session missed much of the earlier gain. The early forecast gained 0.82% over 20 years but lost 1.14% with slower trades and higher costs. Its four-session comparison lost 0.31% when 2008 was omitted.
 
 The [40-year test across stock groups](transfer/README.md) found that the one-session rule lost money in both new groups in both periods. A four-session comparison earned 2.58% over 2005–2024. Removing 2008 from both training and trading changed the gain to a 1.32% loss. Excluding 2020 instead produced a 0.45% loss.
+
+The [execution study](execution/README.md) found that the best three entry dates accounted for more than the entire 2005–2024 gain. Missing those dates and recalculating subsequent positions left a 0.76% loss. At fixed trade sizes, only two of 187,460 possible three-date omissions erased the gain. All 16 uncertainty intervals included zero.
 
 ## Research archive
 
@@ -24,10 +26,11 @@ Read the studies in order to see how each question arose. Returns are cumulative
 | [6. Hedging and timing](lab/README.md) | The timing model beat historical frequencies. Its improvement over the earlier predictor was inconclusive. | [Account results](lab/reference/accounts.csv) |
 | [7. Entry timing and exposure](entry/README.md) | Allowing for expiring positions improved exposure control. Neither timing model showed reliable profits. | [Local forecast journal](entry/JOURNAL.md) |
 | [8. Stock groups and crisis years](transfer/README.md) | Four-session gains weakened on later signals and reversed under stress. | [Year-by-year exclusions](transfer/reference/influence.csv) |
+| [9. Missed trades and execution costs](execution/README.md) | Trades involving a stock below $10 earned more than the whole account. The outcome depended on execution timing. | [Missed-entry scenarios](execution/reference/scenarios.csv) |
 
 ## Forward paper journal
 
-The [2027 scanner](forward/README.md) checks all 800 stocks around rank 2,100 from supplied point-in-time data. It separates historical replays from new observations, records rejections and missing stock-loan or quote data, and tracks hypothetical outcomes. In a replay of all 252 sessions of 2024 it recovered 55 signals, including three positive forecasts. No forward record or broker connection exists.
+The [2027 scanner](forward/README.md) checks all 800 stocks around rank 2,100 from supplied point-in-time data. It separates historical replays from new observations, records rejections and missing stock-loan or quote data, and tracks hypothetical outcomes. In a replay of all 252 sessions of 2024 it recovered 55 signals, including three positive forecasts. It now checks quotes at entry and exit, displayed quantities and daily borrowing evidence for a separate whole-share simulation. No forward record or broker connection exists.
 
 ## Check the results
 
