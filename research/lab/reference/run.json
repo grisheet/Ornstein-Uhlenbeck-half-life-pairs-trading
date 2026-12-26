@@ -1,0 +1,27 @@
+{
+  "python": "3.12.14",
+  "scipy": "1.17.0",
+  "pandas": "2.2.3",
+  "numpy": "2.3.5",
+  "inputs": "32327f492ad3e0a2900334c8c8599a49fc71a90b8c8aeca9e529af1e410c561a",
+  "plan": "d2a2fab184abc3d76d444204b055486c98e74adb8d2b49f02bbf2c993ca5f344",
+  "code": {
+    "audit.py": "771af78dfe6f8b7a0ff914d6b9ddb4b9d518190edfa759db0078bd71e7926a57",
+    "evaluation.py": "3f92fd9b9bbf59cdb28e8a9024d280c03de58418e5b25779cb13059d07af98bb",
+    "models.py": "10426626dd0caab5844ea7d2801c0b2b70bb7b8dc28ec9c942836a5090e22990",
+    "prepare.py": "0e3dbc7b78182ff3749173a8aa9b868f3eaa48266b0977862ed7160ba1c90a1d",
+    "reconcile.py": "b4ac70f73b7d44fe3ebb7d86344c44871ad1eb0c48ae56c62140c33ceec36a0d",
+    "replay.py": "3731eb86f7704faafee424fc1942c033dd099aa81b34bf0c3b9bbedf2b58b93a",
+    "report.py": "ebab5619103f18ba9a11c6270034304acba1877d11bd79c64055c958dc6cb3e6",
+    "run.py": "823a3566d9b8005ace9a04275b74ea8157fee2b38efafc8399f985af528fcde9",
+    "snapshot.py": "1e8544ff5e1dc7c7986a22c6b219e9ea236762be898fe9400a108106ec30dcb0"
+  },
+  "results": {
+    "folds": "0506ce291bb9d001d247da37432c4beb48dbac87b1be6ed10409d7a20889b94b",
+    "metrics": "9a6fe1cadb2b456b4f7a06cc8f51c3935c9112b84079566ab9f5f99f4dc86d3f",
+    "calibration": "f547b88274da5940746e6f8dee77cca1d8f64dbc67eae8abe6eda11e9390e775",
+    "accounts": "88c734ee958b5fd7b98322691e2966557d0d6235fc779cb5287328a7e0697419",
+    "intervals": "5ac15af932675b72958b2a7602fd7aa4ed0c302c0e1bf5f853c9b78c2e8a0dfe",
+    "years": "6ad14363b2f8c9f04893345dcaf60d33b3156a418c909283d69701df8e24168c"
+  }
+}

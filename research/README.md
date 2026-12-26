@@ -1,8 +1,10 @@
 # OU pairs trading research
 
-[20-year comparison](https://grisheet.github.io/Ornstein-Uhlenbeck-half-life-pairs-trading/#validation) · [Interactive explorer](https://grisheet.github.io/Ornstein-Uhlenbeck-half-life-pairs-trading/validation/) · [Latest findings](midcap/payoff/OVERVIEW.md) · [Original project](../README.md)
+[20-year comparison](https://grisheet.github.io/Ornstein-Uhlenbeck-half-life-pairs-trading/#validation) · [Interactive explorer](https://grisheet.github.io/Ornstein-Uhlenbeck-half-life-pairs-trading/validation/) · [Latest findings](lab/README.md) · [Original project](../README.md)
 
-**No test established reliable profitability.** The latest mid-cap model turned a simulated $10,000 into $9,788.28 from 2005 through 2024. A four-session follow-up on two additional groups ended at $10,158.70. Without 2008 its gain fell to 0.07%. When both orders took one more session and trading and borrowing costs doubled, that account ended at $9,804.94.
+**No test established reliable profitability.** The five- and ten-session review model turned a simulated $10,000 into $9,788.28 from 2005 through 2024. A four-session follow-up on two additional groups ended at $10,158.70. Without 2008 its gain fell to 0.07%. When both orders took one more session and trading and borrowing costs doubled, that account ended at $9,804.94.
+
+The follow-up [hedging and timing study](lab/README.md) kept the order dates fixed. The rolling hedge lost 0.96% on the original mid-cap pairs and earned 0.28% on pairs spanning two size groups. Both accounts lost money with slower fills and higher costs.
 
 ## Research archive
 
@@ -15,6 +17,7 @@ Read the studies in order to see how each question arose. Returns are cumulative
 | [3. Trade selection](midcap/selection/OVERVIEW.md) | A profit filter lost 3.97% on 149 trades over those 20 years. | [PDF · 7 pages](reports/Midcap-Selection.pdf) |
 | [4. Execution risk](midcap/selection/validation/OVERVIEW.md) | Forecasting whether the target would come before the stop lost 1.90% on 294 trades. | [PDF · 7 pages](reports/Pairs-Validation.pdf) |
 | [5. Reviews and order sizes](midcap/payoff/OVERVIEW.md) | The five- and ten-session review model lost 2.12% on 157 trades. The four-session experiment gained 1.59% on 290 trades and lost 1.95% under stress. | [PDF · 6 pages](reports/Payoff-Study.pdf) |
+| [6. Hedging and timing](lab/README.md) | The timing model beat historical frequencies. Its improvement over the earlier predictor was inconclusive. | [Account results](lab/reference/accounts.csv) |
 
 ## Check the results
 
