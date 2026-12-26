@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>When does the return arrive? | Pairs research</title>
+<style>
+:root{color-scheme:light dark;--bg:#f5f7f7;--card:white;--ink:#112938;--muted:#495f6b;--line:#dce4e6;--pos:#006858;--neg:#a0382f;--bar:#098071;--loss:#bd5643;--band:#eaf1f1}
+@media(prefers-color-scheme:dark){:root{--bg:#0d151d;--card:#15212c;--ink:#f0f5fa;--muted:#adbec9;--line:#314552;--pos:#76dfc1;--neg:#ffa399;--bar:#56bba9;--loss:#ef8876;--band:#1d303c}}
+*{box-sizing:border-box}body{max-width:990px;margin:0 auto;padding:38px 22px;background:var(--bg);color:var(--ink);font:16px/1.55 system-ui,sans-serif;font-variant-numeric:tabular-nums}header{border-top:3px solid var(--bar);padding:17px 0 4px}aside{font:700 12px/1.4 monospace;color:var(--pos);letter-spacing:.08em;text-transform:uppercase}h1{font-size:clamp(33px,4.8vw,51px);margin:16px 0 10px;line-height:1.07;letter-spacing:-.047em}h2{font-size:21px;margin:0 0 9px;letter-spacing:-.02em}p{color:var(--muted);margin:8px 0 14px;max-width:795px}label{font-weight:600;font-size:14px;display:block}select{display:block;width:100%;font:inherit;background:var(--card);color:var(--ink);border:1px solid var(--line);padding:11px;border-radius:6px;margin-top:6px}select:focus-visible,summary:focus-visible{outline:3px solid var(--bar)}.grid,.controls{display:grid;grid-template-columns:1fr 1fr;gap:16px}.controls{margin:10px 0 18px}article{background:var(--card);border:1px solid var(--line);padding:22px;border-radius:10px;margin:0 0 16px;min-width:0}.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;padding:0 0 21px;border-bottom:1px solid var(--line);margin-bottom:18px}b{display:block;font-size:clamp(22px,3vw,29px);letter-spacing:-.03em;color:var(--ink)}.pos{color:var(--pos)}.neg{color:var(--neg)}.note,.stats,footer,details{font-size:14px;color:var(--muted)}.stats>div{white-space:nowrap}.note{margin-bottom:0}svg{display:block;width:100%;font:14px system-ui;fill:var(--muted)}table{width:100%;border-collapse:collapse;font-size:15px}td,th{text-align:right;padding:8px 0;border-bottom:1px solid var(--line)}td:first-child,th:first-child{text-align:left}th{color:var(--muted);font-size:13px}summary{cursor:pointer;font-weight:650;color:var(--ink)}.banner{padding:11px 16px;border-radius:6px;background:var(--band);margin:16px 0 0;font-size:15px}footer{margin-top:21px}#detail{margin-bottom:0}#yearTable{display:grid;grid-template-columns:1fr 1fr;column-gap:24px}
+@media(max-width:680px){body{padding:20px 12px;font-size:15px}.controls,.grid{grid-template-columns:1fr;gap:8px}.grid{gap:0}.stats{grid-template-columns:1fr 1fr;gap:10px}article{padding:15px}h2{font-size:19px}table{font-size:14px}#controls table,#controls th{font-size:12px}#yearTable{gap:10px}svg{font:20px system-ui}}
+</style></head>
+<body><header><aside>OU research &nbsp; / &nbsp; Study 07 &nbsp; / &nbsp; 2005–2024</aside>
+<h1>When does the return arrive?</h1>
+<p>The earlier strategy earned much of its return in the first session after entry. Waiting to confirm the signal missed that move. Trading sooner helped in some years, but neither rule earned a reliable profit after costs.</p></header>
+<div class="controls">
+<label>Stock group<select id="book"><option value="combined">Combined size groups</option><option value="upper">Larger pairs</option><option value="lower">Smaller pairs</option><option value="rank">Mid-cap pairs</option><option value="cross">Cross-band pairs</option></select></label>
+<label>Decision and holding period<select id="method"><option value="review">Wait one session, hold four</option><option value="one">Decide at signal, hold one</option><option value="four">Decide at signal, hold four</option></select></label>
+</div>
+<main aria-live="polite"><article><div class="stats" id="stats"></div>
+<h2>Annual returns after costs</h2>
+<div id="chart"></div><details><summary>See annual figures</summary><div id="yearTable"></div></details>
+<div class="banner" id="context"></div></article>
+<div class="grid"><article><h2>How fills affect returns</h2><table><thead><tr><th>Execution</th><th>20-year total</th></tr></thead><tbody id="scenario"></tbody></table>
+<p class="note">The base case fills one session after each decision. It charges 0.10% per dollar traded and 2% annual stock borrowing. Stress adds one session and doubles both charges.</p></article>
+<article><h2>Where the money went</h2><table><thead><tr><th>Base case</th><th>Amount</th></tr></thead><tbody id="money"></tbody></table><p class="note" id="activity"></p></article></div>
+<article id="controls"><h2>Can pending trades hide risk?</h2>
+<p>A position can appear balanced because another position offsets it. What if the second one closes first? We reran the test with half the risk budget held in reserve, then required every possible combination of intact pairs to fit the limits at submission.</p>
+<table><thead><tr><th>Risk check</th><th>Breaches</th><th>Return</th><th>Stress</th></tr></thead><tbody id="limits"></tbody></table>
+<p class="note">Breaches count closing dates over the original limits under normal fills. This follow-up used results we had already seen. Prices can still move between submission and execution.</p></article>
+<article><h2>How to read this result</h2><p id="detail"></p><p id="sample"></p><p>The two forecasts use different information. The first waits for another closing price and excludes possible relationship breaks. The second uses the signal close and predicts one session of net profit. The four-session version of that forecast is an exploratory comparison.</p>
+<p>The model submitted whole-share orders with limits on size and estimated market exposure. Actual exposure can drift after submission. The account starts at $100,000. It earns zero on idle cash.</p></article></main>
+<details><summary>Evidence and data limits</summary><p>Annual fits use 15 earlier years of mid-cap signals. We excluded unfinished observations and left a five-session gap before each test year. The main study and follow-up each used 30,000 resamples at both one- and two-year block lengths with adjustments for multiple comparisons. Neither established positive returns. These years had been inspected previously. Daily historical prices cannot establish that stock loans, fills or exit prices were available.</p></details>
+<footer>Retrospective research only. No broker connection. This is not financial advice.</footer>
+<script>
+const rows=/*DATA*/,el=id=>document.getElementById(id),pct=x=>(100*x).toFixed(2)+'%',money=x=>x.toLocaleString('en-US',{style:'currency',currency:'USD'}),color=x=>x<0?'neg':'pos',growth=series=>series.reduce((a,v)=>a*(1+v),1)-1;
+const samples={combined:'The larger and smaller pairs share a single account. They have no names in common within each quarter.',upper:'These pairs span market-value ranks 101–500 and 501–900.',lower:'These pairs span market-value ranks 901–1,300 and 1,301–1,700.',rank:'Both stocks rank 501–900 by market value at the previous quarter end.',cross:'These pairs span ranks 501–900 and 901–1,300. One short leg lost its price in the review strategy. A 30% adverse assumption produces −0.06% overall. A flat final mark produces +0.37%.'};
+function render(){
+const r=rows.find(x=>x.book===el('book').value&&x.method===el('method').value),v=r.cases,ys=Object.entries(r.years),peak=Math.max(.002, ...ys.map(x=>Math.abs(x[1]))),omit=growth(ys.filter(x=>x[0]!=='2008').map(x=>x[1]));
+el('stats').innerHTML=[['20-year total',pct(v.normal),color(v.normal)],['Under stress',pct(v.joint),color(v.joint)],['Without 2008',pct(omit),color(omit)],['Trades',r.trades,'']].map(([a,b,c])=>'<div>'+a+'<b class="'+c+'">'+b+'</b></div>').join('');
+let svg='<svg viewBox="0 0 842 246" role="img" aria-label="Annual returns relative to zero. Values in the following table.">';
+for(const [y,a] of [[20,pct(peak)],[110,'0%'],[200,pct(-peak)]])svg+='<path d="M86 '+y+'H835" stroke="var(--line)"/><text x="0" y="'+(y+5)+'">'+a+'</text>';
+ys.forEach(([year,x],i)=>{const h=90*Math.abs(x)/peak,c=106+37*i; svg+='<rect x="'+(c-12)+'" y="'+(x<0?110:110-h)+'" width="24" height="'+h+'" fill="var(--'+(x<0?'loss':'bar')+')"><title>'+year+' · '+pct(x)+'</title></rect>';if(i%4===0||i===19)svg+='<text x="'+c+'" y="233" text-anchor="middle">'+year+'</text>'});
+el('chart').innerHTML=svg+'</svg>';
+const tr=(a,b)=>'<tr><td>'+a+'</td><td>'+b+'</td></tr>';
+el('yearTable').innerHTML=[0,10].map(start=>'<table><tbody>'+ys.slice(start,start+10).map(([a,b])=>tr(a,pct(b))).join('')+'</tbody></table>').join('');
+el('scenario').innerHTML=[['Base case','normal'],['Slower fills','late'],['Double costs','double'],['Both together','joint']].map(([a,b])=>tr(a,pct(v[b]))).join('');
+el('money').innerHTML=[['Before costs',r.gross],['Trading and borrowing',-r.costs],['Net result',100000*v.normal],['Final balance',100000*(1+v.normal)]].map(([a,b])=>tr(a,money(b))).join('');
+el('activity').textContent='The account held positions on '+r.active+' of 5,033 sessions. Average gross exposure was '+pct(r.exposure)+'.';
+el('context').textContent='2005–2014 returned '+pct(growth(ys.slice(0,10).map(x=>x[1])))+'. The following decade returned '+pct(growth(ys.slice(10).map(x=>x[1])))+'.';
+el('detail').textContent='The largest fall from a prior peak was '+pct(Math.abs(r.drawdown))+'. The table above shows cumulative returns. Omitting 2008 removes that year from compounding while keeping the original forecasts and sizes.';
+el('sample').textContent=samples[r.book];
+el('controls').hidden=r.risk.length===0;
+el('limits').innerHTML=r.risk.map((v,i)=>'<tr><td>'+(i?'Every subset':'Buffer only')+'</td><td>'+v.days+'</td><td>'+pct(v.base)+'</td><td>'+pct(v.joint)+'</td></tr>').join('');
+}
+for(const name of ['book','method'])el(name).onchange=render;render();
+</script></body></html>
