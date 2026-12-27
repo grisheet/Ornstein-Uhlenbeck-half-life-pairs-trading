@@ -1,5 +1,9 @@
 # OU pairs trading research
 
+**Version 1.0** · [Final technical paper](reports/Research-Release.pdf) · [Release audit](release/README.md) · [2027 observation rules](fieldwork/FORWARD.md)
+
+The historical screen failed. No capital is authorized. The existing scanner and the new forecasts are frozen for observation.
+
 [20-year comparison](https://grisheet.github.io/Ornstein-Uhlenbeck-half-life-pairs-trading/#validation) · [Interactive explorer](https://grisheet.github.io/Ornstein-Uhlenbeck-half-life-pairs-trading/validation/) · [Latest findings](fieldwork/README.md) · [Original project](../README.md)
 
 **No test established reliable profitability.** The five- and ten-session review model turned a simulated $10,000 into $9,788.28 from 2005 through 2024. A four-session follow-up on two additional groups ended at $10,158.70. Without 2008 its gain fell to 0.07%. When both orders took one more session and trading and borrowing costs doubled, that account ended at $9,804.94.

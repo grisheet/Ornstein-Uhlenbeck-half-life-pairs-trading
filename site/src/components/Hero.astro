@@ -1,16 +1,15 @@
 ---
-import { headline, labels, main, period, pct, n, spark } from '../lib/data'
 import OverviewVideo from './OverviewVideo.astro'
+import Release from './Release.astro'
 import Resources from './Resources.astro'
-const keys = ['sel_hl', 'sel_fixed', 'SPY']
 ---
 
 <section id="overview" aria-labelledby="title" class="wrap">
   <div class="hero">
     <div>
       <div class="eyebrow study-links">
-        <i></i>Quantitative research
-        <a href="#validation">20-year test ↓</a>
+        <i></i>Research v1.0
+        <a href="#fieldwork">Final results ↓</a>
       </div>
       <h1 id="title">
         Ornstein-Uhlenbeck
@@ -18,53 +17,13 @@ const keys = ['sel_hl', 'sel_fixed', 'SPY']
         half-life pairs trading
       </h1>
       <p>
-        How quickly does a price spread move back toward its mean? This study uses the estimated
-        half-life of that move to set position size, stop width and holding period.
+        We tested whether the time it takes a price gap to shrink can predict profitable trades.
+        The strongest portfolio gained 6.52% over 20 years, or 0.32% a year.
       </p>
-      <p class="verdict">
-        {+main.total_return < 0
-          ? 'The original strategy lost ' + pct(-Number(main.total_return)) + ' after costs on ' + main.n_trades + ' trades.'
-          : 'Out-of-sample return after costs was ' + pct(main.total_return) + '.'}
-      </p>
+      <p class="verdict">The evidence is too weak to justify trading with real money.</p>
       <Resources />
     </div>
     <OverviewVideo />
   </div>
-  <div class="summary">
-    <div class="flex">
-      <h2>Original out-of-sample results</h2>
-      <span class="dates">
-        {period[0]} <span>→</span> {period[1]}
-      </span>
-    </div>
-    <table aria-label="Out-of-sample performance after costs. Each miniature equity curve uses its own vertical scale.">
-      <thead>
-        <tr>
-          <th>Strategy</th>
-          <th>CAGR</th>
-          <th>Sharpe</th>
-          <th>Max drawdown</th>
-          <th>Equity curve</th>
-        </tr>
-      </thead>
-      <tbody>
-        {headline.map((r, i) => (
-          <tr>
-            <th scope="row">
-              <i class={'swatch s' + i}></i>
-              {labels[i]}
-            </th>
-            <td>{pct(r.cagr)}</td>
-            <td>{n(r.sharpe)}</td>
-            <td>{pct(r.max_drawdown)}</td>
-            <td>
-              <svg aria-hidden="true" viewBox="0 0 152 28">
-                <polyline class={'s' + i} fill="none" stroke-width="1.45" points={spark(keys[i])} />
-              </svg>
-            </td>
-          </tr>
-        ))}
-      </tbody>
-    </table>
-  </div>
+  <Release />
 </section>

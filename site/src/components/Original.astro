@@ -1,0 +1,41 @@
+---
+import { headline, labels, period, pct, n, spark } from '../lib/data'
+const keys = ['sel_hl', 'sel_fixed', 'SPY']
+---
+  <div class="summary wrap">
+    <div class="flex">
+      <h2>Original experiment · Four trades</h2>
+      <span class="dates">
+        {period[0]} <span>→</span> {period[1]}
+      </span>
+    </div>
+    <table aria-label="Out-of-sample performance after costs. Each miniature equity curve uses its own vertical scale.">
+      <thead>
+        <tr>
+          <th>Strategy</th>
+          <th>CAGR</th>
+          <th>Sharpe</th>
+          <th>Max drawdown</th>
+          <th>Equity curve</th>
+        </tr>
+      </thead>
+      <tbody>
+        {headline.map((r, i) => (
+          <tr>
+            <th scope="row">
+              <i class={'swatch s' + i}></i>
+              {labels[i]}
+            </th>
+            <td>{pct(r.cagr)}</td>
+            <td>{n(r.sharpe)}</td>
+            <td>{pct(r.max_drawdown)}</td>
+            <td>
+              <svg aria-hidden="true" viewBox="0 0 152 28">
+                <polyline class={'s' + i} fill="none" stroke-width="1.45" points={spark(keys[i])} />
+              </svg>
+            </td>
+          </tr>
+        ))}
+      </tbody>
+    </table>
+  </div>

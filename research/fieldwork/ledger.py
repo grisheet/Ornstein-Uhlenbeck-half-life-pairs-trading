@@ -44,22 +44,28 @@ def version():
     for line in pins:
         expected, name = line.split()
         require(digest(ROOT / name) == expected, "Changed forward protocol or model")
-    paths = [
-        ROOT / n
-        for n in [
-            "base.py",
-            "regimes.py",
-            "ledger.py",
-            "FORWARD.sha256",
-            "review.py",
-            "watch.py",
-            "desk.py",
-            "../transfer/core.py",
-            "../entry/source.py",
-            "../horizon/calibration.py",
-        ]
-    ]
-    return fingerprint([monitor.configuration(), *[digest(p) for p in paths]])
+    lock = ROOT / "RUNTIME.sha256"
+    rows = lock.read_text().splitlines()
+    required = {
+        "reference/challenger.json",
+        "../forward/sessions.csv",
+        "../entry/reference/early_models.json",
+        "../horizon/reference/frozen.json",
+        "ledger.py",
+        "desk.py",
+        "review.py",
+        "watch.py",
+    }
+    for line in rows:
+        expected, relative = line.split()
+        path = (ROOT / relative).resolve()
+        require(
+            path.is_relative_to(ROOT.parent) and digest(path) == expected,
+            "Frozen runtime changed " + relative,
+        )
+        required.discard(relative)
+    require(not required, "Incomplete runtime manifest")
+    return fingerprint([monitor.configuration(), digest(lock)])
 
 
 def shadow(panel, today):

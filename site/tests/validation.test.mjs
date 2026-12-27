@@ -78,10 +78,10 @@ test('homepage figures reflect the planned test and separate exploratory account
   assert.equal((100*hold.actual).toFixed(2),'-0.70')
 })
 
-test('all five report links lead to a complete PDF included in the project', () => {
+test('all six report links lead to a complete PDF included in the project', () => {
   const manifests = readFileSync(new URL('../src/lib/studies.ts', import.meta.url), 'utf8')
   const links = Array.from(manifests.matchAll(/file:\s*['"]([a-zA-Z-]+\.pdf)['"]/g), m => m[1])
-  assert.equal(links.length, 5)
+  assert.equal(links.length, 6)
   assert.deepEqual(links.sort(),readdirSync(new URL('reports/',root)).sort())
   for (const name of links) {
     const bytes=readFileSync(new URL('reports/' + name,root))

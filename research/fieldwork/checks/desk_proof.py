@@ -274,6 +274,13 @@ def test_scheduler_with_isolated_clock(tmp_path, monkeypatch):
     data = receipt.read_text()
     receipt.unlink()
     assert watch.collect(inbox, vault, home) == view and receipt.read_text() == data
+    for key, reason in [
+        ("manifest", "manifest mismatch"),
+        ("version", "Unexpected receipt"),
+    ]:
+        receipt.write_text(json.dumps({**json.loads(data), key: "changed"}))
+        with pytest.raises(ValueError, match=reason):
+            watch.collect(inbox, vault, home)
     receipt.write_text(data.replace(view["receipt"], "corrupted"))
     with pytest.raises(ValueError, match="disagree"):
         watch.collect(inbox, vault, home)
@@ -297,3 +304,14 @@ def test_latest_closed_session_and_deadline():
     assert desk.latest(pd.Timestamp("2027-01-09T19:00Z")) == "2027-01-08"
     with pytest.raises(ValueError, match="next open"):
         desk.latest(pd.Timestamp("2027-01-11T14:30Z"))
+
+
+def test_release_stops_on_first_day_parameter_drift(monkeypatch):
+    original = ledger.digest
+
+    def changed(p):
+        return "changed" if p.name == "early_models.json" else original(p)
+
+    monkeypatch.setattr(ledger, "digest", changed)
+    with pytest.raises(ValueError, match="Frozen runtime"):
+        ledger.version()

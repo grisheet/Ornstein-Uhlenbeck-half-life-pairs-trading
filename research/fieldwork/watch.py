@@ -14,16 +14,19 @@ from review import report
 from scanner import CLOCK
 
 
-def checkpoints(vault):
+def checkpoints(vault, stamp):
     require(vault.is_dir(), "Missing receipt folder")
     result = {}
     for file in sorted(vault.glob("close-*.json")):
         v = parse(file.read_bytes())
         require(
-            file.name == "close-" + v["day"] + ".json" and v["mode"] == "paper",
+            set(v) == {"day", "mode", "receipt", "manifest", "version"}
+            and file.name == "close-" + v["day"] + ".json"
+            and v["mode"] == "paper"
+            and v["version"] == stamp,
             "Unexpected receipt",
         )
-        result[v["day"]] = v["receipt"]
+        result[v["day"]] = v
     return result
 
 
@@ -43,9 +46,10 @@ def collect(inbox, vault, home=HOME):
     now = pd.Timestamp.now(tz="UTC")
     day = latest(now)
     db = home / "paper.sqlite"
-    pins = checkpoints(vault)
-    stored = []
     stamp = version()
+    receipts = checkpoints(vault, stamp)
+    pins = {day: v["receipt"] for day, v in receipts.items()}
+    stored = []
     if db.is_file():
         with closing(
             sqlite3.connect(db.resolve().as_uri() + "?mode=ro", uri=True)
@@ -53,7 +57,15 @@ def collect(inbox, vault, home=HOME):
             if conn.execute(
                 "SELECT 1 FROM sqlite_master WHERE type='table' AND name='closes'"
             ).fetchone():
-                history(conn, "paper", stamp)
+                _, history_rows = history(conn, "paper", stamp)
+                for item in history_rows:
+                    prior_day = item["scanner"][0]
+                    if prior_day in receipts:
+                        require(
+                            receipts[prior_day]["manifest"]
+                            == item["metadata"]["manifest_hash"],
+                            "External manifest mismatch",
+                        )
                 stored = conn.execute(
                     "SELECT day,receipt FROM closes ORDER BY day"
                 ).fetchall()

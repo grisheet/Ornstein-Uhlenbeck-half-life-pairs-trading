@@ -1,0 +1,17 @@
+{
+  "version": "1.0.0",
+  "release": "research_only",
+  "historical_screen": "fail",
+  "positive_lower_bounds": 0,
+  "comparisons": 28,
+  "failed_checks": [
+    "bridge_4q_lower_bounds",
+    "bridge_8q_lower_bounds",
+    "combined_4q_lower_bounds",
+    "combined_8q_lower_bounds"
+  ],
+  "external_validation": "outstanding",
+  "prospective_evidence": "not_collected",
+  "change_original_approvals": false,
+  "capital_authorized": false
+}

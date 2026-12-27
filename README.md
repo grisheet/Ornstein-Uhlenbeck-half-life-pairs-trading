@@ -1,25 +1,27 @@
-# OU half-life pairs trading: replication and out-of-sample test
+# Ornstein–Uhlenbeck half-life pairs trading
 
-**[Open the interactive study](https://grisheet.github.io/Ornstein-Uhlenbeck-half-life-pairs-trading/)** · [Watch the 53-second overview](https://grisheet.github.io/Ornstein-Uhlenbeck-half-life-pairs-trading/#video) · [Full report](REPORT.md) · [Notebook](ou_pairs_walkthrough.ipynb)
+**Research release 1.0 · No capital authorized**
 
-Models a pairs-trading spread as an Ornstein-Uhlenbeck process, `dX = θ(μ − X)dt + σ dW`, estimates θ with a
-plain OLS regression of the change in the spread on its lagged level (no Kalman filter), converts it to a
-half-life `ln 2 / θ`, and uses that half-life to set the holding period, the stop width and the position size.
-The result is backtested out of sample, net of costs, against a fixed-size version and SPY buy and hold.
+[Interactive results](https://grisheet.github.io/Ornstein-Uhlenbeck-half-life-pairs-trading/) · [Technical paper](research/reports/Research-Release.pdf) · [Audit and replication](research/release/README.md) · [Release files](https://github.com/grisheet/Ornstein-Uhlenbeck-half-life-pairs-trading/releases/tag/v1.0.0)
 
-Educational research code. Nothing here is financial advice.
+Can the time it takes a price gap to shrink help identify profitable trades? The raw estimate overstated how far prices would move during a four-session trade. Adding information about market conditions improved results in one portfolio. Neither portfolio established reliable profitability.
 
-## Beyond the original four trades
+| Simulated total return, 2005–2024 | Across rank 2,100 | Combined groups |
+|---|---:|---:|
+| Base costs | +6.52% | +2.20% |
+| Annualized base return | +0.32% | +0.11% |
+| Slower execution and doubled charges | +1.54% | −0.69% |
+| Same stress, excluding 2008 and 2020 from training and trading | −1.86% | −1.60% |
 
-[Compare 20 years of results](https://grisheet.github.io/Ornstein-Uhlenbeck-half-life-pairs-trading/#validation) · [Explore costs and fills](https://grisheet.github.io/Ornstein-Uhlenbeck-half-life-pairs-trading/validation/) · [All studies and research code](research/README.md)
+Each simulation started with $100,000. Idle cash earned zero in this table. The groups overlap in time. All 28 adjusted intervals included zero. See [the trading and cash assumptions](research/fieldwork/README.md), [the study archive](research/README.md) and [the interactive cost explorer](https://grisheet.github.io/Ornstein-Uhlenbeck-half-life-pairs-trading/fieldwork/).
 
-**The strategy remains unproven.** The [new market conditions model](research/fieldwork/README.md) gained **6.52% and 2.20% in total over 2005–2024**. Delayed trades and doubled charges reduced those results to **+1.54% and −0.69%**. Excluding 2008 and 2020 from both training and trading left losses in both groups under stress. All 28 statistical intervals included zero. The [2027 paper workflow](research/fieldwork/OPERATIONS.md) is ready for supplied data. No live collection or trading is active.
+**Development stops here.** The parameters and approval rules are frozen. The [2027 paper workflow](research/fieldwork/OPERATIONS.md) requires new, verified data before collection. It is inactive. A full prospective record and independent review remain outstanding. This is educational research and is not financial advice.
 
-The [earlier four-day study](research/horizon/README.md) trained the model to predict four trading sessions of profit after costs. The two main simulations gained **3.52% and 2.31% in total over 2005–2024**. With one more day of delay and double the costs, they lost 1.40% and 1.68%. The half-life formula overestimated how much the gap between two stocks would close. No real trades were placed.
+## The original experiment
 
-The earlier mid-cap rule checked open trades after five and ten sessions. It lost **2.12% on 157 trades** over 2005–2024. A separate, exploratory four-session exit across two additional groups gained **1.59% on 290 trades** over the full 20 years. Removing 2008 left a gain of 0.07%. Slower fills and doubled charges produced a 1.95% loss. These simulations do not establish a reliable profit.
+[Watch the 53-second overview](https://grisheet.github.io/Ornstein-Uhlenbeck-half-life-pairs-trading/#video) · [Original report](REPORT.md) · [Notebook](ou_pairs_walkthrough.ipynb)
 
-Read the [plain-language findings](research/midcap/payoff/OVERVIEW.md), [six-page PDF](research/reports/Payoff-Study.pdf) or [paper recorder guide](research/midcap/payoff/PAPER.md). The public archive includes fitted models and summary tables. Full historical replays of the follow-up studies use separate private snapshots.
+The original study fits an Ornstein–Uhlenbeck spread with ordinary least squares. Half-life determines the holding limit, stop width and size. This experiment lost 3.82% after costs on just four trades. Its code, tables and notebook remain intact. The later experiments use a fixed holding period and separate entry models.
 
 ## Quick start
 
@@ -47,7 +49,7 @@ See [site/README.md](site/README.md) for local setup, verification and GitHub Pa
 | `REPORT.md` | Methodology, every results table, limitations and the conclusion |
 | `ou_pairs_walkthrough.ipynb` | Step-by-step notebook with explanations and outputs embedded |
 | `charts/` | Nine PNG charts (prices, spread with bands, OU simulation vs actual, rolling half-life, equity curves, drawdowns, half-life vs drawdown, sensitivity grid, decay vs OU prediction) |
-| `research/` | [Follow-up studies](research/README.md), fitted models, public results and five reports |
+| `research/` | [Follow-up studies](research/README.md), fitted models, public results and six reports |
 | `csv/` | Pair-selection table, OU parameters, trade log, performance metrics eight supporting tables and daily paths for equity and rolling half-life |
 
 ## Project structure

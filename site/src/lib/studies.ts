@@ -1,6 +1,8 @@
 import { source } from './data'
 
 export const reports = [
+  { file: 'Research-Release.pdf', title: 'Does half-life predict a trade?', pages: 10,
+    text: 'The final model, trading costs, the cash benchmark and the decision to stop development.', path: 'release/README.md' },
   { file: 'Payoff-Study.pdf', title: 'When should a trade close?', pages: 6,
     text: 'Five- and ten-day reviews, earlier exits and whole-share orders.', path: 'midcap/payoff/OVERVIEW.md' },
   { file: 'Pairs-Validation.pdf', title: 'Recovery versus loss limits', pages: 7,
@@ -73,12 +75,3 @@ export const fourDay = ['bridge', 'combined'].map((id) => {
 })
 
 export const fieldResults = source('research/fieldwork/reference/brief.json').trim()
-type FieldBook = Pick<Book, 'policy' | 'case' | 'group' | 'trades' | 'total'>
-const field: FieldBook[] = JSON.parse(fieldResults).books
-export const fieldBooks = ['bridge', 'combined'].map((id) => {
-  const group = field.filter(b => b.group === id && b.policy === 'candidate')
-  const normal = group.find(b => b.case === 'normal')
-  const stress = group.find(b => b.case === 'joint')
-  if (group.length !== 5 || !normal || !stress) throw new Error('Missing market conditions comparison')
-  return { title: id === 'bridge' ? 'Across rank 2,100' : 'Combined groups', normal, stress }
-})

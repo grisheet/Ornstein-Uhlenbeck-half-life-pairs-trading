@@ -1,0 +1,109 @@
+---
+import { base, fileLink } from '../lib/data'
+import { fieldResults } from '../lib/studies'
+type Entry = {group: string; case: string; policy: string; years: number[]; total: number; trades: number; drawdown: number}
+const books: Entry[] = JSON.parse(fieldResults).books
+const percent = (v:number) => (v < 0 ? '−' : '+') + (100*Math.abs(v)).toFixed(2) + '%'
+const portfolios = ['bridge','combined'].map((group) => {
+  const lines = ['normal','joint'].map((cost) => {
+    const account = books.find(x => x.policy==='candidate' && x.group===group && x.case===cost)!
+    const points = [1]
+    for(const r of account.years) points.push(points.at(-1)!*(1+r))
+    return {...account, points: points.map((v,i)=> [i*40,(1.08-v)*1920].join(',')).join(' ')}
+  })
+  return {group,lines}
+})
+---
+<div id="fieldwork" aria-labelledby="release-title">
+  <div class="intro">
+    <div>
+      <div class="kicker">Final model &nbsp; / &nbsp; 2005–2024</div>
+      <h2 id="release-title">How much survived trading costs?</h2>
+    </div>
+    <div class="toggle" hidden role="group" aria-label="Stock group">
+      <button aria-pressed="true" aria-controls="bridge">Rank 2,100</button>
+      <button aria-pressed="false" aria-controls="combined">Combined groups</button>
+    </div>
+  </div>
+  {portfolios.map(({group,lines})=>(
+    <div class="comparison" id={group}>
+      <div class="numbers">
+        <h3>{group==='bridge'?'Across rank 2,100':'Combined groups'}</h3>
+        <div class="pair">
+          {lines.map((b,i)=>(
+            <div class={i===1?'joint':'base'}>
+              <span>{i===1?'Stress':'Base'}</span>
+              <strong>{percent(b.total)}</strong>
+              <small>{b.trades} trades</small>
+            </div>
+          ))}
+        </div>
+        <p>The base gain works out to {percent((1+lines[0].total)**.05-1)} per year. {group==='bridge'?'Excluding 2008 and 2020 from training and trading left a 1.86% loss under stress.':'Under stress this account lost money, even with both crisis years included.'}</p>
+      </div>
+      <div class="graph">
+        <div class="canvas">
+          {[8,6,4,2,0,-2].map(v=><div class:list={['tick',{'zero':v===0}]} style={'top:'+((8-v)*10)+'%'}><span>{v>0?'+':''}{v}%</span></div>)}
+          <svg role="img" aria-label="Cumulative simulated returns, annual closes. Solid line for base costs and dashed for stress." viewBox="0 0 800 192" preserveAspectRatio="none">
+            {lines.map((b,i)=><polyline points={b.points} stroke={i?'var(--series-2)':'var(--series-1)'} stroke-dasharray={i?'6 4':undefined} vector-effect="non-scaling-stroke" fill="none" stroke-linejoin="round" stroke-width="2.4" />)}
+          </svg>
+        </div>
+        <div class="dates">{['Start','2009','2014','2019','2024'].map(v=><span>{v}</span>)}</div>
+      </div>
+    </div>
+  ))}
+  <div class="explain">
+    <p>Simulated total returns on $100,000 with no interest on idle cash. Stress delays both orders by a session and doubles trading and borrowing costs. The chart connects year-end values.</p>
+    <a href={base+'fieldwork/'}>Explore costs and cash <span aria-hidden="true">→</span></a>
+  </div>
+  <div class="decision">
+    <strong>Research only</strong>
+    <p>All 28 statistical ranges included zero. The 2027 paper test needs fresh prices, quotes and stock-loan records. No live trading is active.</p>
+    <a href={fileLink('research/release/README.md')}>Read the audit</a>
+  </div>
+</div>
+<script>
+  const selector = document.querySelector<HTMLElement>('#fieldwork .toggle')!
+  const buttons = Array.from(selector.querySelectorAll('button'))
+  function showBook(selected:HTMLButtonElement) {
+    for (const btn of buttons) {
+      btn.setAttribute('aria-pressed',String(btn===selected))
+      document.getElementById(btn.getAttribute('aria-controls')!)!.hidden = btn!==selected
+    }
+  }
+  buttons.forEach(b=>b.addEventListener('click',()=>showBook(b)))
+  showBook(buttons[0])
+  selector.hidden=false
+</script>
+<style>
+  [hidden]{display:none!important}
+  #fieldwork{border-top:1px solid var(--rule);padding:31px 0 55px;scroll-margin-top:10px}
+  .intro,.explain,.decision{display:flex;align-items:center;justify-content:space-between;gap:22px}
+  .kicker,.base,.decision strong,a{color:var(--series-1)}
+  .joint{color:var(--series-2)}
+  h2{font-size:clamp(26px,2.5vw,38px);margin-top:8px;text-wrap:balance}
+  h3{font-weight:500;font-size:18px;letter-spacing:0}
+  .toggle{display:flex}
+  .toggle button{font:500 14px var(--sans);padding:11px 14px;border:1px solid var(--rule);white-space:nowrap}
+  button[aria-pressed=true]{color:var(--bg);background:var(--primary);border-color:var(--primary)}
+  .comparison{display:grid;grid-template-columns:0.95fr 1.45fr;align-items:center;gap:6%;margin:33px 0 27px}
+  .pair{display:flex;gap:14%;margin:18px 0}
+  .pair strong{display:block;font:500 clamp(28px,2.5vw,40px)/1.4 var(--mono);letter-spacing:-.05em}
+  .pair span,.decision strong{font:500 12px var(--mono);letter-spacing:.05em;text-transform:uppercase;white-space:nowrap}
+  .pair span:before{display:inline-block;width:20px;content:'';border-top:2px solid;margin:0 7px 4px 0}
+  .joint span:before{border-top-style:dashed}
+  .pair small,.dates,.tick{font:400 12px var(--mono);color:var(--muted)}
+  p{font-size:16px;line-height:1.48;color:var(--copy);margin:0}
+  .graph{margin:10px 16px 0 45px}
+  .canvas{position:relative;height:clamp(165px,15vw,220px)}
+  .tick{position:absolute;width:100%;border-top:1px solid var(--border)}
+  .tick.zero{border-color:var(--rule)}
+  .tick span{position:absolute;right:calc(100% + 10px);top:-9px}
+  .dates{position:relative;display:flex;justify-content:space-between;margin:13px -15px 0}
+  svg{width:100%;height:100%;position:absolute;overflow:visible}
+  .explain{border-top:1px solid var(--border);padding:18px 0}
+  .explain p,.decision p{font-size:14px;max-width:95ch}
+  .decision{padding:17px 20px;background:var(--surface);border-left:3px solid var(--series-1)}
+  a{font-size:15px;font-weight:500;white-space:nowrap}
+  @media(max-width:890px){.comparison{gap:4%}.intro,.explain,.decision{flex-direction:column;align-items:start;gap:12px}.pair{gap:10%}}
+  @media(max-width:730px){.comparison{grid-template-columns:1fr;gap:22px;margin:20px 0}.pair{gap:18%;margin:12px 0}.toggle button{padding:9px;font-size:13px}.numbers p{font-size:15px}.decision{padding:15px}.graph{margin-left:35px}.dates,.tick{font-size:11px}}
+</style>
