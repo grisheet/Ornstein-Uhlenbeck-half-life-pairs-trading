@@ -1,0 +1,9 @@
+quarter,report,public,matched,loan_disclosed,positive_loan,loan_above_value,source
+2025-01-01,2024-09-30,2024-11-27,477,477,202,0,https://www.sec.gov/Archives/edgar/data/1100663/000175272424274340/primary_doc.xml
+2025-04-01,2024-12-31,2025-02-26,480,480,205,0,https://www.sec.gov/Archives/edgar/data/1100663/000175272425041377/primary_doc.xml
+2025-07-01,2025-03-31,2025-05-27,487,487,201,0,https://www.sec.gov/Archives/edgar/data/1100663/000175272425122126/primary_doc.xml
+2025-10-01,2025-06-30,2025-08-26,512,512,199,0,https://www.sec.gov/Archives/edgar/data/1100663/000175272425205172/primary_doc.xml
+2026-01-01,2025-09-30,2025-11-25,509,509,204,0,https://www.sec.gov/Archives/edgar/data/1100663/000094040025010642/primary_doc.xml
+2026-04-01,2025-12-31,2026-02-25,517,517,228,0,https://www.sec.gov/Archives/edgar/data/1100663/000094040026007526/primary_doc.xml
+2026-07-01,2026-03-31,2026-05-26,523,523,237,0,https://www.sec.gov/Archives/edgar/data/1100663/000094040026020784/primary_doc.xml
+2026-10-01,2026-06-30,2026-08-27,527,527,231,0,https://www.sec.gov/Archives/edgar/data/1100663/000094040026035007/primary_doc.xml

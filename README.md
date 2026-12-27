@@ -11,9 +11,11 @@ Educational research code. Nothing here is financial advice.
 
 ## Beyond the original four trades
 
-[Compare 20 years of results](https://grisheet.github.io/Ornstein-Uhlenbeck-half-life-pairs-trading/#validation) · [Explore costs and fills](https://grisheet.github.io/Ornstein-Uhlenbeck-half-life-pairs-trading/validation/) · [All ten studies and research code](research/README.md)
+[Compare 20 years of results](https://grisheet.github.io/Ornstein-Uhlenbeck-half-life-pairs-trading/#validation) · [Explore costs and fills](https://grisheet.github.io/Ornstein-Uhlenbeck-half-life-pairs-trading/validation/) · [All studies and research code](research/README.md)
 
-**The strategy remains unproven.** The [latest study](research/horizon/README.md) trained the model to predict four trading sessions of profit after costs. The two main simulations gained **3.52% and 2.31% in total over 2005–2024**. With one more day of delay and double the costs, they lost 1.40% and 1.68%. The half-life formula overestimated how much the gap between two stocks would close. No real trades were placed.
+**The strategy remains unproven.** The [new market conditions model](research/fieldwork/README.md) gained **6.52% and 2.20% in total over 2005–2024**. Delayed trades and doubled charges reduced those results to **+1.54% and −0.69%**. Excluding 2008 and 2020 from both training and trading left losses in both groups under stress. All 28 statistical intervals included zero. The [2027 paper workflow](research/fieldwork/OPERATIONS.md) is ready for supplied data. No live collection or trading is active.
+
+The [earlier four-day study](research/horizon/README.md) trained the model to predict four trading sessions of profit after costs. The two main simulations gained **3.52% and 2.31% in total over 2005–2024**. With one more day of delay and double the costs, they lost 1.40% and 1.68%. The half-life formula overestimated how much the gap between two stocks would close. No real trades were placed.
 
 The earlier mid-cap rule checked open trades after five and ten sessions. It lost **2.12% on 157 trades** over 2005–2024. A separate, exploratory four-session exit across two additional groups gained **1.59% on 290 trades** over the full 20 years. Removing 2008 left a gain of 0.07%. Slower fills and doubled charges produced a 1.95% loss. These simulations do not establish a reliable profit.
 

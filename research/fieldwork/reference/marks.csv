@@ -1,0 +1,13 @@
+book,side,legs,ends,prior_midpoints,basis_steps,ok,midpoint,total_loss,last_seen,price_gap,return_gap
+bridge,long,1959,3,28,30,11751,3,0,0,0,0
+bridge,short,1959,5,43,26,11751,3,0,0,0,0
+leaders,long,1275,2,7,26,7644,0,0,6,0,0
+leaders,short,1275,2,1,27,7650,0,0,0,0,0
+lower,long,1903,6,26,30,11411,4,0,3,0,0
+lower,short,1903,4,21,21,11417,0,0,0,1,0
+rank,long,6376,10,32,78,38254,0,0,0,2,0
+rank,short,6376,36,27,87,38233,1,0,22,0,0
+small,long,313,0,21,3,1875,3,0,0,0,0
+small,short,313,3,20,2,1868,8,0,2,0,0
+upper,long,2554,1,12,42,15320,2,0,2,0,0
+upper,short,2554,10,8,52,15312,1,0,11,0,0

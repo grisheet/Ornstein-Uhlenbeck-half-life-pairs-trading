@@ -1,6 +1,6 @@
 # OU pairs trading research
 
-[20-year comparison](https://grisheet.github.io/Ornstein-Uhlenbeck-half-life-pairs-trading/#validation) · [Interactive explorer](https://grisheet.github.io/Ornstein-Uhlenbeck-half-life-pairs-trading/validation/) · [Latest findings](horizon/README.md) · [Original project](../README.md)
+[20-year comparison](https://grisheet.github.io/Ornstein-Uhlenbeck-half-life-pairs-trading/#validation) · [Interactive explorer](https://grisheet.github.io/Ornstein-Uhlenbeck-half-life-pairs-trading/validation/) · [Latest findings](fieldwork/README.md) · [Original project](../README.md)
 
 **No test established reliable profitability.** The five- and ten-session review model turned a simulated $10,000 into $9,788.28 from 2005 through 2024. A four-session follow-up on two additional groups ended at $10,158.70. Without 2008 its gain fell to 0.07%. When both orders took one more session and trading and borrowing costs doubled, that account ended at $9,804.94.
 
@@ -13,6 +13,8 @@ The [40-year test across stock groups](transfer/README.md) found that the one-se
 The [execution study](execution/README.md) found that the best three entry dates accounted for more than the entire 2005–2024 gain. Missing those dates and recalculating subsequent positions left a 0.76% loss. At fixed trade sizes, only two of 187,460 possible three-date omissions erased the gain. All 16 uncertainty intervals included zero.
 
 The [four-session forecast study](horizon/README.md) trained the model for the actual holding period. The rank 2,100 and combined accounts gained 3.52% and 2.31% over 2005–2024, then lost 1.40% and 1.68% with delayed fills and doubled costs. The raw half-life formula predicted larger moves than occurred. Adjusting it using older data reduced error, with no clear advantage over predicting no change.
+
+The [market conditions study](fieldwork/README.md) raised the rank 2,100 result to 6.52% over 20 years. The combined result slipped to 2.20%. Under stress the accounts returned +1.54% and −0.69%. Removing both 2008 and 2020 from fitting and trading left stress losses in both. A separate [cash comparison](fieldwork/reference/cash.csv) showed how little margin remained after interest costs.
 
 ## Research archive
 
@@ -30,8 +32,13 @@ Read the studies in order to see how each question arose. Returns are cumulative
 | [8. Stock groups and crisis years](transfer/README.md) | Four-session gains weakened on later signals and reversed under stress. | [Year-by-year exclusions](transfer/reference/influence.csv) |
 | [9. Missed trades and execution costs](execution/README.md) | Trades involving a stock below $10 earned more than the whole account. The outcome depended on execution timing. | [Missed-entry scenarios](execution/reference/scenarios.csv) |
 | [10. Forecast horizon and recovery](horizon/README.md) | The four-session forecast had higher base gains, more exposure and losses under stress. The new IJR sample produced only two original-window trades. | [Account results](horizon/reference/accounts.csv) |
+| [11. Point-in-time data checks](fieldwork/README.md#11--did-we-have-the-right-stocks-and-prices) | Both legs matched on 14,380 signals. Some payouts, quotes and short availability remain unknown. | [Mark coverage](fieldwork/reference/marks.csv) |
+| [12. Market conditions](fieldwork/README.md#12--did-the-model-predict-convergence-better) | All 28 adjusted ranges included zero. | [Uncertainty](fieldwork/reference/intervals.csv) |
+| [13. Execution and capacity](fieldwork/README.md#13--what-happens-at-real-world-trading-costs) | Estimated spreads and impact turned an 11-trade IJR gain into a loss. | [Account results](fieldwork/reference/execution.csv) |
 
 ## Forward paper journal
+
+The [integrated paper workflow](fieldwork/OPERATIONS.md) for phases 14–16 records the original scanner, observer and new model together. It checks independent lot arithmetic, detects missing sessions and saves daily receipts. The [forward review conditions](fieldwork/FORWARD.md) do not permit capital deployment. A full prospective trial, verified data sources and independent review are still outstanding.
 
 The [2027 scanner](forward/README.md) checks all 800 stocks around rank 2,100 from supplied point-in-time data. It separates historical replays from new observations, records rejections and missing stock-loan or quote data, and tracks hypothetical outcomes. In a replay of all 252 sessions of 2024 it recovered 55 signals, including three positive forecasts. It now checks quotes at entry and exit, displayed quantities and daily borrowing evidence for a separate whole-share simulation. No forward record or broker connection exists.
 

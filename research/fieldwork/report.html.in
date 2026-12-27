@@ -1,0 +1,218 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="Explore 20 years of pairs trading simulations, transaction costs, crisis sensitivity and the limits of the evidence.">
+<!-- site metadata -->
+<title>Does the gain survive trading costs? · OU research</title>
+<style>
+:root{color-scheme:light;--bg:#f6f7f6;--paper:#fff;--ink:#152837;--soft:#516474;--line:#d3dedf;--accent:#006e69;--gold:#a2491e;--tint:#e3f1ed;--mono:ui-monospace,'SFMono-Regular',Consolas,'Liberation Mono',monospace}
+:root.dark{color-scheme:dark;--bg:#0a121a;--paper:#101e29;--ink:#e9f1f7;--soft:#a3b5c2;--line:#2c414f;--accent:#6ce0c9;--gold:#ffad75;--tint:#183433}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 system-ui,sans-serif;font-variant-numeric:tabular-nums}
+main,nav,footer{width:min(1136px,92%);margin:auto}
+nav,.row,.options{display:flex;align-items:center;gap:14px;flex-wrap:wrap}
+nav{padding:19px 0;border-bottom:1px solid var(--line)}
+nav button{margin-left:auto}
+nav strong,.tag,label,th,dt,.key,footer{font:600 12px/1.5 var(--mono);letter-spacing:.065em;text-transform:uppercase}
+nav strong{display:flex;align-items:center;gap:10px}
+.mark{width:25px;height:24px;display:block;transform:skewX(-17deg);background:repeating-linear-gradient(90deg,var(--accent) 0 5px,transparent 5px 9px)}
+a,.tag,.pos{color:var(--accent)}
+.neg{color:var(--gold)}
+button,select{border:1px solid var(--line);color:var(--ink);background:var(--paper);font:500 15px/1.4 system-ui;padding:10px 12px;border-radius:4px}
+button,select,input,summary{cursor:pointer}
+input{width:100%;accent-color:var(--accent)}
+:focus-visible{outline:3px solid var(--gold);outline-offset:3px}
+header{padding:clamp(32px,5vw,64px) 0 30px;display:grid;grid-template-columns:1.8fr 1fr;gap:6%;align-items:end}
+h1,h2,h3,p,dl{margin:0}
+h1,h2{letter-spacing:-.04em;text-wrap:balance;line-height:1.09}
+h1{margin-top:13px;font-size:clamp(36px,4.6vw,60px);font-weight:620}
+h2{font-size:clamp(25px,2.45vw,33px);margin:10px 0 15px}
+h3{font-size:18px;margin:18px 0 8px}
+p,.sub,footer,dt,th,label{color:var(--soft)}
+p+p{margin-top:12px}
+header p{font-size:17px}
+.options{justify-content:space-between}
+label span{display:block;margin-bottom:6px}
+.options label{flex:auto}
+select{width:100%}
+section,article{min-width:0}
+.panel{background:var(--paper);border:1px solid var(--line);padding:clamp(16px,2.6vw,34px);border-radius:6px}
+.metrics{display:grid;grid-template-columns:repeat(4,1fr);border-block:1px solid var(--line);gap:14px;margin-top:24px;padding:20px 0}
+dd{margin:4px 0 0;font:500 clamp(22px,2.9vw,36px)/1.2 var(--mono);letter-spacing:-.04em}
+.plot{display:grid;grid-template-columns:2.25fr 1fr;gap:4%;margin-top:22px;align-items:center}
+.chart{min-width:0}
+.box{padding:20px;background:var(--bg);border-left:2px solid var(--gold)}
+.box h3{margin:0 0 10px}
+.box p,.note{font-size:14px}
+.note{margin-top:16px;max-width:92ch}
+.key{letter-spacing:0;text-transform:none;font-size:13px}
+.key .pos:before,.key .neg:before{content:"";display:inline-block;width:20px;border-top:3px solid;margin:0 6px 3px 0}
+.key .neg:before{border-top-style:dashed}
+#plot{display:block;width:100%;height:245px}
+#cursor{margin-left:auto;font:13px var(--mono);color:var(--soft)}
+#year{margin:6px 0 0}
+table{width:100%;border-collapse:collapse}
+td,th{padding:10px 0;border-bottom:1px solid var(--line);text-align:right}
+td:first-child,th:first-child{text-align:left}
+td:last-child{font-family:var(--mono)}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:20px;margin:20px 0}
+#netrow{font-weight:700}
+#cash td{padding:8px 0}
+small{font-size:13px}
+section + section{margin-top:20px}
+.summary{display:flex;align-items:center;gap:16px;flex-wrap:wrap}
+.badge{color:var(--accent);background:var(--tint);padding:6px 10px;border-radius:3px}
+#ci td{font:14px/1.5 var(--mono)}
+#ci td:first-child{font-family:system-ui}
+#ci th{text-align:right}
+#ci th:first-child{text-align:left}
+details{margin-top:18px}
+summary{color:var(--accent);font-weight:600}
+details p{margin-top:12px}
+footer{margin:30px auto 46px;display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
+@media(max-width:850px){header,.plot,.grid{grid-template-columns:1fr;gap:20px}.box{padding:16px}.metrics{grid-template-columns:1fr 1fr}#plot{height:215px}}
+.mobile{display:none}
+@media(max-width:560px){.mobile{display:block;color:var(--soft)}.options{display:grid;grid-template-columns:1fr;gap:10px}select{min-width:0}label{min-width:0}header{padding-bottom:20px}nav{gap:9px}nav a{order:3;width:100%}nav button{font-size:13px}.panel{padding:15px}th,dt,label{font-size:11px}.metrics{margin-top:18px;padding:16px 0}#cursor{width:100%;margin-left:0}.key{gap:10px}td{font-size:14px}#ci td{font-size:12px}#ci td:first-child{max-width:90px}#ci th{font-size:10px}#ci td:nth-child(2),#ci th:nth-child(2){display:none}#plot{height:185px}}
+@media print{body{background:white}nav button,input{display:none}.panel,article{break-inside:avoid}.plot,.grid{display:block}.box{margin-top:12px}}
+</style>
+</head>
+<body>
+<nav><strong><i aria-hidden="true" class="mark"></i>OU / Research</strong><!-- site link --><button id="theme">Dark mode</button></nav>
+<main>
+<header><div><div class="tag">Studies 11–13 &nbsp; / &nbsp; US equities</div><h1>Does the gain survive trading costs?</h1></div>
+<p>The new model gained 6.52% over 20 years in one group. After slower fills and higher costs, that fell to 1.54%. The other group lost money under the same stress.</p></header>
+<noscript>Enable JavaScript to explore the simulations. All 28 statistical intervals included zero. The strategy remains unproven.</noscript>
+<section class="panel" aria-label="Historical results">
+<div class="options">
+<label><span>Stock group</span><select id="group"><option value="bridge">Across rank 2,100</option><option value="combined">Combined groups</option></select></label>
+<label><span>Selection rule</span><select id="rule"><option value="candidate">New market conditions model</option><option value="four">Earlier four-day model</option><option value="one">Original one-day model</option></select></label>
+<label><span>Compare with base costs</span><select id="scenario"><option value="joint">Delay and double costs</option><option value="late">Delay only</option><option value="double">Double costs only</option><option value="friction">Higher fees and borrowing</option></select></label>
+</div>
+<dl class="metrics" aria-live="polite"><div><dt>Base total</dt><dd class="pos" id="normal"></dd></div><div><dt>Comparison total</dt><dd class="neg" id="stress"></dd></div><div><dt>Base annualized</dt><dd id="annual"></dd></div><div><dt>Base trades</dt><dd id="trades"></dd></div></dl>
+<div class="plot"><div class="chart">
+<div class="row key"><span class="pos">Base</span><span class="neg">Comparison</span><output id="cursor" for="year"></output></div>
+<svg role="img" id="plot" aria-label="Year-end account balances starting with $100,000"></svg>
+<input type="range" id="year" aria-label="View account balances at year end" min="2005" max="2024" value="2024">
+</div>
+<aside class="box"><h3>How much was at risk?</h3><p id="risk"></p><p id="cost"></p></aside></div>
+<p class="note" id="groupnote"></p>
+<p class="note">Each account starts with $100,000 in 2005. Trades open the next session and last four sessions. The base charge is 0.10% per dollar traded plus 2% annual short borrowing. Idle cash earns no interest. The lines connect year-end balances and hide swings within each year.</p>
+</section>
+<div class="grid">
+<article class="panel"><div class="tag">01 &nbsp; / &nbsp; Crisis sensitivity</div><h2>Take out two crisis years</h2>
+<p>What if the new model never learned from 2008 or 2020 and skipped trades in both years? The stressed gain disappears in both groups.</p>
+<div id="crisis"></div>
+<p class="note">These are total returns after retraining the new model. The account stayed in cash for the two excluded years. This extra check was chosen after seeing the results.</p>
+</article>
+<article class="panel"><div class="tag">02 &nbsp; / &nbsp; Small-cap check</div><h2>What might trading cost?</h2>
+<p>On 11 simulated trades in IJR holdings, the base model charges left a $221 gain on $100,000. Estimated spreads and market impact turned it into a $281 loss.</p>
+<div class="options" style="margin:16px 0 6px">
+<label><span>Capital</span><select id="size"><option value="100000">$100,000</option><option value="1000000">$1 million</option><option value="10000000">$10 million</option><option value="100000000">$100 million</option></select></label>
+<label><span>Annual borrow</span><select id="loan"><option value=".02">2%</option><option value=".10">10%</option></select></label></div>
+<table aria-label="Estimated trading costs"><tbody id="cash"></tbody></table>
+<p id="fraction" class="note"></p>
+<p class="note">January 2025 to December 23, 2026. This separate sample has incomplete stock coverage. Estimates use past daily highs, lows and volume. Actual order prices and short availability are unknown.</p>
+</article></div>
+<section class="panel">
+<div class="tag">03 &nbsp; / &nbsp; Cash benchmark</div>
+<h2>What if the idle cash earned interest?</h2>
+<p>Over the same 20 years, $100,000 at the reference cash rate grew to $136,612. This extra calculation credits interest to money outside the new model’s open positions. Under stress, the rank 2,100 group lost its lead over cash when its interest rate fell just 0.066 percentage points a year below the benchmark.</p>
+<div class="options" style="margin-top:18px">
+<label><span>Annual shortfall from reference rate</span><select id="drag"><option value="0">Full rate</option><option value="10" selected>0.10 percentage points</option><option value="25">0.25 percentage points</option><option value="50">0.50 percentage points</option></select></label>
+<label><span>Trading costs</span><select id="fees"><option value="normal">Base</option><option value="joint" selected>Delay and double costs</option></select></label>
+</div>
+<table aria-label="Holding cash versus the new model"><thead><tr><th>Account</th><th>Ending value</th><th>Over cash</th></tr></thead><tbody id="hurdle"></tbody></table>
+<p class="note">The benchmark uses the daily risk-free series from Kenneth French’s Data Library. The shortfall applies only to uninvested strategy cash and may produce a negative credit. Trading weights stay fixed. Actual broker rates and collateral rules will differ. All eight additional estimates of return after adjusting for common market risks allowed for zero.</p>
+</section>
+<section class="panel"><div class="summary"><span class="badge tag">Research only</span><span class="tag">04 &nbsp; / &nbsp; Strength of evidence</span></div>
+<h2>All 28 estimates allow for no advantage</h2>
+<p>We tested seven questions in two groups, using two ways to resample consecutive quarters. Every adjusted range crossed zero. The results leave room for gains and losses, even after 20 years of simulations.</p>
+<table id="ci"><caption style="text-align:left;margin-top:18px">Average annual return in percentage points, new model only</caption>
+<thead><tr><th>Stock group</th><th>Cost case</th><th>Estimate</th><th>Low</th><th>High</th></tr></thead><tbody id="limits"></tbody></table>
+<p class="note">Shown here are four of the 28 ranges, using one-year blocks. These use the sum of daily returns divided by 20. The chart above compounds returns. Both calculations include idle days.</p>
+<details><summary>How were the forecasts tested?</summary><p>When two related stocks drift apart, the model estimates the payoff from buying one and shorting the other. The new rule adds market turbulence and changes in the relationship between the stocks. We measured forecast errors against the earlier four-day model, adjusted half-life, past average and zero change. We also tested base profit, stressed profit and the advantage over the earlier model at comparable exposure.</p>
+<p>Each group retained 80 calendar quarters, including periods without trades. We drew 50,000 samples using blocks of four or eight quarters and adjusted the 95% ranges for all 28 comparisons. These are reused historical observations. The adjustment cannot undo earlier strategy selection.</p></details>
+</section>
+<section class="panel"><div class="tag">05 &nbsp; / &nbsp; Verification</div><h2>What remains unresolved?</h2>
+<p>Two calculation methods agreed on the signs of 7,635 eligible forecasts for each prediction. A daily replay matched all 55 signals in 2024. It lacked the 275 quote observations needed to check how those trades might have filled.</p>
+<p>The 2027 paper test is prepared. It needs new price histories, bid and ask quotes, loan terms and an independent review. The original decision rules remain fixed. No real orders have been placed.</p></section>
+</main>
+<footer><span>OU research &nbsp; / &nbsp; Historical simulation</span><span>This is not financial advice.</span></footer>
+<script type="application/json" id="results">__RESULTS__</script>
+<script>
+
+'use strict';
+const $=id=>document.getElementById(id),data=JSON.parse($('results').textContent);
+const pct=x=>(x>0?'+':x<0?'−':'')+(100*Math.abs(x)).toFixed(2)+'%';
+const money=x=>(x<0?'−':'')+'$'+Math.abs(x).toLocaleString('en-US',{maximumFractionDigits:0});
+const groups={bridge:'Rank 2,100',combined:'Combined'};
+const costs={joint:'Both orders take one extra session. Trading and borrowing rates double.',late:'Both orders take one extra session. Trading and borrowing rates stay the same.',double:'Trading and borrowing rates double. Timing stays the same.',friction:'Trading costs rise to 0.25% per dollar plus $1 per leg per order. Annual short borrowing rises to 10%.'};
+const tag=(name,attrs,txt='')=>'<'+name+' '+attrs+'>'+txt+'</'+name+'>';
+function curve(row){const a=[100000]; for (const value of row.years) a.push(a[a.length-1]*(1+value));return a}
+function plot(){
+ const pick=$('group').value, policy=$('rule').value, scenario=$('scenario').value;
+ const get=k=>data.books.find(b=>b.group===pick&&b.policy===policy&&b.case===k);
+ const a=get('normal'), b=get(scenario);
+ $('normal').textContent=pct(a.total);$('stress').textContent=pct(b.total);
+ $('annual').textContent=pct((1+a.total)**.05-1);$('trades').textContent=a.trades;
+ $('risk').textContent='At base costs, the account had '+(a.exposure*100).toFixed(2)+'% invested on an average day. Its largest drop from a previous high was '+pct(a.drawdown)+'. It gained in '+a.years_up+' of 20 years.';
+ $('cost').textContent=costs[scenario]+' The comparison had '+b.trades+' trades and a worst decline of '+pct(b.drawdown)+'.';
+ $('groupnote').textContent=pick==='bridge'?'Pairs cross the market value divide between ranks 1,701–2,100 and 2,101–2,500.':'Two groups share one account. Pairs cross the rank 500 or rank 1,300 divide. Each group spans 800 stocks.';
+ const plot=$('plot'), W=plot.clientWidth,H=plot.clientHeight;
+ const u=curve(a),v=curve(b),j=Number($('year').value)-2004;
+ const step=(Math.max(...u,...v)-Math.min(...u,...v)>5000?2000:1000);
+ const low=Math.floor(Math.min(...u,...v)/step)*step,high=Math.ceil(Math.max(...u,...v)/step)*step;
+ const x=i=>49+(W-69)*i/20,y=m=>14+(H-42)*(high-m)/(high-low);
+ const line=(x1,y1,x2,y2,stroke,attr='')=>tag('line',`x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}" stroke="${stroke}" ${attr}`);
+ const text=(X,Y,t,align='end')=>tag('text',`x="${X}" y="${Y}" font-family="monospace" font-size="11.5" fill="var(--soft)" text-anchor="${align}"`,t);
+ let html='';
+ for(let val=low;val<=high;val+=step)html+=line(x(0),y(val),x(20),y(val),val===100000?'var(--soft)':'var(--line)')+text(42,y(val)+4,'$'+(val/1000)+'k');
+ for(const i of (W<370?[0,10,20]:[0,5,10,15,20]))html+=text(x(i),H-4,i?i+2004:'Start','middle');
+ html+=line(x(j),y(low),x(j),y(high),'var(--soft)','stroke-dasharray="2 3"');
+ for(const [nums,col,dash] of [[u,'var(--accent)',''],[v,'var(--gold)','stroke-dasharray="6 4"']]){
+ const points=nums.map((n,i)=>x(i)+','+y(n)).join(' ');
+ html+=tag('polyline',`points="${points}" fill="none" stroke-linejoin="round" stroke="${col}" stroke-width="2.6" ${dash}`)+tag('circle',`cx="${x(j)}" cy="${y(nums[j])}" r="4.7" fill="${col}" stroke="var(--paper)" stroke-width="1.5"`);
+ }
+ plot.innerHTML=html;
+ $('cursor').textContent=(2004+j)+'   '+money(u[j])+' / '+money(v[j]);
+ $('year').setAttribute('aria-valuetext',(2004+j)+', base '+money(u[j])+', comparison '+money(v[j]));
+ plot.setAttribute('aria-label','From $100,000 to '+money(u[20])+' at base costs and '+money(v[20])+' under comparison costs.');
+}
+function capacity(){
+ const a=data.capacity.find(r=>r.capital===+$('size').value&&r.loan===+$('loan').value);
+ $('cash').innerHTML=[['Before charges',a.before],['Crossing the spread',-a.crossing],['Market impact',-a.impact],['Borrowing',-a.borrow],['Estimated net',a.net]].map(([name,val],i)=>`<tr ${i===4?'id="netrow"':''}><td>${name}</td><td>${money(val)}</td></tr>`).join('');
+ $('fraction').textContent=(100*a.fraction).toFixed(1)+'% of requested dollars fit the size limit. Each stock is capped at 1% of its recent daily dollar volume. Unused cash stays idle.';
+}
+function funding(){
+ const rows=data.cash.filter(r=>r.drag_bp===+$('drag').value&&r.case===$('fees').value);
+ const end=money(100000*(1+rows[0].cash));
+ $('hurdle').innerHTML='<tr><td>Cash only</td><td>'+end+'</td><td>—</td></tr>'+rows.map(r=>'<tr><td>'+groups[r.group]+'</td><td>'+money(100000*(1+r.total))+'</td><td>'+(r.advantage>0?'+':'')+money(100000*r.advantage)+'</td></tr>').join('');
+}
+for(const id of ['drag','fees'])$(id).addEventListener('change',funding);
+funding();
+function evidence(){
+ for(const [id,name] of Object.entries(groups)){
+ const pair=data.omitted.filter(x=>x.group===id),base=data.books.filter(x=>x.group===id&&x.policy==='candidate');
+ const find=(a,k)=>pct(a.find(x=>x.case===k).total);
+ $('crisis').innerHTML+=`<h3>${name}</h3><table aria-label="${name} crisis test"><thead><tr><th>Years</th><th>Base</th><th>Stress</th></tr></thead><tbody><tr><td>All 20</td><td>${find(base,'normal')}</td><td>${find(base,'joint')}</td></tr><tr><td>Exclude both</td><td>${find(pair,'normal')}</td><td>${find(pair,'joint')}</td></tr></tbody></table>`;
+ for(const r of data.intervals.filter(r=>r.group===id&&r.block===4&&['annual','stress'].includes(r.endpoint))){
+ const s=r.endpoint==='annual'?'Base':'Stress';
+ $('limits').innerHTML+=`<tr><td>${name} <span class="mobile">${s}</span></td><td>${s}</td><td>${pct(r.estimate)}</td><td>${pct(r.lower)}</td><td>${pct(r.upper)}</td></tr>`;
+ }
+ }
+}
+const key='ou-research:theme',site=!!document.querySelector('nav a');
+let saved=null;
+if(site){try{saved=localStorage.getItem(key)}catch{}}
+function theme(dark){document.documentElement.classList.toggle('dark',dark);$('theme').textContent=dark?'Light mode':'Dark mode'}
+theme(saved==='dark'||(saved!=='light'&&matchMedia('(prefers-color-scheme: dark)').matches));
+$('theme').onclick=()=>{const dark=!document.documentElement.classList.contains('dark');theme(dark);if(site){try{localStorage.setItem(key,dark?'dark':'light')}catch{}}};
+for(const id of ['rule','scenario','group'])$(id).addEventListener('change',plot);
+for(const id of ['loan','size'])$(id).addEventListener('change',capacity);
+$('year').addEventListener('input',plot);
+window.addEventListener('resize',plot);
+evidence();capacity();plot();
+</script>
+</body></html>

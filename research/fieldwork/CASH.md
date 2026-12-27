@@ -1,0 +1,7 @@
+# Supplemental risk review · after Studies 11–13
+
+The 28 primary intervals and all historical account outcomes are already known. This is an additional diagnostic with no effect on model choice or the paper gate.
+
+Use the archived Kenneth French daily risk-free proxy as a cash-only comparator on the same dates as the 2005–2024 primary accounts. Leave trading decisions and daily strategy returns fixed. Calculate the compound effect of earning the reference rate on the fraction of equity outside the **previous close's** gross holdings. Reserve gross long plus short, with no additional return on short proceeds. Also subtract 10, 25 and 50 annual basis points on that available fraction in 252 equal daily amounts. Allow a negative interest credit. Solve for the annual drag that erases any advantage over the cash comparator. This is a return overlay at the original portfolio weights. It does not model an actual broker's margin agreement.
+
+For each group at normal and joint costs, regress the zero-drag overlay's daily return less the risk-free series on a constant, excess market, size, value, profitability, investment, momentum and short-term reversal. Keep idle days and require exact date alignment. Use Newey–West standard errors with Bartlett weights at lags 5 and 22 and the finite-sample n/(n−8) multiplier. Report arithmetic annualized intercepts with simultaneous 95% normal intervals across the eight fits. Autocorrelation correction does not undo historical selection or make gains investable.

@@ -1,0 +1,17 @@
+group,case,scenario,training_gaps,modified,flips,trades,total
+bridge,normal,recorded,6,0,0,296,0.06516864525366173
+bridge,joint,recorded,6,0,0,296,0.015351212645404066
+combined,normal,recorded,6,0,0,179,0.02196974829287468
+combined,joint,recorded,6,0,0,177,-0.006857000173686845
+bridge,normal,flat,6,5,20,312,0.06599906137016198
+bridge,joint,flat,6,5,20,311,0.022169786296937444
+combined,normal,flat,6,5,21,191,0.027485690783588534
+combined,joint,flat,6,5,21,183,-0.020778971411859692
+bridge,normal,severe,6,5,0,296,0.06516864525366173
+bridge,joint,severe,6,5,0,296,0.015351212645404066
+combined,normal,severe,6,5,0,179,0.02196974829287468
+combined,joint,severe,6,5,0,177,-0.006857000173686845
+bridge,normal,drop,6,6,16,311,0.06684845239889392
+bridge,joint,drop,6,6,16,310,0.022439274451777402
+combined,normal,drop,6,6,19,189,0.026959721294155914
+combined,joint,drop,6,6,19,181,-0.020309451089344566
