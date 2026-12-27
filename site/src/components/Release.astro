@@ -1,5 +1,5 @@
 ---
-import { base, fileLink } from '../lib/data'
+import { base } from '../lib/data'
 import { fieldResults } from '../lib/studies'
 type Entry = {group: string; case: string; policy: string; years: number[]; total: number; trades: number; drawdown: number}
 const books: Entry[] = JSON.parse(fieldResults).books
@@ -38,7 +38,8 @@ const portfolios = ['bridge','combined'].map((group) => {
             </div>
           ))}
         </div>
-        <p>The base gain works out to {percent((1+lines[0].total)**.05-1)} per year. {group==='bridge'?'Excluding 2008 and 2020 from training and trading left a 1.86% loss under stress.':'Under stress this account lost money, even with both crisis years included.'}</p>
+        <p>The base gain works out to {percent((1+lines[0].total)**.05-1)} per year.
+          Excluding 2008 and 2020 from training and trading left a {group==='bridge'?'1.86%':'1.60%'} loss under stress.</p>
       </div>
       <div class="graph">
         <div class="canvas">
@@ -55,10 +56,17 @@ const portfolios = ['bridge','combined'].map((group) => {
     <p>Simulated total returns on $100,000 with no interest on idle cash. Stress delays both orders by a session and doubles trading and borrowing costs. The chart connects year-end values.</p>
     <a href={base+'fieldwork/'}>Explore costs and cash <span aria-hidden="true">→</span></a>
   </div>
+  <details>
+    <summary>How the two portfolios work</summary>
+    <p>Each quarter we ranked stocks by market value. The first portfolio paired stocks ranked 1,701–2,100
+      with stocks ranked 2,101–2,500. The combined portfolio pooled pairs from two other groups spanning ranks 500 and 1,300.</p>
+    <p>Both portfolios held trades for four sessions. The model used market turbulence and changes in how closely
+      the stocks moved together to forecast returns. These portfolios cover the same years, so their gains cannot be added.</p>
+  </details>
   <div class="decision">
     <strong>Research only</strong>
-    <p>All 28 statistical ranges included zero. The 2027 paper test needs fresh prices, quotes and stock-loan records. No live trading is active.</p>
-    <a href={fileLink('research/release/README.md')}>Read the audit</a>
+    <p>Model settings are frozen. The 2027 paper study is inactive. No live trades are authorized.</p>
+    <a href="#audit">See the evidence ↓</a>
   </div>
 </div>
 <script>
@@ -76,7 +84,7 @@ const portfolios = ['bridge','combined'].map((group) => {
 </script>
 <style>
   [hidden]{display:none!important}
-  #fieldwork{border-top:1px solid var(--rule);padding:31px 0 55px;scroll-margin-top:10px}
+  #fieldwork{border-top:1px solid var(--rule);padding:31px 0 40px;scroll-margin-top:10px}
   .intro,.explain,.decision{display:flex;align-items:center;justify-content:space-between;gap:22px}
   .kicker,.base,.decision strong,a{color:var(--series-1)}
   .joint{color:var(--series-2)}
@@ -102,6 +110,9 @@ const portfolios = ['bridge','combined'].map((group) => {
   svg{width:100%;height:100%;position:absolute;overflow:visible}
   .explain{border-top:1px solid var(--border);padding:18px 0}
   .explain p,.decision p{font-size:14px;max-width:95ch}
+  details{border-top:1px solid var(--border);padding:15px 0 20px}
+  summary{font-weight:500;font-size:15px}
+  details p{max-width:96ch;font-size:15px;margin-top:12px}
   .decision{padding:17px 20px;background:var(--surface);border-left:3px solid var(--series-1)}
   a{font-size:15px;font-weight:500;white-space:nowrap}
   @media(max-width:890px){.comparison{gap:4%}.intro,.explain,.decision{flex-direction:column;align-items:start;gap:12px}.pair{gap:10%}}

@@ -11,6 +11,7 @@ interface Props {
 const { title, description, home } = Astro.props
 const sections = [
   'Overview',
+  'Downloads',
   'Validation',
   'Model',
   'Live demo',
@@ -80,7 +81,7 @@ const sections = [
         body .pending, .menu, #regen, .commands button, .samples button,
         #candidates button::after { display: none !important }
         #candidates button { pointer-events: none }
-        @media (max-width: 960px) {
+        @media (max-width: 1050px) {
           header .bar { height: auto; flex-wrap: wrap; padding-block: 10px; gap: 5px }
           header nav { position: static; display: flex; order: 1; width: 100%; overflow-x: auto;
                        padding: 0; border: 0; gap: 20px; white-space: nowrap }
@@ -151,6 +152,7 @@ const sections = [
             OU Research
           </a>
           <div class="links">
+            <a href={base + '#downloads'}>Downloads</a>
             <a href={base + 'terms/'}>Terms of Use</a>
             <a href={base + 'privacy/'}>Privacy Policy</a>
             <a href={github}>GitHub</a>

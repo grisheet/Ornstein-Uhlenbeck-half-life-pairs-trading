@@ -50,7 +50,7 @@ const money = (value: number) => value.toLocaleString('en-US', { style: 'currenc
       </figure>
       <div class="actions">
         <a class="primary" href={base + 'validation/#' + item.id}>Open results explorer <span aria-hidden="true">→</span></a>
-        <a href={reportUrl + reports[0].file}>Read the report <span class="format">PDF</span></a>
+        <a href={reportUrl + reports[1].file}>Read the report <span class="format">PDF</span></a>
       </div>
     </article>
   ))}
@@ -96,11 +96,11 @@ const money = (value: number) => value.toLocaleString('en-US', { style: 'currenc
         <li>
           <div><a href={reportUrl + report.file}>{report.title}</a><span class="format">PDF · {report.pages} pages</span>
           <p>{report.text}</p></div>
-          <a href={fileLink('research/' + report.path)} aria-label={'Methods for ' + report.title}>Methods ↗</a>
+          <a href={fileLink('research/' + report.path)} aria-label={'Methods for ' + report.title}>Methods</a>
         </li>
       ))}
     </ol>
-    <a href={fileLink('research/README.md')}>Browse the research code and summary tables on GitHub ↗</a>
+    <a href={fileLink('research/README.md')}>Browse the research code and summary tables on GitHub</a>
   </details>
 </section>
 <script>

@@ -1,0 +1,253 @@
+---
+import { base, github } from '../lib/data'
+import { fieldResults } from '../lib/studies'
+import { tag, decision, bundle, paper, explorer, evidence, auditIntervals } from '../lib/release'
+
+const review = github + '/tree/' + tag + '/research/release'
+const protocol = github + '/blob/' + tag + '/research/fieldwork/'
+const rows = auditIntervals(JSON.parse(fieldResults).intervals)
+const pos = (v: number) => 100 * (v + .005) / .015 + '%'
+const percent = (v: number) => (v < 0 ? '−' : '+') + (100 * Math.abs(v)).toFixed(2) + '%'
+---
+
+<div class="wrap review">
+  <section id="audit" aria-labelledby="audit-title">
+    <div class="kicker">Phase 17 &nbsp; / &nbsp; Internal audit</div>
+    <h2 id="audit-title">How reliable was the gain?</h2>
+    <p>
+      All {decision.comparisons} adjusted confidence intervals included zero. The data are consistent
+      with a small loss as well as a gain. Neither portfolio showed a reliable profit.
+    </p>
+    <figure aria-labelledby="uncertainty-title">
+      <figcaption id="uncertainty-title">Average yearly return after costs</figcaption>
+      <div class="intervals">
+        <div class="axis" aria-hidden="true">
+          {['−0.5%', '0%', '+0.5%', '+1%'].map(label => <span>{label}</span>)}
+        </div>
+        {rows.map(row => (
+          <div class:list={['row', {stress: row.stress}]}>
+            <div>{row.label} <span>{row.stress ? 'Stress' : 'Base'}</span></div>
+            <div class="scale" title={percent(row.lower) + ' to ' + percent(row.upper)}>
+              <div class="range" style={{left:pos(row.lower),width:(100 * (row.upper - row.lower) / .015) + '%'}}></div>
+              <i style={{left:pos(row.estimate)}}></i>
+            </div>
+            <span class="estimate">{percent(row.estimate)}</span>
+            <span class="sr">Adjusted interval from {percent(row.lower)} to {percent(row.upper)}</span>
+          </div>
+        ))}
+      </div>
+      <p class="note">
+        Dots show the estimated annual mean. Bars show 95% intervals adjusted for all {decision.comparisons} comparisons using one-year blocks. The two-year check gave the same verdict.
+      </p>
+    </figure>
+    <details>
+      <summary>What the audit verified</summary>
+      <p>
+        A second implementation matched six simulated accounts, 160 quarterly records and all {decision.comparisons} intervals. We rebuilt 16 inputs for each of 14,380 signals using only
+        prices available by the signal date. Both checks used the same historical sources.
+      </p>
+      <p>
+        All 431 Python tests and 14 website tests passed at release. Of the Python tests,
+        272 ran from public files and 159 used private mid-cap archives. We also verified
+        622 files in the published source archive.
+      </p>
+      <a href={review}>Read the audit and replication guide</a>
+    </details>
+    <details>
+      <summary>What would change the decision?</summary>
+      <p>
+        Replaying 2024 recovered 55 signals over 252 trading days. All 275 required quote
+        observations were missing, so that replay cannot establish actual trading costs.
+      </p>
+      <p>
+        The inactive 2027 paper study requires a full year of new prices, quotes and stock-loan
+        records. It must capture every session, resolve every signal, price at least 30 qualifying
+        trades, improve all four forecasts and show a positive average return under stress.
+      </p>
+      <p>
+        Passing would qualify the model for independent review. Real-money use would still
+        require verified corporate actions, execution checks and separate risk approval.
+      </p>
+      <a href={protocol + 'FORWARD.md'}>2027 study rules</a>
+      <a href={protocol + 'OPERATIONS.md'}>Operating guide</a>
+    </details>
+  </section>
+
+  <section id="downloads" aria-labelledby="downloads-title">
+    <div class="kicker">Phase 18 &nbsp; / &nbsp; {tag} &nbsp; / &nbsp; <time datetime="2026-12-27">27 Dec 2026</time></div>
+    <h2 id="downloads-title">Research downloads</h2>
+    <p>Download the 10-page paper, cost explorer and checksums together. Unzip the files and open the HTML report in your browser to use it offline.</p>
+    <a class="primary pack" href={base + bundle.path} download={bundle.name}>
+      <svg width="19" height="19" viewBox="0 0 20 20" aria-hidden="true">
+        <path d="M10 2v11m-5-5 5 5 5-5M3 13v4h14v-4" />
+      </svg>
+      Download research pack <span>ZIP · {bundle.size}</span>
+    </a>
+    <div class="files">
+      {[paper, explorer].map(file => (
+        <a href={base + file.path} download={file.name}>
+          <span>{file.title}</span><small>{file.format} · {file.size}</small>
+          <svg viewBox="0 0 20 20" width="18" height="18" aria-hidden="true">
+            <path d="M10 2v11m-5-5 5 5 5-5M3 13v4h14v-4" />
+          </svg>
+        </a>
+      ))}
+      <details>
+        <summary>Results, audit data and checksums</summary>
+        <p class="note">These are public summaries. The source archive excludes private price histories and paper trading journals.</p>
+        {evidence.map(file => (
+          <a href={base + file.path} download={file.name}>
+            <span>{file.title}</span><small>{file.format} · {file.size}</small>
+            <svg viewBox="0 0 20 20" width="18" height="18" aria-hidden="true">
+              <path d="M10 2v11m-5-5 5 5 5-5M3 13v4h14v-4" />
+            </svg>
+          </a>
+        ))}
+      </details>
+      <a href={github + '/archive/refs/tags/' + tag + '.zip'}>
+        <span>Source code and all six reports</span><small>ZIP · 25 MB</small>
+        <svg viewBox="0 0 20 20" width="18" height="18" aria-hidden="true">
+          <path d="M10 2v11m-5-5 5 5 5-5M3 13v4h14v-4" />
+        </svg>
+      </a>
+    </div>
+    <div class="more">
+      <a href={github + '/releases/tag/' + tag}>Release notes</a>
+      <a href={review}>Full audit</a>
+      <a href="#reports">All reports ↓</a>
+    </div>
+  </section>
+</div>
+<style>
+  .review {
+    display: grid;
+    grid-template-columns: 1.12fr 1fr;
+    gap: 7%;
+    border-top: 1px solid var(--rule);
+    padding: 44px 0 56px;
+  }
+  section { min-width: 0 }
+  .kicker { color: var(--series-1); letter-spacing: .075em }
+  h2 { font-size: clamp(26px,2.5vw,38px); margin: 10px 0 16px; text-wrap: balance }
+  p { color: var(--copy); text-wrap: pretty; line-height: 1.5 }
+  .note { font-size: 13px; color: var(--muted); margin: 12px 0 0 }
+  figure { margin: 24px 0 20px }
+  figcaption { font-weight: 500; color: var(--ink); margin-bottom: 10px }
+  .intervals { --labels: 141px; --values: 68px }
+  .axis {
+    position: relative;
+    height: 22px;
+    margin-left: var(--labels);
+    margin-right: var(--values);
+    font: 11px var(--mono);
+    color: var(--muted);
+  }
+  .axis span { position: absolute; transform: translateX(-50%) }
+  .axis span:nth-child(2) { left: 33.3333%; color: var(--ink); font-weight: 500 }
+  .axis span:nth-child(3) { left: 66.6667% }
+  .axis span:last-child { left: 100% }
+  .row {
+    display: grid;
+    grid-template-columns: var(--labels) 1fr var(--values);
+    align-items: center;
+    font-size: 14px;
+    --color: var(--series-1);
+  }
+  .row.stress { --color: var(--series-2) }
+  .row div span { margin-left: 4px; color: var(--muted); font-size: 13px }
+  .estimate { text-align: right; font: 500 13px var(--mono); color: var(--color) }
+  .scale {
+    position: relative;
+    height: 31px;
+    background: linear-gradient(90deg, var(--border) 1px, transparent 1px) 0 0 / 33.3333% 100%;
+    box-shadow: 1px 0 var(--border);
+  }
+  .scale::before { content: ''; position: absolute; left: 33.3333%; height: 100%; border-left: 1px solid var(--muted) }
+  .range, i {
+    position: absolute;
+    top: 50%;
+    color: var(--color);
+    background: currentColor;
+  }
+  .range { height: 2px; margin-top: -1px }
+  .range::before, .range::after { content: ''; position: absolute; top: -4px; height: 10px; border-left: 1.5px solid }
+  .range::after { right: 0 }
+  i { width: 9px; height: 9px; border-radius: 50%; transform: translate(-50%,-50%) }
+  a { color: var(--series-1); font-weight: 500; font-size: 15px }
+  details { border-top: 1px solid var(--border) }
+  summary {
+    color: var(--ink);
+    display: flex;
+    justify-content: space-between;
+    gap: 10px;
+    padding: 14px 0;
+    align-items: center;
+    font-size: 15px;
+    font-weight: 500;
+    list-style: none;
+  }
+  summary::-webkit-details-marker { display: none }
+  summary::after { content: '+'; color: var(--muted); font: 20px/1 var(--mono) }
+  details[open] summary::after { content: '−' }
+  details p { font-size: 15px }
+  #audit details:last-child, .files { border-bottom: 1px solid var(--border) }
+  #audit details a { display: inline-block; margin: 14px 16px 18px 0; font-size: 14px }
+  .pack {
+    display: flex;
+    align-items: center;
+    color: var(--bg);
+    margin: 22px 0 12px;
+    min-height: 52px;
+    text-decoration: none;
+  }
+  svg { fill: none; stroke: currentColor; stroke-width: 1.5; flex: none }
+  .pack span, small { font: 12px var(--mono); margin-left: auto; white-space: nowrap }
+  .files a {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    min-height: 52px;
+    padding: 12px 0;
+    border-top: 1px solid var(--border);
+    color: var(--ink);
+    text-decoration: none;
+  }
+  .files a:hover span, .pack:hover { text-decoration: underline }
+  .files svg { color: var(--series-1) }
+  small { color: var(--muted) }
+  .files details a { font-size: 14px; min-height: 45px }
+  .files .note { margin: 0 0 14px }
+  .more { display: flex; flex-wrap: wrap; gap: 10px 22px; margin-top: 20px }
+  .more a { font-size: 14px }
+  .more a[href^="https:"]::after, #audit details a::after {
+    content: "→";
+    display: inline-block;
+    margin-inline: 4px 3px;
+    height: 1em;
+    line-height: 1;
+    transform: rotate(-45deg);
+  }
+  @media(max-width:1080px) { .review { gap: 5% } }
+  @media(max-width:880px) {
+    .review { grid-template-columns: 1fr; gap: 38px; padding: 32px 0 42px }
+  }
+  @media(max-width:490px), (min-width:881px) and (max-width:1000px) {
+    .intervals { --labels: 97px; --values: 57px }
+    .row, .estimate { font-size: 12px }
+    .row div span { display: block; font-size: 11px; margin: 0 }
+    .scale { height: 43px }
+    .axis { font-size: 10px }
+    .kicker { font-size: 11px; letter-spacing: .035em }
+    .files a { gap: 9px }
+    .pack, summary, .files a { font-size: 14px }
+    .pack span, small { font-size: 11px }
+    .more { gap: 12px 16px }
+  }
+  @media(max-width:365px) {
+    .pack svg { display: none }
+    .pack { font-size: 13px }
+    .files a { gap: 7px }
+    .more { gap: 10px 12px }
+    .more a { font-size: 13px }
+  }
+</style>

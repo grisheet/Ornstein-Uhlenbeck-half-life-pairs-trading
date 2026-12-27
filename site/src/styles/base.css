@@ -183,6 +183,7 @@ nav a,
   font-weight: 500;
 }
 nav a {
+  white-space: nowrap;
   height: 100%;
   display: flex;
   align-items: center;
@@ -520,7 +521,7 @@ footer .flex + .flex {
 .legal .eyebrow {
   margin-bottom: 20px;
 }
-@media (max-width: 1120px) {
+@media (max-width: 1160px) {
   .wrap {
     width: 91%;
   }
@@ -543,7 +544,7 @@ footer .flex + .flex {
     font-size: 4.5vw;
   }
 }
-@media (max-width: 960px) {
+@media (max-width: 1050px) {
   .menu {
     display: block;
     padding: 5px 12px;
@@ -577,6 +578,8 @@ footer .flex + .flex {
   nav a[aria-current]:after {
     display: none;
   }
+}
+@media (max-width: 960px) {
   .resources {
     gap: 15px;
     font-size: 14px;
@@ -808,4 +811,8 @@ pre {
 @media (max-width: 360px) {
   .study-links {font-size: 10px}
   .study-links i {display: none}
+}
+@media (max-width: 380px) {
+  .resources a:not(.primary) svg { display: none }
+  .resources .primary { padding-inline: 8px }
 }

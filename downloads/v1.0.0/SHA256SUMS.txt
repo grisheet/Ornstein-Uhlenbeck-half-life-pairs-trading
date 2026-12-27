@@ -1,0 +1,2 @@
+7c01ad04862fbc342983de428d2d918880f63acf5b9e30c5578fad22beef0efd  OU-Costs-v1.0.0.html
+fdce16869c097bc22ccdee4fab2ca968e867f9869ef654991276de99ea354395  OU-Research-v1.0.0.pdf

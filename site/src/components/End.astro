@@ -56,7 +56,7 @@ const limits = [
 
 <section id="reproduce" class="chapter wrap">
   <h2>
-    <span class="number">07</span>Reproduce the study
+    <span class="number">07</span>Reproduce the original study
   </h2>
   <p>
     From the repository root, install the dependencies and run the pipeline against the cached adjusted
@@ -96,7 +96,7 @@ const limits = [
 </section>
 <section class="chapter wrap" id="limitations">
   <h2>
-    <span class="number">08</span>Limitations and conclusion
+    <span class="number">08</span>Original study limitations
   </h2>
   <dl>
     {limits.map(([name, description]) => (
@@ -106,7 +106,7 @@ const limits = [
       </div>
     ))}
   </dl>
-  <h3>What the test showed</h3>
+  <h3>What the four trades showed</h3>
   <p>
     OLS recovers a known reversion speed in long simulations. On these spreads, a rolling z-score can
     fall as the estimated mean shifts, even when the original gap stays open.
@@ -115,6 +115,11 @@ const limits = [
     The half-life strategy returned {pct(main.total_return)} after costs and {pct(gross.total_return)}{' '}
     with costs removed. With {main.n_trades} trades, the evidence is too limited to draw a general
     conclusion about future returns.
+  </p>
+  <p>
+    The <a href="#fieldwork">20-year follow-up</a> found small gains at base costs.
+    All 28 adjusted confidence intervals included zero. The model remains frozen for research.
+    <a href="#downloads">Download the final results</a>.
   </p>
   <p>This study is educational. It does not provide financial advice or recommend any trade.</p>
 </section>

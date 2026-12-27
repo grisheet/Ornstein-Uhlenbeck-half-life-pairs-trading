@@ -46,7 +46,9 @@ To update after a reviewed change to the [study](../research/horizon/README.md),
 
 ## Final release
 
-The opening section now shows the two primary portfolios and the 2005–2024 year-end returns from the checked fieldwork snapshot. The full synthesis is the first of six technical papers. The original video, notebook, results, live calculator and earlier research remain available. The release button targets the version tag v1.0.0.
+The opening section now shows the two primary portfolios and the 2005–2024 year-end returns from the checked fieldwork snapshot. The full synthesis is the first of six technical papers. The original video, notebook, results, live calculator and earlier research remain available. The [audit](https://grisheet.github.io/Ornstein-Uhlenbeck-half-life-pairs-trading/#audit) shows adjusted intervals for average annual returns. The release decision comes from `research/release/decision.json` and its chart reads the public fieldwork snapshot. The 14 website tests reported in the audit refer to the tagged release. The current site has three more tests for the downloads and audit display.
+
+The [downloads section](https://grisheet.github.io/Ornstein-Uhlenbeck-half-life-pairs-trading/#downloads) serves the research ZIP, offline HTML and checksums from `downloads/v1.0.0/`. Its PDF uses the original report path with a versioned download name. Public tables, the decision and the inventory come directly from the tagged study files. The list in `src/lib/release.ts` is shared by the page and the Astro file route. Use only reviewed files here. Avoid copying research directories recursively because they can include private data. The source archive link points to GitHub’s v1.0.0 tag.
 
 ## Cost and cash explorer
 

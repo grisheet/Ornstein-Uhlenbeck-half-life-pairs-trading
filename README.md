@@ -2,7 +2,7 @@
 
 **Research release 1.0 · No capital authorized**
 
-[Interactive results](https://grisheet.github.io/Ornstein-Uhlenbeck-half-life-pairs-trading/) · [Technical paper](research/reports/Research-Release.pdf) · [Audit and replication](research/release/README.md) · [Release files](https://github.com/grisheet/Ornstein-Uhlenbeck-half-life-pairs-trading/releases/tag/v1.0.0)
+[Interactive results](https://grisheet.github.io/Ornstein-Uhlenbeck-half-life-pairs-trading/) · [Downloads](https://grisheet.github.io/Ornstein-Uhlenbeck-half-life-pairs-trading/#downloads) · [Technical paper](research/reports/Research-Release.pdf) · [Audit and replication](research/release/README.md) · [Release files](https://github.com/grisheet/Ornstein-Uhlenbeck-half-life-pairs-trading/releases/tag/v1.0.0)
 
 Can the time it takes a price gap to shrink help identify profitable trades? The raw estimate overstated how far prices would move during a four-session trade. Adding information about market conditions improved results in one portfolio. Neither portfolio established reliable profitability.
 
