@@ -71,3 +71,14 @@ export const fourDay = ['bridge', 'combined'].map((id) => {
     normal, stress,
   }
 })
+
+export const fieldResults = source('research/fieldwork/reference/brief.json').trim()
+type FieldBook = Pick<Book, 'policy' | 'case' | 'group' | 'trades' | 'total'>
+const field: FieldBook[] = JSON.parse(fieldResults).books
+export const fieldBooks = ['bridge', 'combined'].map((id) => {
+  const group = field.filter(b => b.group === id && b.policy === 'candidate')
+  const normal = group.find(b => b.case === 'normal')
+  const stress = group.find(b => b.case === 'joint')
+  if (group.length !== 5 || !normal || !stress) throw new Error('Missing market conditions comparison')
+  return { title: id === 'bridge' ? 'Across rank 2,100' : 'Combined groups', normal, stress }
+})

@@ -115,3 +115,43 @@ test('the forecast explorer and annual curves agree with all 180 account summari
   assert.ok(briefing.coverage.every(r => r.filed < r.quarter && r.filing.startsWith('https://www.sec.gov/Archives/')))
   assert.equal(load('horizon/report.html.in').split('__RESULTS__').length,2)
 })
+
+test('the costs explorer reconciles to all 30 accounts, 28 intervals and eight capacity cases', () => {
+  const report = JSON.parse(load('fieldwork/reference/brief.json'))
+  const rows = parse(load('fieldwork/reference/execution.csv'), { columns: true })
+  const key = b => [b.group,b.case,b.policy].join('/')
+  const accounts = new Map(rows.filter(r => r.start === '2005').map(r => [key(r), r]))
+  assert.equal(accounts.size,30)
+  for (const b of report.books) {
+    const row = accounts.get(key(b))
+    assert.ok(row)
+    assert.equal(b.trades,+row.trades)
+    assert.equal(b.years.length,20)
+    assert.ok(Math.abs(b.years.reduce((v,r) => v*(1+r),1) - 1 - Number(row.total)) < 1e-12)
+    assert.equal(b.total,+row.total)
+    accounts.delete(key(b))
+  }
+  assert.equal(accounts.size,0)
+  assert.equal(report.intervals.length,28)
+  assert.ok(report.intervals.every(r => r.lower < 0 && r.upper > 0 && r.invalid === 0))
+  assert.equal(report.capacity.length,8)
+  assert.ok(report.capacity.every(r => Math.abs(r.before-r.borrow-r.crossing-r.impact-r.net) < 1e-7))
+  assert.equal(load('fieldwork/report.html.in').split('__RESULTS__').length,2)
+})
+
+test('cash overlays use a shared hurdle on the original dates', () => {
+  const report = JSON.parse(load('fieldwork/reference/brief.json'))
+  const rows = parse(load('fieldwork/reference/cash.csv'), {columns:true})
+  assert.equal(report.cash.length,16)
+  assert.equal(rows.length,16)
+  assert.equal(new Set(report.cash.map(r => r.cash)).size,1)
+  report.cash.forEach((r,i) => {
+    assert.equal(r.sessions,5033)
+    assert.equal(r.group,rows[i].group)
+    assert.equal(r.case,rows[i].case)
+    assert.equal(r.drag_bp,+rows[i].drag_bp)
+    assert.equal(r.total,+rows[i].total)
+    assert.ok(Math.abs(r.total-r.cash-r.advantage)<1e-12)
+    assert.equal(r.advantage>0,r.break_even_bp>r.drag_bp)
+  })
+})

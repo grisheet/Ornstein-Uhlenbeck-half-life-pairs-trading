@@ -1,6 +1,6 @@
 ---
 import { base, pct, fileLink } from '../lib/data'
-import { comparisons, reports, fourDay } from '../lib/studies'
+import { comparisons, reports, fourDay, fieldBooks } from '../lib/studies'
 const reportUrl = base + 'research/reports/'
 const money = (value: number) => value.toLocaleString('en-US', { style: 'currency', currency: 'USD', maximumFractionDigits: 0 })
 ---
@@ -89,6 +89,36 @@ const money = (value: number) => value.toLocaleString('en-US', { style: 'currenc
       <p>Each simulation starts with $100,000. These accounts overlap in time and their returns cannot be added.</p>
     </div>
   </aside>
+  <aside id="fieldwork" aria-labelledby="fieldwork-title">
+    <div class="forecast-text">
+      <div class="kicker">Studies 11–13 &nbsp; / &nbsp; Trading costs</div>
+      <h3 id="fieldwork-title">Does the gain survive trading costs?</h3>
+      <p>
+        Adding market conditions helped one group more than the other. Under stress,
+        both lost money when we excluded 2008 and 2020 from training and trading.
+        All 28 statistical ranges included zero.
+      </p>
+      <div class="actions">
+        <a class="primary" href={base + 'fieldwork/'}>Test the costs <span aria-hidden="true">→</span></a>
+      </div>
+    </div>
+    <div class="forecast-data">
+      <table>
+        <caption>2005–2024 &nbsp; / &nbsp; Total return after costs</caption>
+        <thead><tr><th scope="col">Group</th><th scope="col">Base</th><th scope="col">Stress</th></tr></thead>
+        <tbody>
+          {fieldBooks.map(({ title, normal, stress }) => (
+            <tr>
+              <th scope="row">{title}<small>{normal.trades} trades at base costs</small></th>
+              <td class="standard">{normal.total > 0 ? '+' : ''}{pct(normal.total)}</td>
+              <td class="joint">{stress.total > 0 ? '+' : ''}{pct(stress.total)}</td>
+            </tr>
+          ))}
+        </tbody>
+      </table>
+      <p>The larger gain works out to about 0.32% a year. The simulations reuse the same 20 years of prices.</p>
+    </div>
+  </aside>
   <details id="reports">
     <summary>Five earlier reports (PDF)</summary>
     <ol>
@@ -129,7 +159,7 @@ const money = (value: number) => value.toLocaleString('en-US', { style: 'currenc
   .eyebrow{color:var(--series-1);flex-wrap:wrap;letter-spacing:1.1px;margin-bottom:16px}
   .eyebrow span{color:var(--muted);margin-left:auto;letter-spacing:.55px}
   h2{max-width:35ch;text-wrap:balance}
-  #horizon{display:grid;grid-template-columns:1fr 1fr;gap:7%;align-items:center;background:var(--surface);border-left:3px solid var(--series-1);margin-top:32px;padding:clamp(18px,3vw,36px)}
+  #horizon,#fieldwork{display:grid;grid-template-columns:1fr 1fr;gap:7%;align-items:center;background:var(--surface);border-left:3px solid var(--series-1);margin-top:32px;padding:clamp(18px,3vw,36px)}
   .forecast-text p{font-size:16px;margin:0 0 22px}
   .forecast-text .kicker{color:var(--series-1)}
   .forecast-data{min-width:0}
@@ -140,7 +170,7 @@ const money = (value: number) => value.toLocaleString('en-US', { style: 'currenc
   .forecast-data td{font:500 clamp(16px,1.65vw,22px)/1.4 var(--mono);color:var(--color);text-align:right;white-space:nowrap}
   .forecast-data small{display:block;font-weight:400;color:var(--muted)}
   .forecast-data p{font-size:14px;color:var(--muted);margin:14px 0 0}
-  @media(max-width:900px){#horizon{grid-template-columns:1fr;gap:26px}}
+  @media(max-width:900px){#horizon,#fieldwork{grid-template-columns:1fr;gap:26px}}
   @media(max-width:480px){.forecast-data td{font-size:14px}.forecast-data td,.forecast-data th{padding:10px 2px}.forecast-data th{font-size:13px}.forecast-data small{font-size:12px}.forecast-data caption{font-size:11px}}
   .switch{display:inline-flex;margin:30px 0 0}
   [hidden]{display:none !important}

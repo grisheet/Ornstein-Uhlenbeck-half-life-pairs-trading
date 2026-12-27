@@ -1,0 +1,12 @@
+---
+import { source, base } from '../lib/data'
+import { fieldResults } from '../lib/studies'
+
+const page = source('research/fieldwork/report.html.in')
+  .replace(/^<!doctype html>\s*/i, '')
+  .replace('<!-- site metadata -->', '<link rel="canonical" href="' + new URL(Astro.url.pathname, Astro.site) + '">')
+  .replace('<!-- site link -->', '<a href="' + base + '#fieldwork">← Back to research</a>')
+  .replace('__RESULTS__', () => fieldResults.replaceAll('<', '\\u003c'))
+---
+<!doctype html>
+<Fragment set:html={page} />
