@@ -19,7 +19,7 @@ This is an internal review of the repository as of December 27, 2026. The work i
 | Were the other diagnostics checked? | Reran the Study 11–13 data checks, model fits, 70 execution cases, 64 capacity cases, exclusions, training gaps, refits and cash analysis against the archived outputs. Alternative statsmodels HAC results agreed on all eight fits in the cash study. |
 | How did operational safeguards change? | Added a first-use checksum check across 51 files and validation of version and source fingerprint on each prior external receipt. Tests alter the model digest, receipt fields and later prices. The underlying model parameters, costs, approvals and dates were unchanged. |
 
-The public tests cover the original project and each later suite separately. At release, **431 Python tests** and **14 website tests** passed. The paper and homepage use the same frozen account summaries. Checks on the generated site cover both portfolio settings, theme persistence across pages, cash settings and five screen widths. Local test results and GitHub Actions runs have separate scopes.
+At release, **431 Python tests** and **14 website tests** passed. Nine complete Python suites ran from a clean export of public files (272 tests). These comprise 18 original project tests and 254 follow-up tests. The other four suites (159 tests) ran with the archived mid-cap inputs and outputs. A public checkout alone cannot run those four suites in full. The paper and homepage use the same frozen account summaries. Checks on the generated site cover both portfolio settings, theme persistence across pages, cash settings and five screen widths. Local test results and GitHub Actions runs have separate scopes.
 
 ### Limits to the inference
 
@@ -39,7 +39,7 @@ The public tests cover the original project and each later suite separately. At 
 
 ## Phase 18 · Reproducing the release
 
-From the repository root use Python 3.12 in a clean environment with LF line endings. The following public checks do not need any private stock histories.
+From the repository root use Python 3.12 in a clean environment with LF line endings. The following commands verify the public release and run all 254 follow-up tests that belong to fully public suites.
 
 ```sh
 python -m venv .venv
@@ -47,8 +47,10 @@ python -m venv .venv
 python -m pip install -r research/fieldwork/requirements.txt
 export OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1 MKL_NUM_THREADS=1
 python research/release/verify.py
-(cd research/release && python -W error -m pytest -q)
-(cd research/fieldwork && sha256sum -c RUNTIME.sha256 && python -W error -m pytest -q)
+(cd research/fieldwork && sha256sum -c RELEASE.sha256 && sha256sum -c RUNTIME.sha256)
+for suite in entry execution fieldwork forward horizon lab release transfer; do
+  (cd "research/$suite" && python -W error -m pytest -q) || exit 1
+done
 (cd research/fieldwork && python brief.py --verify && python desk.py demo)
 ```
 
@@ -56,6 +58,10 @@ python research/release/verify.py
 
 To reproduce the public paper, install ReportLab 4.4.9 and supply Open Sans Regular, Semibold and Bold TTFs in `OPEN_SANS_DIR`. Run `python research/release/paper.py`. Font versions can affect the PDF bytes. The [web build instructions](../../site/README.md) use Node 24. The original study and earlier suites have their own dependency files and should run separately to avoid ambiguous imports. For the original run in another directory, copy `data/` there first to preserve the exact snapshot.
 
-**Private extensions.** With the matching coded extracts under `research/transfer/inputs` and `research/horizon/inputs`, run `python research/release/replicate.py`. To check the raw prefixes run `python research/release/causality.py /path/to/midcap` after the [upstream assembly](../fieldwork/README.md#run-and-verify). This also requires the private crosswalk. Follow the Study 11–13 instructions for the remaining tables. The public distribution excludes those inputs, raw provider archives, personal receipt stores and all paper journals.
+For the 18 original tests, install the [root dependencies](../../requirements.txt) in a separate virtual environment and run `python -m pytest -q` from the repository root.
+
+**Private extensions.** The four suites under `research/midcap` (the top level, `payoff`, `selection` and `selection/validation`) require the corresponding archived extracts and detailed outputs. Run `python -m pytest -q` separately from each of those directories with its local requirements and the matching private archive in place.
+
+With the matching coded extracts under `research/transfer/inputs` and `research/horizon/inputs`, run `python research/release/replicate.py`. To check the raw prefixes run `python research/release/causality.py /path/to/midcap` after the [upstream assembly](../fieldwork/README.md#run-and-verify). This also requires the private crosswalk. Follow the Study 11–13 instructions for the remaining tables. The public distribution excludes those inputs, raw provider archives, personal receipt stores and all paper journals.
 
 Research only. This is not financial advice.

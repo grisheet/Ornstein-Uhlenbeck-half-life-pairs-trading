@@ -35,7 +35,7 @@ jobs:
       - run: python -m pip install -r research/fieldwork/requirements.txt
       - name: Check public evidence and daily recording with synthetic panels
         run: |
-          for suite in forward horizon fieldwork release; do
+          for suite in entry execution fieldwork forward horizon lab release transfer; do
             (cd research/"$suite" && python -W error -m pytest -q)
           done
       - name: Check the local release, offline report and paper demo
