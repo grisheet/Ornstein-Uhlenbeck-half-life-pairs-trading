@@ -6,14 +6,14 @@
 | --- | --- | --- |
 | 1 | Gradients | All surfaces use solid fills. Plot bands use flat translucent fills. |
 | 2 | Icon packs | The wave mark and small line icons use original SVG paths. |
-| 3 | White backgrounds | Pages and panels use light or dark slate. Original chart backgrounds blend into the surface. |
-| 4 | Rainbow colors | Interactive series use muted teal, rust and slate. The multicolor report figures display in greyscale. |
+| 3 | White backgrounds | Pages and panels use warm ivory or charcoal. Original chart backgrounds blend into the surface. |
+| 4 | Rainbow colors | Interactive series use teal, gold and slate. The multicolor report figures display in greyscale. |
 | 5 | Shadows | Thin rules and spacing separate content. No elevation effects are used. |
 | 6 | Three feature cards | The overview uses a comparison table with aligned columns. |
 | 7 | Emoji | Copy and controls use text, mathematical symbols and SVG. |
 | 8 | Glass effects | Navigation and panels have opaque backgrounds with no blur. |
 | 9 | Em dashes | The page copy uses sentences, commas and parentheses. |
-| 10 | Excluded fonts | Self-hosted IBM Plex Sans and Mono use swap. KaTeX supplies the math fonts. |
+| 10 | Excluded fonts | The title pairs IBM Plex Sans with a system italic serif. Self-hosted IBM Plex Sans and Mono use swap. KaTeX supplies the math fonts. |
 | 11 | Colored callout stripes | Section boundaries use neutral horizontal rules. Color keys appear only with plotted data. |
 | 12 | Testimonials | The study relies on the report, source files and measured outcomes. |
 | 13 | Bento layout | Sections follow a continuous document grid with a uniform figure gallery. |
@@ -47,7 +47,7 @@ The research copy uses no exclamatory punctuation, slogans, endorsements, user l
 
 ### Overview video and theme checks
 
-Chromium played the 1080p and 720p files with audio, loaded all 19 caption cues and sought to the closing disclaimer. The native controls also played the video with JavaScript disabled. Switching themes preserved the simulation inputs and selected chart dates. Axe found no violations in either theme on the study, terms or privacy pages.
+Chromium played the 1080p and 720p files with audio, loaded all 17 English caption cues and sought to the closing question. The last two cues sit above the title and the on-screen disclaimer. The native controls also played the video with JavaScript disabled. Switching themes preserved the simulation inputs and selected chart dates. Axe found no violations in either theme on the study, terms or privacy pages.
 
 ### Original study launch checks
 

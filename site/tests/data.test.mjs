@@ -70,11 +70,20 @@ test('both overview videos can start streaming before the full download', () => 
   }
 })
 
-test('the video captions and transcript include the closing disclaimer', () => {
+test('the overview captions follow the narration and the transcript identifies the silent disclaimer', () => {
   const captions = readFileSync(new URL('../../media/overview.en.vtt', import.meta.url), 'utf8')
   const transcript = readFileSync(new URL('../../media/transcript.txt', import.meta.url), 'utf8')
-  assert.match(captions, /^WEBVTT\s/)
-  for (const text of [captions, transcript]) {
-    assert.match(text.trim(), /Not financial advice\.$/)
-  }
+  const [header, ...cues] = captions.trim().split(/\r?\n\r?\n/)
+  assert.equal(header, 'WEBVTT')
+  const spoken = cues.map((cue) => {
+    const [, timing, ...lines] = cue.split(/\r?\n/)
+    assert.match(timing, /^00:00:\d{2}\.\d{3} --> 00:00:\d{2}\.\d{3}( line:\d+%)?$/)
+    return lines.join(' ')
+  }).join(' ')
+  const paragraphs = transcript.trim().split(/\r?\n\r?\n/)
+  assert.equal(paragraphs.at(-1), '[On screen only] This is not financial advice.')
+  assert.equal(paragraphs.slice(1, -1).join(' '), spoken)
+  assert.match(spoken, /OU Research\. Can the gap close in time\?$/)
+  // Keep the end cues above the title and disclaimer even with player controls visible.
+  for (const cue of cues.slice(-2)) assert.match(cue, / line:8%\r?\n/)
 })

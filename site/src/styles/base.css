@@ -5,25 +5,26 @@
 @import '@fontsource/ibm-plex-mono/latin-500.css';
 :root {
   color-scheme: light;
-  --bg: #f3f4f5;
-  --surface: #e9ecee;
-  --border: #ccd1d5;
-  --muted: #515b64;
-  --body: #22282e;
-  --ink: #0f1317;
-  --copy: #404951;
-  --rule: #aab1b7;
-  --primary: #1b2025;
-  --primary-hover: #353c42;
-  --grid: #d2d7da;
-  --path: #919ba2;
-  --series-1: #166c72;
-  --series-2: #9b4d32;
+  --bg: #faf8f2;
+  --surface: #efede6;
+  --border: #d8d5ca;
+  --muted: #556063;
+  --body: #202728;
+  --ink: #111719;
+  --copy: #404a4d;
+  --rule: #afa999;
+  --accent: #815a21;
+  --primary: #171d1f;
+  --primary-hover: #323a3c;
+  --grid: #dbd9d0;
+  --path: #899598;
+  --series-1: #096961;
+  --series-2: #895814;
   --series-3: #535e68;
   --series-4: #596f74;
-  --band: rgba(31, 105, 112, 0.1);
-  --flag: rgba(156, 78, 52, 0.17);
-  --placeholder: #e3e6e8;
+  --band: rgba(9, 105, 97, 0.1);
+  --flag: rgba(160, 102, 22, 0.17);
+  --placeholder: #e8e5db;
   --mono: 'IBM Plex Mono', monospace;
   --sans: 'IBM Plex Sans', sans-serif;
   color: var(--body);
@@ -33,25 +34,26 @@
 }
 [data-theme='dark'] {
   color-scheme: dark;
-  --bg: #101519;
-  --surface: #1a2127;
-  --border: #354048;
-  --muted: #a9b6c0;
-  --body: #dbe2e6;
-  --ink: #f3f6f7;
-  --copy: #c0cbd2;
-  --rule: #4a565f;
-  --primary: #e2e9ed;
-  --primary-hover: #c0cbd2;
-  --grid: #343e45;
+  --bg: #0b0f12;
+  --surface: #161c20;
+  --border: #30393d;
+  --muted: #a9b4b9;
+  --body: #e2e5e4;
+  --ink: #fffbef;
+  --copy: #c7cfd1;
+  --rule: #515451;
+  --accent: #ebc280;
+  --primary: var(--accent);
+  --primary-hover: #f9dba8;
+  --grid: #30393d;
   --path: #60707b;
-  --series-1: #78cecd;
-  --series-2: #e89b77;
+  --series-1: #70dfcb;
+  --series-2: #ebc280;
   --series-3: #c6d0d9;
   --series-4: #98b2bb;
-  --band: rgba(120, 206, 205, 0.12);
-  --flag: rgba(232, 155, 119, 0.19);
-  --placeholder: #293239;
+  --band: rgba(112, 223, 203, 0.12);
+  --flag: rgba(235, 194, 128, 0.19);
+  --placeholder: #262e32;
 }
 * {
   box-sizing: border-box;
@@ -82,7 +84,7 @@ input {
   border-radius: 2px;
   background: var(--bg);
   padding: 7px 12px;
-  accent-color: var(--body);
+  accent-color: var(--accent);
 }
 button,
 select,
@@ -102,7 +104,7 @@ summary:hover {
   text-underline-offset: 4px;
 }
 :focus-visible {
-  outline: 2px solid var(--ink);
+  outline: 2px solid var(--accent);
   outline-offset: 3px;
 }
 .sr,
@@ -191,7 +193,7 @@ nav a {
   position: relative;
 }
 nav a[aria-current] {
-  color: var(--ink);
+  color: var(--accent);
 }
 nav a[aria-current]:after {
   content: '';
@@ -225,7 +227,7 @@ nav a[aria-current]:after {
   display: none;
 }
 [data-theme='dark'] .brand img {
-  filter: invert(1);
+  filter: brightness(1.85) saturate(.8);
 }
 .github {
   gap: 7px;
@@ -267,7 +269,7 @@ thead th,
 .eyebrow i {
   width: 33px;
   height: 1px;
-  background: currentColor;
+  background: var(--accent);
 }
 h1,
 h2,
@@ -283,6 +285,11 @@ h1 {
   letter-spacing: -0.048em;
   line-height: 1.065;
   margin: 23px 0 21px;
+}
+.hero h1 em {
+  color: var(--accent);
+  font: italic 1em/1.08 Georgia, 'Times New Roman', serif;
+  letter-spacing: -.035em;
 }
 .hero p {
   font-size: clamp(16px, 1.3vw, 19px);
@@ -453,6 +460,7 @@ tbody th {
 .number {
   font-size: 15px;
   letter-spacing: 0;
+  color: var(--accent);
 }
 h3 {
   font-size: 24px;
@@ -794,6 +802,9 @@ pre {
 }
 
 
+.study-links {
+  color: var(--accent);
+}
 .study-links a {
   color: var(--series-1);
   letter-spacing: .6px;
@@ -812,7 +823,7 @@ pre {
   .study-links {font-size: 10px}
   .study-links i {display: none}
 }
-@media (max-width: 380px) {
+@media (max-width: 380px), (min-width: 801px) and (max-width: 870px) {
   .resources a:not(.primary) svg { display: none }
   .resources .primary { padding-inline: 8px }
 }

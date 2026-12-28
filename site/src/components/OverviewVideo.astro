@@ -1,10 +1,11 @@
 ---
 import { base, source } from '../lib/data'
-const media = base + 'media/'
+// Keep the cover, sources and text in sync for visitors who cached the original film.
+const media = (file: string) => base + 'media/' + file + '?v=2'
 const paragraphs = source('media/transcript.txt').trim().split(/\r?\n\r?\n/).slice(1)
 ---
 
-<figure id="video" aria-label="Overview of the original four-trade study">
+<figure id="video" aria-label="OU Research overview">
   <div class="player">
     <video
       controls
@@ -12,23 +13,24 @@ const paragraphs = source('media/transcript.txt').trim().split(/\r?\n\r?\n/).sli
       preload="none"
       width="1920"
       height="1080"
-      poster={media + 'overview.webp'}
-      aria-label="Half-life pairs trading, narrated overview"
+      poster={media('overview.webp')}
+      aria-label="OU Research. Can the gap close in time?"
     >
-      <source src={media + 'overview-720p.mp4'} type="video/mp4" media="(max-width: 800px)" />
-      <source src={media + 'overview.mp4'} type="video/mp4" />
-      <track kind="captions" src={media + 'overview.en.vtt'} srclang="en" label="English" />
-      <a href={media + 'overview.mp4'}>Watch the video as an MP4</a>
+      <source src={media('overview-720p.mp4')} type="video/mp4" media="(max-width: 800px)" />
+      <source src={media('overview.mp4')} type="video/mp4" />
+      <track kind="captions" src={media('overview.en.vtt')} srclang="en" label="English" />
+      <a href={media('overview.mp4')}>Watch the video as an MP4</a>
     </video>
     <button type="button" class="play" aria-label="Play video overview" hidden>
       <svg width="64" height="64" viewBox="0 0 64 64" aria-hidden="true">
-        <circle cx="32" cy="32" r="30" stroke-width="1.5" />
+        <circle cx="32" cy="32" r="31" stroke-width="1" />
+        <circle cx="32" cy="32" r="26" />
         <path d="M26 20 44 32 26 44Z" />
       </svg>
     </button>
   </div>
   <figcaption>
-    <span class="label">Original study <time datetime="PT52.8S">0:53</time></span>
+    <span class="label">Overview <time datetime="PT46S">0:46</time></span>
     <details>
       <summary>
         Transcript
@@ -38,11 +40,11 @@ const paragraphs = source('media/transcript.txt').trim().split(/\r?\n\r?\n/).sli
       </summary>
       <div class="text">
         {paragraphs.map((part) => <p>{part}</p>)}
-        <a href={media + 'transcript.txt'} download>Download transcript</a>
+        <a href={media('transcript.txt')} download>Download transcript</a>
       </div>
     </details>
-    <a class="download" href={media + 'overview.mp4'} download="OU-Research.mp4"
-       title="Download video (MP4)" aria-label="Download video (MP4)">
+    <a class="download" href={media('overview.mp4')} download="OU-Research-Final.mp4"
+       title="Download 1080p video (29 MB)" aria-label="Download 1080p video (MP4, 29 MB)">
       <svg width="18" height="18" viewBox="0 0 20 20" aria-hidden="true">
         <path d="M10 1v12m-5-5 5 5 5-5M2 13v5h16v-5" />
       </svg>
@@ -57,7 +59,7 @@ const paragraphs = source('media/transcript.txt').trim().split(/\r?\n\r?\n/).sli
   }
   .player {
     position: relative;
-    background: #090d10;
+    background: #080b0e;
     color-scheme: dark;
   }
   video {
@@ -70,29 +72,32 @@ const paragraphs = source('media/transcript.txt').trim().split(/\r?\n\r?\n/).sli
     position: absolute;
     inset: 0;
     width: 100%;
-    padding: 0 0 0 31%;
+    padding: 0;
     border: 0;
     background: transparent;
-    color: #f3f4f5;
+    color: #ebc280;
   }
   .play svg {
-    display: block;
-    margin: auto;
-    width: clamp(48px, 5vw, 66px);
+    /* Place the control on the centre pin of the clock in the poster. */
+    position: absolute;
+    left: 80.8%;
+    top: 50%;
+    transform: translate(-50%, -50%);
+    width: max(46px, 12%);
     height: auto;
   }
   .play circle {
     stroke: currentColor;
-    fill: #090d10;
+    fill: #0a0d10;
+  }
+  .play circle + circle {
+    fill: currentColor;
   }
   .play path {
-    fill: currentColor;
+    fill: #0a0d10;
   }
-  .play:hover circle, .play:focus-visible circle {
-    fill: currentColor;
-  }
-  .play:hover path, .play:focus-visible path {
-    fill: #090d10;
+  .play:hover, .play:focus-visible {
+    color: #ffedc7;
   }
   figcaption {
     position: relative;
@@ -111,9 +116,16 @@ const paragraphs = source('media/transcript.txt').trim().split(/\r?\n\r?\n/).sli
   }
   .label {
     left: 0;
-    font-weight: 500;
+    color: var(--accent);
+    font: 500 12px var(--mono);
+    text-transform: uppercase;
+    letter-spacing: .08em;
   }
   time {
+    border-left: 1px solid var(--rule);
+    margin-left: 3px;
+    padding-left: 10px;
+    letter-spacing: 0;
     color: var(--muted);
     font: 13px var(--mono);
   }

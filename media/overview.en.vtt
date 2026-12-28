@@ -1,65 +1,70 @@
 WEBVTT
 
-00:00:00.470 --> 00:00:02.460
-When two stocks drift apart,
+1
+00:00:00.350 --> 00:00:02.380
+Two shares move together.
 
-00:00:02.500 --> 00:00:04.530
-how fast does the gap close?
+2
+00:00:02.670 --> 00:00:04.840
+Then, one pulls away.
 
-00:00:04.810 --> 00:00:06.750
-OU Research estimates
+3
+00:00:05.180 --> 00:00:07.910
+Will the gap close quickly enough
+to make a profit?
 
-00:00:06.800 --> 00:00:09.760
-how long it takes that gap
-to shrink by half.
+4
+00:00:08.960 --> 00:00:11.950
+OU Research lets you test that idea
 
-00:00:09.890 --> 00:00:11.480
-That's the half-life.
+5
+00:00:11.960 --> 00:00:14.620
+against twenty years of market data.
 
-00:00:11.600 --> 00:00:13.620
-For PepsiCo and Procter & Gamble,
+6
+00:00:15.970 --> 00:00:17.230
+In our simulation,
 
-00:00:13.650 --> 00:00:16.460
-it was about 42 trading days.
+7
+00:00:17.240 --> 00:00:19.390
+the stronger portfolio gained
 
-00:00:17.020 --> 00:00:20.420
-Now watch what happens when
-we slow the recovery down.
+8
+00:00:19.400 --> 00:00:23.670
+6.52% over the entire period.
 
-00:00:20.820 --> 00:00:22.250 line:10%
-The half-life grows,
+9
+00:00:24.100 --> 00:00:27.060
+Now, move each trade one day later.
 
-00:00:22.280 --> 00:00:25.920 line:10%
-so the model cuts the trade
-to 60% of its usual size.
+10
+00:00:27.230 --> 00:00:28.720
+Double the costs.
 
-00:00:26.480 --> 00:00:28.070
-We tested 18 pairs.
+11
+00:00:28.870 --> 00:00:32.150
+Watch the results change, year by year.
 
-00:00:28.140 --> 00:00:29.560
-Two passed at first.
+12
+00:00:32.380 --> 00:00:34.100
+Seventy simulations.
 
-00:00:29.880 --> 00:00:33.290
-Neither held up after adjusting
-for multiple tests.
+13
+00:00:34.160 --> 00:00:35.530
+Six reports.
 
-00:00:33.630 --> 00:00:36.870
-In nearly five years,
-we saw just four trades.
+14
+00:00:35.600 --> 00:00:37.960
+And the source code behind them.
 
-00:00:36.980 --> 00:00:40.510 line:10%
-In all four, the trade ended before
-the gap shrank by half.
+15
+00:00:38.390 --> 00:00:40.990
+Explore the results for yourself.
 
-00:00:40.770 --> 00:00:44.280
-After costs, the strategy lost 3.82%.
+16
+00:00:42.270 --> 00:00:43.600 line:8%
+OU Research.
 
-00:00:44.420 --> 00:00:47.950 line:10%
-Four trades are too few
-to tell if sizing helped.
-
-00:00:48.720 --> 00:00:50.520 line:60%
-For educational use only.
-
-00:00:50.580 --> 00:00:52.410 line:60%
-Not financial advice.
+17
+00:00:43.640 --> 00:00:45.750 line:8%
+Can the gap close in time?

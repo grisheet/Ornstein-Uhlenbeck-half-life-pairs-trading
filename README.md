@@ -2,7 +2,7 @@
 
 **Research release 1.0 · No capital authorized**
 
-[Interactive results](https://grisheet.github.io/Ornstein-Uhlenbeck-half-life-pairs-trading/) · [Downloads](https://grisheet.github.io/Ornstein-Uhlenbeck-half-life-pairs-trading/#downloads) · [Technical paper](research/reports/Research-Release.pdf) · [Audit and replication](research/release/README.md) · [Release files](https://github.com/grisheet/Ornstein-Uhlenbeck-half-life-pairs-trading/releases/tag/v1.0.0)
+[Interactive results](https://grisheet.github.io/Ornstein-Uhlenbeck-half-life-pairs-trading/) · [Watch the 46-second overview](https://grisheet.github.io/Ornstein-Uhlenbeck-half-life-pairs-trading/#video) · [Downloads](https://grisheet.github.io/Ornstein-Uhlenbeck-half-life-pairs-trading/#downloads) · [Technical paper](research/reports/Research-Release.pdf) · [Audit and replication](research/release/README.md) · [Release files](https://github.com/grisheet/Ornstein-Uhlenbeck-half-life-pairs-trading/releases/tag/v1.0.0)
 
 Can the time it takes a price gap to shrink help identify profitable trades? The raw estimate overstated how far prices would move during a four-session trade. Adding information about market conditions improved results in one portfolio. Neither portfolio established reliable profitability.
 
@@ -19,7 +19,7 @@ Each simulation started with $100,000. Idle cash earned zero in this table. The 
 
 ## The original experiment
 
-[Watch the 53-second overview](https://grisheet.github.io/Ornstein-Uhlenbeck-half-life-pairs-trading/#video) · [Original report](REPORT.md) · [Notebook](ou_pairs_walkthrough.ipynb)
+[Original report](REPORT.md) · [Notebook](ou_pairs_walkthrough.ipynb)
 
 The original study fits an Ornstein–Uhlenbeck spread with ordinary least squares. Half-life determines the holding limit, stop width and size. This experiment lost 3.82% after costs on just four trades. Its code, tables and notebook remain intact. The later experiments use a fixed holding period and separate entry models.
 
